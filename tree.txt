@@ -1,0 +1,549 @@
+.
+├── CMakeLists.txt
+├── README.md
+├── cmake-build-debug
+│   ├── CMakeCache.txt
+│   ├── CMakeFiles
+│   │   ├── 4.1.2
+│   │   │   ├── CMakeCCompiler.cmake
+│   │   │   ├── CMakeCXXCompiler.cmake
+│   │   │   ├── CMakeDetermineCompilerABI_C.bin
+│   │   │   ├── CMakeDetermineCompilerABI_CXX.bin
+│   │   │   ├── CMakeSystem.cmake
+│   │   │   ├── CompilerIdC
+│   │   │   │   ├── CMakeCCompilerId.c
+│   │   │   │   ├── a.out
+│   │   │   │   └── tmp
+│   │   │   └── CompilerIdCXX
+│   │   │       ├── CMakeCXXCompilerId.cpp
+│   │   │       ├── a.out
+│   │   │       └── tmp
+│   │   ├── CMakeConfigureLog.yaml
+│   │   ├── EncodeWorker.dir
+│   │   │   └── src
+│   │   │       ├── FrameBuffer.cpp.o
+│   │   │       ├── H264Encoder.cpp.o
+│   │   │       ├── NDISender.cpp.o
+│   │   │       └── UVCCapture.cpp.o
+│   │   ├── InstallScripts.json
+│   │   ├── TargetDirectories.txt
+│   │   ├── clion-Debug-log.txt
+│   │   ├── clion-environment.txt
+│   │   ├── cmake.check_cache
+│   │   ├── pkgRedirects
+│   │   └── rules.ninja
+│   ├── EncodeWorker
+│   ├── Testing
+│   │   └── Temporary
+│   │       └── LastTest.log
+│   ├── build.ninja
+│   └── cmake_install.cmake
+├── include
+│   ├── ConfigLoader.h
+│   ├── EncodeWorker.h
+│   ├── EncoderGrpcClient.h
+│   ├── Frame.h
+│   ├── FrameBuffer.h
+│   ├── H264Encoder.h
+│   ├── MultiPointTextToUYVY.h
+│   ├── NDISender.h
+│   ├── SubtitleRenderer.h
+│   ├── TextOverlayInfo.h
+│   ├── TextOverlayProcessor.h
+│   ├── UVCCapture.h
+│   └── toml.hpp
+├── main.cpp
+├── src
+│   ├── EncodeWorker.cpp
+│   ├── EncoderGrpcClient.cpp
+│   ├── FrameBuffer.cpp
+│   ├── H264Encoder.cpp
+│   ├── MultiPointTextToUYVY.cpp
+│   ├── NDISender.cpp
+│   ├── SubtitleRenderer.cpp
+│   ├── TextOverlayProcessor.cpp
+│   ├── UVCCapture.cpp
+│   ├── main.cpp
+│   ├── velodrome.grpc.pb.cc
+│   ├── velodrome.grpc.pb.h
+│   ├── velodrome.pb.cc
+│   ├── velodrome.pb.h
+│   └── velodrome.proto
+├── tree.txt
+└── vendor
+    └── skia
+        ├── include
+        │   ├── BUILD.bazel
+        │   ├── OWNERS
+        │   ├── android
+        │   │   ├── AHardwareBufferUtils.h
+        │   │   ├── BUILD.bazel
+        │   │   ├── GrAHardwareBufferUtils.h
+        │   │   ├── SkAndroidFrameworkUtils.h
+        │   │   ├── SkAnimatedImage.h
+        │   │   ├── SkCanvasAndroid.h
+        │   │   ├── SkImageAndroid.h
+        │   │   ├── SkSurfaceAndroid.h
+        │   │   └── graphite
+        │   │       └── SurfaceAndroid.h
+        │   ├── codec
+        │   │   ├── BUILD.bazel
+        │   │   ├── SkAndroidCodec.h
+        │   │   ├── SkAvifDecoder.h
+        │   │   ├── SkBmpDecoder.h
+        │   │   ├── SkCodec.h
+        │   │   ├── SkCodecAnimation.h
+        │   │   ├── SkEncodedImageFormat.h
+        │   │   ├── SkEncodedOrigin.h
+        │   │   ├── SkGifDecoder.h
+        │   │   ├── SkIcoDecoder.h
+        │   │   ├── SkJpegDecoder.h
+        │   │   ├── SkJpegxlDecoder.h
+        │   │   ├── SkPixmapUtils.h
+        │   │   ├── SkPngChunkReader.h
+        │   │   ├── SkPngDecoder.h
+        │   │   ├── SkPngRustDecoder.h
+        │   │   ├── SkRawDecoder.h
+        │   │   ├── SkWbmpDecoder.h
+        │   │   └── SkWebpDecoder.h
+        │   ├── config
+        │   │   ├── BUILD.bazel
+        │   │   ├── MODULE.bazel
+        │   │   ├── OWNERS
+        │   │   ├── SkUserConfig.h
+        │   │   ├── WORKSPACE.bazel
+        │   │   ├── copts.bzl
+        │   │   └── linkopts.bzl
+        │   ├── core
+        │   │   ├── BUILD.bazel
+        │   │   ├── SkAlphaType.h
+        │   │   ├── SkAnnotation.h
+        │   │   ├── SkArc.h
+        │   │   ├── SkBBHFactory.h
+        │   │   ├── SkBitmap.h
+        │   │   ├── SkBlendMode.h
+        │   │   ├── SkBlender.h
+        │   │   ├── SkBlurTypes.h
+        │   │   ├── SkCPUContext.h
+        │   │   ├── SkCPURecorder.h
+        │   │   ├── SkCanvas.h
+        │   │   ├── SkCanvasVirtualEnforcer.h
+        │   │   ├── SkCapabilities.h
+        │   │   ├── SkClipOp.h
+        │   │   ├── SkColor.h
+        │   │   ├── SkColorFilter.h
+        │   │   ├── SkColorSpace.h
+        │   │   ├── SkColorTable.h
+        │   │   ├── SkColorType.h
+        │   │   ├── SkContourMeasure.h
+        │   │   ├── SkCoverageMode.h
+        │   │   ├── SkCubicMap.h
+        │   │   ├── SkData.h
+        │   │   ├── SkDataTable.h
+        │   │   ├── SkDocument.h
+        │   │   ├── SkDrawable.h
+        │   │   ├── SkExecutor.h
+        │   │   ├── SkFlattenable.h
+        │   │   ├── SkFont.h
+        │   │   ├── SkFontArguments.h
+        │   │   ├── SkFontMetrics.h
+        │   │   ├── SkFontMgr.h
+        │   │   ├── SkFontParameters.h
+        │   │   ├── SkFontScanner.h
+        │   │   ├── SkFontStyle.h
+        │   │   ├── SkFontTypes.h
+        │   │   ├── SkFourByteTag.h
+        │   │   ├── SkGraphics.h
+        │   │   ├── SkImage.h
+        │   │   ├── SkImageFilter.h
+        │   │   ├── SkImageGenerator.h
+        │   │   ├── SkImageInfo.h
+        │   │   ├── SkM44.h
+        │   │   ├── SkMallocPixelRef.h
+        │   │   ├── SkMaskFilter.h
+        │   │   ├── SkMatrix.h
+        │   │   ├── SkMesh.h
+        │   │   ├── SkMilestone.h
+        │   │   ├── SkOpenTypeSVGDecoder.h
+        │   │   ├── SkOverdrawCanvas.h
+        │   │   ├── SkPaint.h
+        │   │   ├── SkPath.h
+        │   │   ├── SkPathBuilder.h
+        │   │   ├── SkPathEffect.h
+        │   │   ├── SkPathIter.h
+        │   │   ├── SkPathMeasure.h
+        │   │   ├── SkPathTypes.h
+        │   │   ├── SkPathUtils.h
+        │   │   ├── SkPicture.h
+        │   │   ├── SkPictureRecorder.h
+        │   │   ├── SkPixelRef.h
+        │   │   ├── SkPixmap.h
+        │   │   ├── SkPoint.h
+        │   │   ├── SkPoint3.h
+        │   │   ├── SkRRect.h
+        │   │   ├── SkRSXform.h
+        │   │   ├── SkRasterHandleAllocator.h
+        │   │   ├── SkRecorder.h
+        │   │   ├── SkRect.h
+        │   │   ├── SkRefCnt.h
+        │   │   ├── SkRegion.h
+        │   │   ├── SkSamplingOptions.h
+        │   │   ├── SkScalar.h
+        │   │   ├── SkSerialProcs.h
+        │   │   ├── SkShader.h
+        │   │   ├── SkSize.h
+        │   │   ├── SkSpan.h
+        │   │   ├── SkStream.h
+        │   │   ├── SkString.h
+        │   │   ├── SkStrokeRec.h
+        │   │   ├── SkSurface.h
+        │   │   ├── SkSurfaceProps.h
+        │   │   ├── SkSwizzle.h
+        │   │   ├── SkTextBlob.h
+        │   │   ├── SkTextureCompressionType.h
+        │   │   ├── SkTileMode.h
+        │   │   ├── SkTiledImageUtils.h
+        │   │   ├── SkTraceMemoryDump.h
+        │   │   ├── SkTypeface.h
+        │   │   ├── SkTypes.h
+        │   │   ├── SkUnPreMultiply.h
+        │   │   ├── SkVertices.h
+        │   │   ├── SkYUVAInfo.h
+        │   │   └── SkYUVAPixmaps.h
+        │   ├── docs
+        │   │   ├── BUILD.bazel
+        │   │   ├── SkMultiPictureDocument.h
+        │   │   ├── SkPDFDocument.h
+        │   │   ├── SkPDFJpegHelpers.h
+        │   │   └── SkXPSDocument.h
+        │   ├── effects
+        │   │   ├── BUILD.bazel
+        │   │   ├── Sk1DPathEffect.h
+        │   │   ├── Sk2DPathEffect.h
+        │   │   ├── SkBlenders.h
+        │   │   ├── SkBlurMaskFilter.h
+        │   │   ├── SkColorMatrix.h
+        │   │   ├── SkColorMatrixFilter.h
+        │   │   ├── SkCornerPathEffect.h
+        │   │   ├── SkDashPathEffect.h
+        │   │   ├── SkDiscretePathEffect.h
+        │   │   ├── SkGradientShader.h
+        │   │   ├── SkHighContrastFilter.h
+        │   │   ├── SkImageFilters.h
+        │   │   ├── SkLumaColorFilter.h
+        │   │   ├── SkOverdrawColorFilter.h
+        │   │   ├── SkPerlinNoiseShader.h
+        │   │   ├── SkRuntimeEffect.h
+        │   │   ├── SkShaderMaskFilter.h
+        │   │   ├── SkTableMaskFilter.h
+        │   │   └── SkTrimPathEffect.h
+        │   ├── encode
+        │   │   ├── BUILD.bazel
+        │   │   ├── SkEncoder.h
+        │   │   ├── SkICC.h
+        │   │   ├── SkJpegEncoder.h
+        │   │   ├── SkPngEncoder.h
+        │   │   ├── SkPngRustEncoder.h
+        │   │   └── SkWebpEncoder.h
+        │   ├── gpu
+        │   │   ├── BUILD.bazel
+        │   │   ├── GpuTypes.h
+        │   │   ├── MutableTextureState.h
+        │   │   ├── ShaderErrorHandler.h
+        │   │   ├── ganesh
+        │   │   │   ├── BUILD.bazel
+        │   │   │   ├── GrBackendSemaphore.h
+        │   │   │   ├── GrBackendSurface.h
+        │   │   │   ├── GrContextOptions.h
+        │   │   │   ├── GrContextThreadSafeProxy.h
+        │   │   │   ├── GrDirectContext.h
+        │   │   │   ├── GrDriverBugWorkarounds.h
+        │   │   │   ├── GrDriverBugWorkaroundsAutogen.h
+        │   │   │   ├── GrExternalTextureGenerator.h
+        │   │   │   ├── GrRecordingContext.h
+        │   │   │   ├── GrTypes.h
+        │   │   │   ├── GrYUVABackendTextures.h
+        │   │   │   ├── SkImageGanesh.h
+        │   │   │   ├── SkMeshGanesh.h
+        │   │   │   ├── SkSurfaceGanesh.h
+        │   │   │   ├── d3d
+        │   │   │   │   ├── BUILD.bazel
+        │   │   │   │   ├── GrD3DBackendContext.h
+        │   │   │   │   └── GrD3DTypes.h
+        │   │   │   ├── gl
+        │   │   │   │   ├── BUILD.bazel
+        │   │   │   │   ├── GrGLAssembleHelpers.h
+        │   │   │   │   ├── GrGLAssembleInterface.h
+        │   │   │   │   ├── GrGLBackendSurface.h
+        │   │   │   │   ├── GrGLConfig.h
+        │   │   │   │   ├── GrGLDirectContext.h
+        │   │   │   │   ├── GrGLExtensions.h
+        │   │   │   │   ├── GrGLFunctions.h
+        │   │   │   │   ├── GrGLInterface.h
+        │   │   │   │   ├── GrGLMakeWebGLInterface.h
+        │   │   │   │   ├── GrGLTypes.h
+        │   │   │   │   ├── egl
+        │   │   │   │   │   ├── BUILD.bazel
+        │   │   │   │   │   └── GrGLMakeEGLInterface.h
+        │   │   │   │   ├── epoxy
+        │   │   │   │   │   ├── BUILD.bazel
+        │   │   │   │   │   └── GrGLMakeEpoxyEGLInterface.h
+        │   │   │   │   ├── glx
+        │   │   │   │   │   ├── BUILD.bazel
+        │   │   │   │   │   └── GrGLMakeGLXInterface.h
+        │   │   │   │   ├── ios
+        │   │   │   │   │   ├── BUILD.bazel
+        │   │   │   │   │   └── GrGLMakeIOSInterface.h
+        │   │   │   │   ├── mac
+        │   │   │   │   │   ├── BUILD.bazel
+        │   │   │   │   │   └── GrGLMakeMacInterface.h
+        │   │   │   │   └── win
+        │   │   │   │       ├── BUILD.bazel
+        │   │   │   │       └── GrGLMakeWinInterface.h
+        │   │   │   ├── mock
+        │   │   │   │   ├── BUILD.bazel
+        │   │   │   │   └── GrMockTypes.h
+        │   │   │   ├── mtl
+        │   │   │   │   ├── BUILD.bazel
+        │   │   │   │   ├── GrMtlBackendContext.h
+        │   │   │   │   ├── GrMtlBackendSemaphore.h
+        │   │   │   │   ├── GrMtlBackendSurface.h
+        │   │   │   │   ├── GrMtlDirectContext.h
+        │   │   │   │   ├── GrMtlTypes.h
+        │   │   │   │   └── SkSurfaceMetal.h
+        │   │   │   └── vk
+        │   │   │       ├── BUILD.bazel
+        │   │   │       ├── GrBackendDrawableInfo.h
+        │   │   │       ├── GrVkBackendSemaphore.h
+        │   │   │       ├── GrVkBackendSurface.h
+        │   │   │       ├── GrVkDirectContext.h
+        │   │   │       └── GrVkTypes.h
+        │   │   ├── graphite
+        │   │   │   ├── BUILD.bazel
+        │   │   │   ├── BackendSemaphore.h
+        │   │   │   ├── BackendTexture.h
+        │   │   │   ├── Context.h
+        │   │   │   ├── ContextOptions.h
+        │   │   │   ├── GraphiteTypes.h
+        │   │   │   ├── Image.h
+        │   │   │   ├── ImageProvider.h
+        │   │   │   ├── LogPriority.h
+        │   │   │   ├── PersistentPipelineStorage.h
+        │   │   │   ├── PrecompileContext.h
+        │   │   │   ├── Recorder.h
+        │   │   │   ├── Recording.h
+        │   │   │   ├── Surface.h
+        │   │   │   ├── TextureInfo.h
+        │   │   │   ├── YUVABackendTextures.h
+        │   │   │   ├── dawn
+        │   │   │   │   ├── BUILD.bazel
+        │   │   │   │   ├── DawnBackendContext.h
+        │   │   │   │   ├── DawnGraphiteTypes.h
+        │   │   │   │   ├── DawnTypes.h
+        │   │   │   │   └── DawnUtils.h
+        │   │   │   ├── mtl
+        │   │   │   │   ├── BUILD.bazel
+        │   │   │   │   ├── MtlBackendContext.h
+        │   │   │   │   ├── MtlGraphiteTypes.h
+        │   │   │   │   ├── MtlGraphiteTypesUtils.h
+        │   │   │   │   ├── MtlGraphiteTypes_cpp.h
+        │   │   │   │   └── MtlGraphiteUtils.h
+        │   │   │   ├── precompile
+        │   │   │   │   ├── BUILD.bazel
+        │   │   │   │   ├── PaintOptions.h
+        │   │   │   │   ├── Precompile.h
+        │   │   │   │   ├── PrecompileBase.h
+        │   │   │   │   ├── PrecompileBlender.h
+        │   │   │   │   ├── PrecompileColorFilter.h
+        │   │   │   │   ├── PrecompileImageFilter.h
+        │   │   │   │   ├── PrecompileMaskFilter.h
+        │   │   │   │   ├── PrecompileRuntimeEffect.h
+        │   │   │   │   └── PrecompileShader.h
+        │   │   │   └── vk
+        │   │   │       ├── BUILD.bazel
+        │   │   │       ├── VulkanGraphiteContext.h
+        │   │   │       ├── VulkanGraphiteTypes.h
+        │   │   │       ├── VulkanGraphiteUtils.h
+        │   │   │       └── precompile
+        │   │   │           ├── BUILD.bazel
+        │   │   │           └── VulkanPrecompileShader.h
+        │   │   ├── mtl
+        │   │   │   ├── BUILD.bazel
+        │   │   │   └── MtlMemoryAllocator.h
+        │   │   └── vk
+        │   │       ├── BUILD.bazel
+        │   │       ├── VulkanBackendContext.h
+        │   │       ├── VulkanExtensions.h
+        │   │       ├── VulkanMemoryAllocator.h
+        │   │       ├── VulkanMutableTextureState.h
+        │   │       ├── VulkanPreferredFeatures.h
+        │   │       └── VulkanTypes.h
+        │   ├── pathops
+        │   │   ├── BUILD.bazel
+        │   │   └── SkPathOps.h
+        │   ├── ports
+        │   │   ├── BUILD.bazel
+        │   │   ├── SkCFObject.h
+        │   │   ├── SkFontConfigInterface.h
+        │   │   ├── SkFontMgr_FontConfigInterface.h
+        │   │   ├── SkFontMgr_Fontations.h
+        │   │   ├── SkFontMgr_android.h
+        │   │   ├── SkFontMgr_android_ndk.h
+        │   │   ├── SkFontMgr_data.h
+        │   │   ├── SkFontMgr_directory.h
+        │   │   ├── SkFontMgr_empty.h
+        │   │   ├── SkFontMgr_fontconfig.h
+        │   │   ├── SkFontMgr_fuchsia.h
+        │   │   ├── SkFontMgr_mac_ct.h
+        │   │   ├── SkFontScanner_Fontations.h
+        │   │   ├── SkFontScanner_FreeType.h
+        │   │   ├── SkImageGeneratorCG.h
+        │   │   ├── SkImageGeneratorNDK.h
+        │   │   ├── SkImageGeneratorWIC.h
+        │   │   ├── SkTypeface_fontations.h
+        │   │   ├── SkTypeface_mac.h
+        │   │   └── SkTypeface_win.h
+        │   ├── private
+        │   │   ├── BUILD.bazel
+        │   │   ├── OWNERS
+        │   │   ├── SkEncodedInfo.h
+        │   │   ├── SkExif.h
+        │   │   ├── SkGainmapInfo.h
+        │   │   ├── SkGainmapShader.h
+        │   │   ├── SkHdrMetadata.h
+        │   │   ├── SkIDChangeListener.h
+        │   │   ├── SkJpegGainmapEncoder.h
+        │   │   ├── SkJpegMetadataDecoder.h
+        │   │   ├── SkPathRef.h
+        │   │   ├── SkSLSampleUsage.h
+        │   │   ├── SkWeakRefCnt.h
+        │   │   ├── SkXmp.h
+        │   │   ├── base
+        │   │   │   ├── BUILD.bazel
+        │   │   │   ├── README.md
+        │   │   │   ├── SingleOwner.h
+        │   │   │   ├── SkAPI.h
+        │   │   │   ├── SkASAN.h
+        │   │   │   ├── SkAlign.h
+        │   │   │   ├── SkAlignedStorage.h
+        │   │   │   ├── SkAnySubclass.h
+        │   │   │   ├── SkAssert.h
+        │   │   │   ├── SkAttributes.h
+        │   │   │   ├── SkCPUTypes.h
+        │   │   │   ├── SkContainers.h
+        │   │   │   ├── SkDebug.h
+        │   │   │   ├── SkDeque.h
+        │   │   │   ├── SkFeatures.h
+        │   │   │   ├── SkFixed.h
+        │   │   │   ├── SkFloatingPoint.h
+        │   │   │   ├── SkLoadUserConfig.h
+        │   │   │   ├── SkMacros.h
+        │   │   │   ├── SkMalloc.h
+        │   │   │   ├── SkMath.h
+        │   │   │   ├── SkMutex.h
+        │   │   │   ├── SkNoncopyable.h
+        │   │   │   ├── SkOnce.h
+        │   │   │   ├── SkPoint_impl.h
+        │   │   │   ├── SkSafe32.h
+        │   │   │   ├── SkSemaphore.h
+        │   │   │   ├── SkSpan_impl.h
+        │   │   │   ├── SkTArray.h
+        │   │   │   ├── SkTDArray.h
+        │   │   │   ├── SkTFitsIn.h
+        │   │   │   ├── SkTLogic.h
+        │   │   │   ├── SkTPin.h
+        │   │   │   ├── SkTemplates.h
+        │   │   │   ├── SkThreadAnnotations.h
+        │   │   │   ├── SkThreadID.h
+        │   │   │   ├── SkTo.h
+        │   │   │   └── SkTypeTraits.h
+        │   │   ├── chromium
+        │   │   │   ├── BUILD.bazel
+        │   │   │   ├── GrDeferredDisplayList.h
+        │   │   │   ├── GrDeferredDisplayListRecorder.h
+        │   │   │   ├── GrPromiseImageTexture.h
+        │   │   │   ├── GrSurfaceCharacterization.h
+        │   │   │   ├── GrVkSecondaryCBDrawContext.h
+        │   │   │   ├── SkChromeRemoteGlyphCache.h
+        │   │   │   ├── SkDiscardableMemory.h
+        │   │   │   ├── SkImageChromium.h
+        │   │   │   ├── SkPMColor.h
+        │   │   │   └── Slug.h
+        │   │   └── gpu
+        │   │       ├── BUILD.bazel
+        │   │       ├── ganesh
+        │   │       │   ├── BUILD.bazel
+        │   │       │   ├── GrContext_Base.h
+        │   │       │   ├── GrD3DTypesMinimal.h
+        │   │       │   ├── GrImageContext.h
+        │   │       │   ├── GrTextureGenerator.h
+        │   │       │   └── GrTypesPriv.h
+        │   │       └── vk
+        │   │           ├── BUILD.bazel
+        │   │           └── SkiaVulkan.h
+        │   ├── sksl
+        │   │   ├── BUILD.bazel
+        │   │   ├── SkSLDebugTrace.h
+        │   │   └── SkSLVersion.h
+        │   ├── svg
+        │   │   ├── BUILD.bazel
+        │   │   └── SkSVGCanvas.h
+        │   ├── third_party
+        │   │   └── vulkan
+        │   │       ├── BUILD.bazel
+        │   │       ├── LICENSE
+        │   │       └── vulkan
+        │   │           ├── vk_icd.h
+        │   │           ├── vk_layer.h
+        │   │           ├── vk_platform.h
+        │   │           ├── vk_video
+        │   │           │   ├── vulkan_video_codec_av1std.h
+        │   │           │   ├── vulkan_video_codec_av1std_decode.h
+        │   │           │   ├── vulkan_video_codec_av1std_encode.h
+        │   │           │   ├── vulkan_video_codec_h264std.h
+        │   │           │   ├── vulkan_video_codec_h264std_decode.h
+        │   │           │   ├── vulkan_video_codec_h264std_encode.h
+        │   │           │   ├── vulkan_video_codec_h265std.h
+        │   │           │   ├── vulkan_video_codec_h265std_decode.h
+        │   │           │   ├── vulkan_video_codec_h265std_encode.h
+        │   │           │   └── vulkan_video_codecs_common.h
+        │   │           ├── vulkan.h
+        │   │           ├── vulkan_android.h
+        │   │           ├── vulkan_beta.h
+        │   │           ├── vulkan_core.h
+        │   │           ├── vulkan_directfb.h
+        │   │           ├── vulkan_fuchsia.h
+        │   │           ├── vulkan_ggp.h
+        │   │           ├── vulkan_ios.h
+        │   │           ├── vulkan_macos.h
+        │   │           ├── vulkan_metal.h
+        │   │           ├── vulkan_screen.h
+        │   │           ├── vulkan_vi.h
+        │   │           ├── vulkan_wayland.h
+        │   │           ├── vulkan_win32.h
+        │   │           ├── vulkan_xcb.h
+        │   │           ├── vulkan_xlib.h
+        │   │           └── vulkan_xlib_xrandr.h
+        │   └── utils
+        │       ├── BUILD.bazel
+        │       ├── SkCamera.h
+        │       ├── SkCanvasStateUtils.h
+        │       ├── SkCustomTypeface.h
+        │       ├── SkEventTracer.h
+        │       ├── SkNWayCanvas.h
+        │       ├── SkNoDrawCanvas.h
+        │       ├── SkNullCanvas.h
+        │       ├── SkOrderedFontMgr.h
+        │       ├── SkPaintFilterCanvas.h
+        │       ├── SkParse.h
+        │       ├── SkParsePath.h
+        │       ├── SkShadowUtils.h
+        │       ├── SkTextUtils.h
+        │       ├── SkTraceEventPhase.h
+        │       └── mac
+        │           ├── BUILD.bazel
+        │           └── SkCGUtils.h
+        └── lib
+            └── libskia.a
+
+64 directories, 483 files

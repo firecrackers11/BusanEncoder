@@ -1,0 +1,50 @@
+syntax = "proto3";
+
+package SpeedPlayer.Protos;
+
+service EncoderService {
+  // 양방향 스트리밍: 인코더가 접속하면 연결을 유지하며 서로 데이터를 주고받음
+  rpc ConnectStream (stream EncoderEvent) returns (stream EncoderCommand);
+}
+
+// [Player -> Encoder] 명령
+message EncoderCommand {
+  enum CommandType {
+    NONE = 0;
+    START_RECORDING = 1; // 경기 시작 전 2분 전쯤에 녹화를 한다.
+    STOP_RECORDING = 2;
+    UPDATE_CORNER = 3; // text_data가 같이 전달된다. lap_corner(ex. 01_08)
+    UPDATE_LAP_TEXT = 4; // text_data가 같이 전달된다. lap/total_lap(ex. 01/05)
+    UPDATE_LAST200M = 5; // text_data가 같이 전달된다. 200M 02:30.20
+    RESET_GAME = 6; // round 정보를 갱신한다. round 가 같이 전달된다.
+    START_GAME = 7; // 녹화 중 실제 경기를 시작한다.
+    END_GAME = 8; // 경기가 끝난다. START_GAME 반대 개념으로 정의는 하지만 실제 사용하지는 않는다.
+    POWER_OFF = 99;
+  }
+
+  CommandType command_type = 1;
+  int32 round = 2;
+  int32 retry_count = 3;
+  int32 lap = 4;
+  int32 corner = 5;
+  string text_data = 6; // LapTime 등
+  string date = 7; // "YYYY_MM_DD"
+  string recording_file_name = 8;
+}
+
+// [Encoder -> Player] 이벤트/상태
+message EncoderEvent {
+  enum EventType {
+    connected = 0;
+    encoding_completed = 1;
+    encoding_failed = 2;
+    file_transfer_completed = 3;
+    isRecording = 4;
+    error = 99;
+  }
+
+  EventType type = 1;
+  string encoder_name = 2;
+  string message = 3;
+  string file_path = 4;
+}

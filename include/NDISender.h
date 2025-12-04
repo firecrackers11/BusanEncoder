@@ -35,7 +35,7 @@ public:
     bool initialize(const std::string& sourceName,
                    int width,
                    int height,
-                   int framerate = 50,
+                   double framerate = 50,
                    const char* groups = nullptr);
 
     /**
@@ -88,7 +88,7 @@ private:
     // 비디오 설정
     int width;
     int height;
-    int framerate;
+    double framerate;
     std::string sourceName;
 
     // NDI 비디오 프레임 구조체 (재사용)

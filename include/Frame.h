@@ -3,6 +3,7 @@
 
 #include <cstdint>
 #include <cstddef>
+#include <string>
 
 struct Frame {
     uint8_t* data;          // 프레임 데이터 (UYVY 포맷)
@@ -20,12 +21,22 @@ struct Frame {
 struct Command {
     enum Type { 
         START_GAME, 
-        STOP_GAME, 
+        STOP_GAME,
+        RESET_GAME,
         START_RECORDING, 
-        STOP_RECORDING, 
+        STOP_RECORDING,
+        UPDATE_CORNER,
+        UPDATE_LAP_TEXT,
+        UPDATE_LAST200M,
         SHUTDOWN 
     };
     Type type;
+    int round;
+    int lap;
+    int corner;
+    std::string text_data;
+    std::string date;
+    std::string recording_file_name;
 };
 
 struct EncodingFrame {

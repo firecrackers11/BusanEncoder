@@ -21,7 +21,7 @@ public:
     bool initialize(const std::string& devicePath,
                    int width = 1920,
                    int height = 1080,
-                   int framerate = 50);
+                   double framerate = 50);
     bool start();
     void stop();
 
@@ -32,7 +32,7 @@ public:
     // 설정 조회
     int getWidth() const { return width; }
     int getHeight() const { return height; }
-    int getFramerate() const { return framerate; }
+    double getFramerate() const { return framerate; }
     uint32_t getPixelFormat() const { return pixelFormat; }
     bool isFormatConversionNeeded() const { return needConversion; }
     bool isRunning() const { return running; }
@@ -60,7 +60,7 @@ private:
     // 비디오 설정
     int width;
     int height;
-    int framerate;
+    double framerate;
     uint32_t pixelFormat;       // 실제 사용되는 V4L2 포맷
     size_t frameSize;           // 프레임 크기 (바이트)
     bool needConversion;        // YUYV->UYVY 변환 필요 여부

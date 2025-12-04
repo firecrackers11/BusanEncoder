@@ -31,7 +31,7 @@ UVCCapture::~UVCCapture() {
 // ============================================================================
 
 bool UVCCapture::initialize(const std::string& devicePath,
-                            int width, int height, int framerate) {
+                            int width, int height, double framerate) {
     try {
         this->width = width;
         this->height = height;

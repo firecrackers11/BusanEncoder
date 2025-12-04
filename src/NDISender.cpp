@@ -24,7 +24,7 @@ NDISender::~NDISender() {
 bool NDISender::initialize(const std::string& sourceName,
                           int width,
                           int height,
-                          int framerate,
+                          double framerate,
                           const char* groups) {
     if (isInitialized) {
         std::cerr << "[NDISender] Already initialized" << std::endl;
@@ -140,8 +140,8 @@ bool NDISender::sendFrame(const uint8_t* data,
         // 디버그 출력 (매 100 프레임마다)
         if (totalFramesSent % 100 == 0) {
             int connections = getConnectionCount();
-            std::cout << "[NDISender] Frame " << totalFramesSent
-                      << " sent (connections: " << connections << ")" << std::endl;
+            //std::cout << "[NDISender] Frame " << totalFramesSent
+            //          << " sent (connections: " << connections << ")" << std::endl;
         }
 
         return true;

@@ -10,7 +10,7 @@ public:
     H264Encoder();
     ~H264Encoder();
     
-    bool initialize(int width, int height, int fps, const std::string& outputPath);
+    bool initialize(int width, int height, double fps, const std::string& outputPath);
     bool encodeFrame(const uint8_t* data, size_t size);
     void close();
     
@@ -20,7 +20,7 @@ private:
     
     int width;
     int height;
-    int fps;
+    double fps;
     std::string outputPath;
 };
 
