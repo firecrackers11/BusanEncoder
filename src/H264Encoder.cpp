@@ -1,6 +1,8 @@
 #include "H264Encoder.h"
 #include <iostream>
 #include <sstream>
+#include "spdlog/spdlog.h"
+#include "spdlog/sinks/rotating_file_sink.h" // 파일 용량 제한 및 순환 저장
 
 H264Encoder::H264Encoder() 
     : ffmpegPipe(nullptr), isRunning(false), 
@@ -21,44 +23,31 @@ bool H264Encoder::initialize(int w, int h, double f, const std::string& outPath)
 
     std::ostringstream cmd;
     cmd << "ffmpeg -y"
-        // VAAPI 디바이스 초기화
-        << " -vaapi_device /dev/dri/renderD128"
-
-        // 입력 설정
-        << " -f rawvideo"
-        << " -pix_fmt uyvy422"                    // YUYV 입력 포맷
-        << " -s " << width << "x" << height
-        << " -r " << fps
-        << " -i pipe:0"
-
-        // 비디오 코덱 설정 (VAAPI)
-        << " -c:v h264_vaapi"
-
-        // GOP 설정
-        << " -g 1"                                // GOP 크기 (매 프레임 인코딩)
-        << " -forced-idr 1"                       // IDR 프레임 강제
-
-        // VAAPI용 픽셀 포맷 변환 및 하드웨어 업로드
-        << " -vf 'format=nv12,hwupload'"
-
-        // 인코딩 품질 설정
-        << " -b:v 40M"                          // 비트레이트 5000 Kbps
-        << " -compression_level 4"                // 0-7, 낮을수록 빠름
-        << " -profile:v high"                     // 프로파일
-
-        // 출력
-        << " " << outputPath
-        << " 2>&1";
+    << " -f rawvideo"
+    << " -pix_fmt uyvy422"
+    << " -s " << width << "x" << height
+    << " -r " << fps
+    << " -i pipe:0"
+    // 하드웨어 인코딩 대신 CPU 인코딩
+    << " -c:v libx264"
+    << " -pix_fmt yuv420p"
+    << " -preset veryfast"
+    << " -crf 20"
+    << " -g 1"           // GOP 크기를 1로 고정 (모든 프레임이 I-Frame)
+    << " -bf 0"          // B-Frame 사용 안 함 (이전 파일은 2였음)
+    << " -f mp4"
+    << " " << outputPath
+    << " 2>&1";
 
     ffmpegPipe = popen(cmd.str().c_str(), "w");
 
     if (!ffmpegPipe) {
-        std::cerr << "Failed to open FFmpeg pipe" << std::endl;
+        spdlog::error("Failed to open FFmpeg pipe");
         return false;
     }
 
     isRunning = true;
-    std::cout << "H264Encoder initialized (VAAPI): " << outputPath << std::endl;
+    spdlog::error("H264Encoder initialized (VAAPI): ");
     return true;
 }
 
@@ -69,7 +58,7 @@ bool H264Encoder::encodeFrame(const uint8_t* data, size_t size) {
 
     size_t written = fwrite(data, 1, size, ffmpegPipe);
     if (written != size) {
-        std::cerr << "Failed to write frame to FFmpeg" << std::endl;
+        spdlog::error("Failed to write frame to FFmpeg");
         return false;
     }
 
@@ -87,5 +76,5 @@ void H264Encoder::close() {
     }
 
     isRunning = false;
-    std::cout << "H264Encoder closed" << std::endl;
+    spdlog::error("H264Encoder closed");
 }

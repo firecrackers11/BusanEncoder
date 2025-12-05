@@ -3,6 +3,8 @@
 #include <iostream>
 #include <chrono>
 #include <filesystem>
+#include "spdlog/spdlog.h"
+#include "spdlog/sinks/rotating_file_sink.h" // 파일 용량 제한 및 순환 저장
 
 EncodeWorker::EncodeWorker() 
     : running(false), gameStarted(false), recording(false), frameCounter(0),
@@ -11,6 +13,10 @@ EncodeWorker::EncodeWorker()
 
 EncodeWorker::~EncodeWorker() {
     stop();
+}
+
+std::string EncodeWorker::getCameraName() {
+    return cameraName;
 }
 
 bool EncodeWorker::initialize() {
@@ -310,7 +316,7 @@ void EncodeWorker::handleCommand(const Command& cmd) {
             break;
 
         case Command::UPDATE_LAST200M:
-            subtitle.updateLapText(cmd.text_data);
+            subtitle.triggerLast200m(cmd.text_data);
             break;
 
         case Command::SHUTDOWN:

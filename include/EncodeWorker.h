@@ -24,7 +24,7 @@ public:
     void start();
     void stop();
     void pushCommand(Command cmd);
-
+    std::string getCameraName();
 private:
     UVCCapture capture;
     SubtitleRenderer subtitle;

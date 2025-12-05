@@ -1,8 +1,10 @@
 #include "EncoderGrpcClient.h"
 #include <iostream>
+#include "spdlog/spdlog.h"
+#include "spdlog/sinks/rotating_file_sink.h" // 파일 용량 제한 및 순환 저장
 
-EncoderGrpcClient::EncoderGrpcClient(std::shared_ptr<Channel> channel, EncodeWorker& worker)
-    : stub_(EncoderService::NewStub(channel)), worker_(worker), running_(false) {}
+EncoderGrpcClient::EncoderGrpcClient(std::shared_ptr<Channel> channel, EncodeWorker& worker, std::string name)
+    : stub_(EncoderService::NewStub(channel)), worker_(worker), running_(false), encoder_name(name) {}
 
 EncoderGrpcClient::~EncoderGrpcClient() {
     Stop();
@@ -37,18 +39,18 @@ void EncoderGrpcClient::SendEvent(EncoderEvent::EventType type, const std::strin
     EncoderEvent event;
     event.set_type(type);
     event.set_message(msg);
-    // event.set_encoder_name("CAM_1"); // 필요 시 설정
+    event.set_encoder_name(encoder_name);
     
     // 서버(재생기)로 이벤트 전송
     if (!stream_->Write(event)) {
-        std::cerr << "[gRPC] Failed to write event." << std::endl;
+        spdlog::error("[gRPC] Failed to write event.");
         // 연결이 끊긴 경우 처리가 필요할 수 있음
     }
 }
 
 void EncoderGrpcClient::AsyncCompleteRpc() {
     while (running_) {
-        std::cout << "[gRPC] Connecting to Player..." << std::endl;
+        spdlog::info("[gRPC] Connecting to Player...");
         
         context_ = std::make_unique<ClientContext>();
         // 양방향 스트림 연결 시도
@@ -60,13 +62,13 @@ void EncoderGrpcClient::AsyncCompleteRpc() {
         EncoderCommand command;
         // Read()는 블로킹 함수입니다. 서버에서 메시지가 올 때까지 대기합니다.
         while (running_ && stream_->Read(&command)) {
-            std::cout << "[gRPC] Command Received: " << command.command_type() << std::endl;
+            spdlog::info("[gRPC] Command Received: ");
 
             // Proto 커맨드를 EncodeWorker 커맨드로 변환
             // [cite: 7, 8] Proto 정의에 따른 커맨드 매핑
             switch (command.command_type()) {
                 case EncoderCommand::START_RECORDING:
-                    std::cout << " -> Action: Start Recording" << std::endl;
+                    spdlog::info(" -> Action: Start Recording");
                     worker_.pushCommand(
                         {
                             .type = Command::START_RECORDING,
@@ -75,7 +77,7 @@ void EncoderGrpcClient::AsyncCompleteRpc() {
                     break;
                     
                 case EncoderCommand::STOP_RECORDING:
-                    std::cout << " -> Action: Stop Recording" << std::endl;
+                    spdlog::info(" -> Action: Stop Recording");
                     worker_.pushCommand({Command::STOP_RECORDING});
                     break;
 
@@ -120,7 +122,7 @@ void EncoderGrpcClient::AsyncCompleteRpc() {
                     break;
 
                 case EncoderCommand::POWER_OFF: //  99번
-                    std::cout << " -> Action: Remote Shutdown Requested" << std::endl;
+                    spdlog::info(" -> Action: Remote Shutdown Requested");
 
                     // 메인 스레드에 알림 (true: PC 전원도 꺼라)
                     if (shutdown_handler_) {
@@ -131,13 +133,13 @@ void EncoderGrpcClient::AsyncCompleteRpc() {
                 
                 // 필요한 경우 UPDATE_CORNER 등 추가 구현
                 default:
-                    std::cout << " -> Unknown Command Type" << std::endl;
+                    spdlog::error(" -> Unknown Command Type");
                     break;
             }
         }
 
         if (running_) {
-            std::cerr << "[gRPC] Stream disconnected. Retrying in 3 seconds..." << std::endl;
+            spdlog::info("[gRPC] Stream disconnected. Retrying in 3 seconds...");
             std::this_thread::sleep_for(std::chrono::seconds(3));
             
             std::lock_guard<std::mutex> lock(stream_mutex_);

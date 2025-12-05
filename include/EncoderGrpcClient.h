@@ -18,7 +18,7 @@ using SpeedPlayer::Protos::EncoderEvent;
 class EncoderGrpcClient {
 public:
     // 생성자: 접속할 서버 주소(재생기 IP:Port)와 워커 참조
-    EncoderGrpcClient(std::shared_ptr<Channel> channel, EncodeWorker& worker);
+    EncoderGrpcClient(std::shared_ptr<Channel> channel, EncodeWorker& worker, std::string name);
     ~EncoderGrpcClient();
 
     // gRPC 통신 시작 (별도 스레드에서 실행됨)
@@ -48,6 +48,7 @@ private:
     std::thread client_thread_;
     std::atomic<bool> running_;
     std::mutex stream_mutex_; // Write 동시성 제어용
+    std::string encoder_name;
 
     std::function<void(bool)> shutdown_handler_;
 };

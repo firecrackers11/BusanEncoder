@@ -14,6 +14,8 @@ list(APPEND CMAKE_PREFIX_PATH "$ENV{HOME}/.local")
 find_package(absl CONFIG REQUIRED)
 find_package(Protobuf CONFIG REQUIRED)
 find_package(gRPC CONFIG REQUIRED)
+find_package(fmt REQUIRED)
+find_package(spdlog REQUIRED)
 
 # 생성된 pb 소스들
 set(PROTO_SRCS
@@ -112,4 +114,6 @@ target_link_libraries(EncodeWorker PUBLIC
 
         gRPC::grpc++                   # ★ 이게 핵심
         protobuf::libprotobuf          # (상황에 따라 필요)
+        fmt::fmt-header-only
+        spdlog::spdlog_header_only
 )
