@@ -121,6 +121,7 @@ void EncodeWorker::processLoop() {
         Frame* frame = captureBuffer.pop();
         if (!frame) break;
 
+        if (processing)
         long timeBasedFrameIndex = 0; // 50fps 기준 프레임 인덱스 (0, 1, 2...)
         if (recording && gameStarted) {
             // 1. 현재 시점과 시작 시점의 차이 계산 (마이크로초)
@@ -134,7 +135,7 @@ void EncodeWorker::processLoop() {
 
         // 3. 자막 렌더러에 "50fps 기준 인덱스" 전달
         // timestamp는 실제 프레임 캡처 시간 전달 (싱크 맞추기 위함)
-        subtitle.renderSubtitle(frame, timeBasedFrameIndex, frame->timestamp);
+        //subtitle.renderSubtitle(frame, timeBasedFrameIndex, frame->timestamp);
         
         ndiBuffer.push(frame->data, frame->dataSize, frame->width, frame->height);
         

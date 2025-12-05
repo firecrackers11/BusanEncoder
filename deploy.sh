@@ -7,7 +7,7 @@ TARGET_BASE_DIR="/mnt/encoder/pgm"
 SERVICE_NAME="encodeworker.service" # 서비스 이름 변수 처리
 
 # 배포할 소스 파일
-SOURCE_EXECUTABLE="./cmake-build-debug/EncodeWorker"
+SOURCE_EXECUTABLE="./cmake-build-release/EncodeWorker"
 SOURCE_CONFIG="./config.ini" 
 
 # --- 함수 정의 ---
