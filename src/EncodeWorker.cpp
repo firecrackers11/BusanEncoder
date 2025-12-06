@@ -4,15 +4,22 @@
 #include <chrono>
 #include <filesystem>
 #include "spdlog/spdlog.h"
-#include "spdlog/sinks/rotating_file_sink.h" // 파일 용량 제한 및 순환 저장
+#include "spdlog/sinks/rotating_file_sink.h"
 
-EncodeWorker::EncodeWorker() 
+EncodeWorker::EncodeWorker()
     : running(false), gameStarted(false), recording(false), frameCounter(0),
+      framePool(nullptr),
       captureBuffer(30, running), ndiBuffer(30, running), encodeBuffer(30, running) {
 }
 
 EncodeWorker::~EncodeWorker() {
     stop();
+
+    // FramePool 정리
+    if (framePool) {
+        delete framePool;
+        framePool = nullptr;
+    }
 }
 
 std::string EncodeWorker::getCameraName() {
@@ -26,19 +33,14 @@ bool EncodeWorker::initialize() {
     std::filesystem::path configPath;
 
     if (count != -1) {
-        // 실행 파일의 전체 경로 (예: /home/user/project/build/app)
         std::filesystem::path exePath(std::string(result, count));
-
-        // 실행 파일이 있는 디렉토리 + config.toml (예: /home/user/project/build/config.toml)
         configPath = exePath.parent_path() / "config.toml";
     } else {
-        // 실패 시 혹시 모르니 기본값 사용
         configPath = "config.toml";
     }
 
     std::cout << "[Info] Loading config from: " << configPath.string() << std::endl;
 
-    // 계산된 절대 경로를 넘겨줍니다.
     AppSettings settings = ConfigLoader::loadAppSettings(configPath.string());
 
     cameraName = settings.cameraAlias;
@@ -47,22 +49,40 @@ bool EncodeWorker::initialize() {
 
     std::cout << "configs Frame Rate: " << frame_rate << std::endl;
 
-    if (!capture.initialize("/dev/video0", 1920, 1080, frame_rate)) {
+    // ============================================================================
+    // FramePool 초기화 (핵심 개선 사항!)
+    // ============================================================================
+    // UYVY 포맷: width * height * 2 bytes
+    size_t frameSize = 1920 * 1080 * 2;
+
+    // 15개의 Frame을 미리 할당
+    // - 4개: V4L2 버퍼
+    // - 30개: captureBuffer 최대 크기
+    // - 여유분 고려하여 약간 더 할당
+    // 실제로는 captureBuffer 크기 + 처리 중인 프레임 수 정도면 충분
+    framePool = new FramePool(40, 1920, 1080, frameSize);
+
+    std::cout << "[EncodeWorker] Frame pool created" << std::endl;
+
+    // ============================================================================
+    // UVCCapture 초기화 (FramePool 전달)
+    // ============================================================================
+    if (!capture.initialize("/dev/video0", 1920, 1080, frame_rate, framePool)) {
         std::cerr << "Failed to initialize UVC capture" << std::endl;
         return false;
     }
-    
+
     if (!subtitle.initialize(settings)) {
         std::cerr << "Failed to initialize subtitle renderer" << std::endl;
         return false;
     }
-    
+
     if (!ndiSender.initialize("GameStream", 1920, 1080, frame_rate)) {
         std::cerr << "Failed to initialize NDI sender" << std::endl;
         return false;
     }
-    
-    std::cout << "EncodeWorker initialized dfff" << frame_rate << std::endl;
+
+    std::cout << "EncodeWorker initialized with frame rate: " << frame_rate << std::endl;
     return true;
 }
 
@@ -74,26 +94,33 @@ void EncodeWorker::start() {
     encodeThread = std::thread(&EncodeWorker::encodeLoop, this);
     ndiThread = std::thread(&EncodeWorker::ndiLoop, this);
     commandThread = std::thread(&EncodeWorker::commandLoop, this);
-    
+
     std::cout << "EncodeWorker started" << std::endl;
 }
 
 void EncodeWorker::stop() {
     if (!running) return;
-    
+
     running = false;
-    
+
+    // 모든 대기 중인 스레드 깨우기
     captureBuffer.wakeAll();
     ndiBuffer.wakeAll();
     encodeBuffer.wakeAll();
     commandCV.notify_all();
-    
+
+    // FramePool도 종료
+    if (framePool) {
+        framePool->shutdown();
+    }
+
+    // 스레드 종료 대기
     if (captureThread.joinable()) captureThread.join();
     if (processThread.joinable()) processThread.join();
     if (encodeThread.joinable()) encodeThread.join();
     if (ndiThread.joinable()) ndiThread.join();
     if (commandThread.joinable()) commandThread.join();
-    
+
     std::cout << "EncodeWorker stopped" << std::endl;
 }
 
@@ -105,14 +132,19 @@ void EncodeWorker::pushCommand(Command cmd) {
 
 void EncodeWorker::captureLoop() {
     capture.start();
-    
+
     while (running) {
         Frame* frame = capture.captureFrame();
         if (frame) {
+            // Frame을 버퍼에 푸시
+            // 주의: captureBuffer는 Frame 포인터를 받으므로 소유권이 이동됨
             captureBuffer.push(frame);
+        } else {
+            // 프레임이 없으면 짧게 대기
+            std::this_thread::sleep_for(std::chrono::microseconds(100));
         }
     }
-    
+
     std::cout << "Capture loop ended" << std::endl;
 }
 
@@ -121,31 +153,33 @@ void EncodeWorker::processLoop() {
         Frame* frame = captureBuffer.pop();
         if (!frame) break;
 
-        if (processing)
-        long timeBasedFrameIndex = 0; // 50fps 기준 프레임 인덱스 (0, 1, 2...)
+        // ============================================================================
+        // 핵심 개선: Frame을 즉시 풀로 반환!
+        // ============================================================================
+        // 더 이상 delete하지 않고 풀로 반환
+        // 이렇게 하면 V4L2 캡처가 빠르게 다음 프레임을 받을 수 있습니다
+        capture.releaseFrame(frame);
+
+        // 타임 기반 프레임 인덱스 계산 (필요시)
+        long timeBasedFrameIndex = 0;
         if (recording && gameStarted) {
-            // 1. 현재 시점과 시작 시점의 차이 계산 (마이크로초)
             auto now = std::chrono::steady_clock::now();
             auto elapsedMicro = std::chrono::duration_cast<std::chrono::microseconds>(now - startTime).count();
-
-            // 2. 50fps 기준(20ms = 20000us)으로 몇 번째 프레임인지 계산 (내림 처리)
-            // 예: 16ms 경과 -> 0번, 22ms 경과 -> 1번, 35ms 경과 -> 1번, 41ms 경과 -> 2번
-            timeBasedFrameIndex = elapsedMicro / 20000;
+            timeBasedFrameIndex = elapsedMicro / 20000;  // 50fps 기준
         }
 
-        // 3. 자막 렌더러에 "50fps 기준 인덱스" 전달
-        // timestamp는 실제 프레임 캡처 시간 전달 (싱크 맞추기 위함)
-        //subtitle.renderSubtitle(frame, timeBasedFrameIndex, frame->timestamp);
-        
+        // 자막 렌더링 (필요시 주석 해제)
+        subtitle.renderSubtitle(frame, timeBasedFrameIndex, frame->timestamp);
+
+        // NDI 전송 (데이터 복사)
         ndiBuffer.push(frame->data, frame->dataSize, frame->width, frame->height);
-        
+
+        // 녹화 중이면 인코딩 버퍼에 추가
         if (recording) {
             encodeBuffer.push(frame->data, frame->dataSize);
         }
-        
-        capture.releaseFrame(frame);
     }
-    
+
     std::cout << "Process loop ended" << std::endl;
 }
 
@@ -154,26 +188,43 @@ void EncodeWorker::encodeLoop() {
         EncodingFrame frame;
         if (encodeBuffer.tryPop(frame)) {
             encoder.encodeFrame(frame.data, frame.size);
-            delete[] frame.data;
+            delete[] frame.data;  // EncodingFrame의 데이터는 복사본이므로 삭제
         } else {
             std::this_thread::sleep_for(std::chrono::milliseconds(1));
         }
     }
-    
+
     std::cout << "Encode loop ended" << std::endl;
 }
 
 void EncodeWorker::ndiLoop() {
+    // [추가] Pre-roll (초기 버퍼링) 설정
+    // 60fps 기준 10~15프레임(약 0.2초) 정도를 모아서 출발시킵니다.
+    // 이렇게 하면 수신측이 이 데이터를 한 번에 받아 초기 버퍼를 확보하게 됩니다.
+    const size_t PRE_BUFFER_THRESHOLD = 15;
+
+    std::cout << "[NDI] Buffering... waiting for " << PRE_BUFFER_THRESHOLD << " frames." << std::endl;
+
     while (running) {
+        // 버퍼가 찰 때까지 대기 (CPU 소모 방지 sleep)
+        if (ndiBuffer.size() >= PRE_BUFFER_THRESHOLD) {
+            std::cout << "[NDI] Buffer filled! Starting transmission." << std::endl;
+            break;
+        }
+        std::this_thread::sleep_for(std::chrono::milliseconds(5));
+    }
+
+    while (running) {
+        std::this_thread::sleep_for(std::chrono::milliseconds(1));
         NDIFrame* frame = ndiBuffer.pop();
         if (!frame) break;
-        
+
         ndiSender.sendFrame(frame->data, frame->size, 0);
-        
-        delete[] frame->data;
+
+        delete[] frame->data;  // NDIFrame의 데이터는 복사본이므로 삭제
         delete frame;
     }
-    
+
     std::cout << "NDI loop ended" << std::endl;
 }
 
@@ -181,16 +232,16 @@ void EncodeWorker::commandLoop() {
     while (running) {
         std::unique_lock<std::mutex> lock(commandMutex);
         commandCV.wait(lock, [this] { return !commandQueue.empty() || !running; });
-        
+
         if (!running) break;
-        
+
         Command cmd = commandQueue.front();
         commandQueue.pop();
         lock.unlock();
 
         handleCommand(cmd);
     }
-    
+
     std::cout << "Command loop ended" << std::endl;
 }
 
@@ -207,47 +258,32 @@ void EncodeWorker::handleCommand(const Command& cmd) {
             startTime = std::chrono::steady_clock::now();
             std::cout << "Game started" << std::endl;
             break;
-            
+
         case Command::STOP_GAME:
             gameStarted = false;
-
             std::cout << "Game stopped" << std::endl;
             break;
-            
+
         case Command::START_RECORDING: {
             startTime = std::chrono::steady_clock::now();
 
-            // 1. 경로 결합 (std::filesystem 활용)
             std::filesystem::path rootPath(recordingRoot);
-
-
             std::filesystem::path filePath(cameraName + "_" + cmd.recording_file_name);
-
-            // 전체 경로 객체 생성 (예: /mnt/recording/video.mp4)
             std::filesystem::path fullPath = rootPath / filePath;
 
-            // 부모 디렉토리가 존재하는지 확인하고 없으면 생성 (안전장치)
-            // 이 코드가 없으면 폴더가 없을 때 파일 생성이 실패합니다.
             if (!fullPath.parent_path().empty()) {
                 std::filesystem::create_directories(fullPath.parent_path());
             }
 
             finalRecordingPath = fullPath.string();
-
-            // 2. 임시 파일명 (.part)
-            // 인코더에는 string으로 전달
             std::string tempFilePath = finalRecordingPath + ".part";
 
             encoder.initialize(1920, 1080, frame_rate, tempFilePath);
             recording = true;
 
             try {
-                // 3. 로그 파일 경로 생성 (filesystem 활용)
-                // fullPath를 복사한 뒤 확장자만 .txt로 교체
                 std::filesystem::path logPathObj = fullPath;
                 logPathObj.replace_extension(".txt");
-
-                // string으로 변환하여 open
                 std::string logPath = logPathObj.string();
 
                 positionLogFile.open(logPath, std::ios::out | std::ios::app);
@@ -270,27 +306,23 @@ void EncodeWorker::handleCommand(const Command& cmd) {
             recording = false;
             gameStarted = false;
 
-            // 1. 인코더 닫기 (파일 기록 마무리)
-            // 주의: encoder.close()는 내부적으로 ffmpeg 파이프를 닫거나
-            // av_write_trailer()를 호출하여 파일 쓰기가 완전히 끝날 때까지 블로킹되어야 합니다.
             encoder.close();
 
-            // 2. 파일 이름 변경 (임시 -> 최종)
             if (!finalRecordingPath.empty()) {
                 std::string tempFilePath = finalRecordingPath + ".part";
 
-                // std::rename(old_name, new_name)
-                // 리눅스 파일 시스템(우분투)에서 rename은 atomic 연산에 가깝습니다.
                 if (std::rename(tempFilePath.c_str(), finalRecordingPath.c_str()) == 0) {
                     std::cout << "Recording saved successfully: " << finalRecordingPath << std::endl;
                 } else {
-                    // 실패 시 에러 출력 (권한 문제, 경로 문제 등)
                     std::perror("Failed to rename recording file");
                     std::cerr << "File remains at: " << tempFilePath << std::endl;
                 }
 
-                // 변수 초기화
                 finalRecordingPath.clear();
+            }
+
+            if (positionLogFile.is_open()) {
+                positionLogFile.close();
             }
 
             std::cout << "Recording stopped" << std::endl;
@@ -298,18 +330,9 @@ void EncodeWorker::handleCommand(const Command& cmd) {
 
         case Command::UPDATE_CORNER:
             if (recording && positionLogFile.is_open()) {
-                // 파일에 기록하고 즉시 저장 (flush)
-                // 필요하다면 포맷팅을 여기서 수행할 수도 있습니다.
-                // 현재는 서버가 준 포맷 그대로 저장한다고 가정합니다.
                 positionLogFile << cmd.text_data << std::endl;
-
-                // *중요*: 시스템이 비정상 종료되더라도 데이터가 남도록 flush 수행
                 positionLogFile.flush();
-
-                // (선택 사항) 화면에도 코너 정보를 띄워야 한다면 자막 렌더러에도 전달
-                // subtitle.updateCorner(cmd.text_data);
             }
-
             break;
 
         case Command::UPDATE_LAP_TEXT:

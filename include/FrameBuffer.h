@@ -41,7 +41,7 @@ public:
 
 class NDIFrameBuffer {
     std::queue<NDIFrame> buffer;
-    std::mutex mtx;
+    mutable std::mutex mtx;
     std::condition_variable cv;
     size_t maxSize;
     std::atomic<bool>& running;
@@ -53,6 +53,10 @@ public:
     void push(const uint8_t* data, size_t size, int width, int height);
     NDIFrame* pop();
     void wakeAll();
+    size_t size() const {
+        std::lock_guard<std::mutex> lock(mtx);
+        return buffer.size();
+    }
 };
 
 #endif // FRAME_BUFFER_H

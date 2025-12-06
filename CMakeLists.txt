@@ -60,6 +60,8 @@ set(SOURCES
         src/TextOverlayProcessor.cpp
         include/EncoderGrpcClient.h
         src/EncoderGrpcClient.cpp
+        include/FramePool.h
+        src/FramePool.cpp
 )
 
 # -------------------------------------------------------

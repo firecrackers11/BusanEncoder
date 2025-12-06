@@ -72,14 +72,15 @@ bool NDISender::initialize(const std::string& sourceName,
         videoFrame.xres = width;
         videoFrame.yres = height;
         videoFrame.FourCC = NDIlib_FourCC_type_UYVY;  // UYVY 포맷
-        videoFrame.frame_rate_N = framerate * 1000;   // 분자 (예: 50000)
-        videoFrame.frame_rate_D = 1000;               // 분모 (예: 1000)
-        videoFrame.picture_aspect_ratio = (float)width / (float)height;
+        videoFrame.frame_rate_N = 60000;//framerate * 1000;   // 분자 (예: 50000)
+        videoFrame.frame_rate_D = 1001;               // 분모 (예: 1000)
+        videoFrame.picture_aspect_ratio = 16.0f/9.0f;///(float)width / (float)height;
         videoFrame.frame_format_type = NDIlib_frame_format_type_progressive;
-        videoFrame.timecode = NDIlib_send_timecode_synthesize;  // 자동 타임코드
+        videoFrame.timecode = -1;//NDIlib_send_timecode_synthesize;  // 자동 타임코드
         videoFrame.line_stride_in_bytes = width * 2;  // UYVY는 픽셀당 2바이트
         videoFrame.p_data = nullptr;  // sendFrame()에서 설정
         videoFrame.p_metadata = nullptr;
+        videoFrame.timestamp = 0;
 
         std::cout << "[NDISender] Video frame settings:" << std::endl;
         std::cout << "  Format: UYVY (Progressive)" << std::endl;
@@ -138,11 +139,11 @@ bool NDISender::sendFrame(const uint8_t* data,
         totalFramesSent++;
 
         // 디버그 출력 (매 100 프레임마다)
-        if (totalFramesSent % 100 == 0) {
-            int connections = getConnectionCount();
+        //if (totalFramesSent % 100 == 0) {
+        //    int connections = getConnectionCount();
             //std::cout << "[NDISender] Frame " << totalFramesSent
             //          << " sent (connections: " << connections << ")" << std::endl;
-        }
+        //}
 
         return true;
 

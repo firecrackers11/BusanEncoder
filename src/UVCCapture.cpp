@@ -10,6 +10,8 @@
 #include <sys/mman.h>
 #include <linux/videodev2.h>
 #include <errno.h>
+#include <chrono> // 상단에 추가
+#include <iomanip> // 상단에 추가
 
 // ============================================================================
 // 생성자 및 소멸자
@@ -19,11 +21,18 @@ UVCCapture::UVCCapture()
     : fd(-1), running(false), buffers(nullptr), bufferCount(0),
       width(1920), height(1080), framerate(50),
       pixelFormat(V4L2_PIX_FMT_YUYV), frameSize(0),
-      needConversion(true), frameSequence(0) {
+      needConversion(true), frameSequence(0),
+      framePool(nullptr), ownsFramePool(false) {
 }
 
 UVCCapture::~UVCCapture() {
     stop();
+
+    // 내부에서 할당한 풀이면 해제
+    if (ownsFramePool && framePool) {
+        delete framePool;
+        framePool = nullptr;
+    }
 }
 
 // ============================================================================
@@ -31,7 +40,8 @@ UVCCapture::~UVCCapture() {
 // ============================================================================
 
 bool UVCCapture::initialize(const std::string& devicePath,
-                            int width, int height, double framerate) {
+                            int width, int height, double framerate,
+                            FramePool* framePool) {
     try {
         this->width = width;
         this->height = height;
@@ -57,6 +67,19 @@ bool UVCCapture::initialize(const std::string& devicePath,
         if (!allocateBuffers()) {
             cleanup();
             return false;
+        }
+
+        // 5. FramePool 설정
+        if (framePool) {
+            // 외부에서 제공된 풀 사용
+            this->framePool = framePool;
+            this->ownsFramePool = false;
+            std::cout << "[UVCCapture] Using external frame pool" << std::endl;
+        } else {
+            // 내부에서 풀 생성 (기본 10개)
+            this->framePool = new FramePool(10, this->width, this->height, frameSize);
+            this->ownsFramePool = true;
+            std::cout << "[UVCCapture] Created internal frame pool" << std::endl;
         }
 
         std::cout << "[UVCCapture] Initialization complete" << std::endl;
@@ -139,8 +162,22 @@ Frame* UVCCapture::captureFrame() {
         return nullptr;
     }
 
+    // 시간 측정을 위한 정적 변수들
+    static auto lastTime = std::chrono::steady_clock::now();
+    static int logCounter = 0;
+    static double minInterval = 1000.0;
+    static double maxInterval = 0.0;
+    static double sumInterval = 0.0;
+
+
+
+    if (!framePool) {
+        std::cerr << "[UVCCapture] Frame pool not initialized" << std::endl;
+        return nullptr;
+    }
+
     try {
-        // 버퍼 dequeue
+        // 1. V4L2 버퍼 dequeue
         v4l2_buffer buf;
         memset(&buf, 0, sizeof(buf));
         buf.type = V4L2_BUF_TYPE_VIDEO_CAPTURE;
@@ -154,11 +191,59 @@ Frame* UVCCapture::captureFrame() {
             throw std::runtime_error("VIDIOC_DQBUF failed");
         }
 
-        // Frame 객체 생성
-        Frame* frame = new Frame();
-        frame->width = width;
-        frame->height = height;
-        frame->dataSize = frameSize;  // buf.bytesused 대신 frameSize 사용 (전체 프레임)
+
+        // [측정 포인트 2] 데이터 도착 직후 시간 측정
+        auto now = std::chrono::steady_clock::now();
+
+        // 지난 프레임과의 시간차 (밀리초 단위)
+        std::chrono::duration<double, std::milli> diff = now - lastTime;
+        double intervalMs = diff.count();
+        lastTime = now;
+
+        // 통계 집계 (처음 몇 프레임은 제외)
+        if (frameSequence > 10) {
+            if (intervalMs < minInterval) minInterval = intervalMs;
+            if (intervalMs > maxInterval) maxInterval = intervalMs;
+            sumInterval += intervalMs;
+            logCounter++;
+
+            // 1초(약 60프레임)마다 통계 출력
+            if (logCounter >= 60) {
+                double avgInterval = sumInterval / logCounter;
+
+                std::cout << "[Hardware Check] Interval Avg: " << std::fixed << std::setprecision(2) << avgInterval << "ms"
+                          << " | Min: " << minInterval << "ms"
+                          << " | Max: " << maxInterval << "ms";
+
+                // 정상 범위 판별 (59.94fps = 16.68ms)
+                // 오차가 2ms 이상 나면 불안정한 것
+                if (maxInterval > 20.0 || minInterval < 13.0) {
+                    std::cout << " [UNSTABLE] -> Hardware Jitter detected!";
+                } else {
+                    std::cout << " [STABLE]";
+                }
+                std::cout << std::endl;
+
+                // 초기화
+                minInterval = 1000.0;
+                maxInterval = 0.0;
+                sumInterval = 0.0;
+                logCounter = 0;
+            }
+        }
+
+
+
+        // 2. 풀에서 사용 가능한 Frame 획득 (타임아웃 없음)
+        Frame* frame = framePool->acquire(0);
+        if (!frame) {
+            // 풀에 사용 가능한 Frame이 없음 - V4L2 버퍼를 다시 큐에 넣고 nullptr 반환
+            std::cerr << "[UVCCapture] Frame pool exhausted, dropping frame" << std::endl;
+            xioctl(VIDIOC_QBUF, &buf);
+            return nullptr;
+        }
+
+        // 3. Frame 메타데이터 업데이트
         frame->pixelFormat = pixelFormat;
         frame->timestamp = buf.timestamp.tv_sec * 1000000ULL + buf.timestamp.tv_usec;
         frame->sequence = frameSequence++;
@@ -170,23 +255,24 @@ Frame* UVCCapture::captureFrame() {
                       << ", buf.bytesused=" << buf.bytesused << std::endl;
         }
 
-        // 데이터 할당
-        frame->data = new uint8_t[frame->dataSize];
-
+        // 4. 데이터 복사
         const uint8_t* srcData = (const uint8_t*)buffers[buf.index].start;
 
         // 포맷 변환이 필요한 경우 (YUYV -> UYVY)
         if (needConversion && pixelFormat == V4L2_PIX_FMT_YUYV) {
             convertYUYVtoUYVY(srcData, frame->data, frame->dataSize);
-        } else {
+        }
+        else {
             // 직접 복사
             memcpy(frame->data, srcData, frame->dataSize);
         }
 
-        // 버퍼를 다시 큐에 넣기
+        // 5. V4L2 버퍼를 즉시 다시 큐에 넣기 (중요!)
+        // 이렇게 해야 캡처 카드가 계속 프레임을 캡처할 수 있습니다
         if (xioctl(VIDIOC_QBUF, &buf) < 0) {
-            delete[] frame->data;
-            delete frame;
+            // 실패 시 Frame을 풀로 반환하고 nullptr 반환
+            std::cerr << "[UVCCapture] VIDIOC_QBUF failed (requeue)" << std::endl;
+            framePool->release(frame);
             throw std::runtime_error("VIDIOC_QBUF failed (requeue)");
         }
 
@@ -199,11 +285,9 @@ Frame* UVCCapture::captureFrame() {
 }
 
 void UVCCapture::releaseFrame(Frame* frame) {
-    if (frame) {
-        if (frame->data) {
-            delete[] frame->data;
-        }
-        delete frame;
+    if (frame && framePool) {
+        // Frame을 풀로 반환 (메모리 해제 대신)
+        framePool->release(frame);
     }
 }
 
@@ -367,7 +451,7 @@ bool UVCCapture::allocateBuffers() {
         return false;
     }
 
-    std::cout << "[UVCCapture] Allocated " << req.count << " buffers" << std::endl;
+    std::cout << "[UVCCapture] Allocated " << req.count << " V4L2 buffers" << std::endl;
 
     // 버퍼 배열 할당
     buffers = new V4L2Buffer[req.count];
