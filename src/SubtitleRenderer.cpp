@@ -53,6 +53,8 @@ void SubtitleRenderer::renderSubtitle(Frame* frame, long frameNumber, int64_t ti
         }
     }
 
+    _processor->setRaceLapInfo(this->roundInfo);
+
     uint8_t* output = _processor->processFrame(frame->data, _bufferSize);
     //std::string timeStr = formatTime(frameNumber, 30);
     //drawText(frame, timeStr, 50, 50);
@@ -112,4 +114,10 @@ void SubtitleRenderer::reset(const std::string& roundInfo) {
     showLast200m = false;
 
     this->roundInfo = roundInfo;
+}
+
+void SubtitleRenderer::startGame() {
+    std::lock_guard<std::mutex> lock(dataMutex);
+    isRacing = true;
+    showLapInfo = true; // 경기 시작 시 정보 표시
 }

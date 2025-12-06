@@ -161,6 +161,19 @@ void TextOverlayProcessor::setRaceLapInfoInternal() {
     std::string elapsedTime = formatTime(_raceElapsedTime);
     
     std::ostringstream oss;
-    oss << _raceDate << "   " << _raceLapInfoText << "   " << elapsedTime;
+
+    // 날짜 + 공백
+    oss << _raceDate << "   ";
+
+    // [수정 부분]
+    // RR-LL-CC는 "00-00-00" 형태이므로 총 8글자입니다.
+    // std::setw(8)을 주면, 문자열이 비어있을 때 자동으로 공백 8칸을 채워줍니다.
+    // 정렬을 위해 std::left(왼쪽 정렬) 혹은 std::right(오른쪽 정렬)를 명시해도 좋으나,
+    // 꽉 차거나 비어있는 경우엔 기본 동작만으로 충분합니다.
+    oss << std::setw(8) << _raceLapInfoText;
+
+    // 공백 + 시간
+    oss << "   " << elapsedTime;
+
     _raceInfo.text = oss.str();
 }

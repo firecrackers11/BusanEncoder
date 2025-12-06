@@ -162,7 +162,7 @@ void EncodeWorker::processLoop() {
 
         // 타임 기반 프레임 인덱스 계산 (필요시)
         long timeBasedFrameIndex = 0;
-        if (recording && gameStarted) {
+        if (gameStarted) {
             auto now = std::chrono::steady_clock::now();
             auto elapsedMicro = std::chrono::duration_cast<std::chrono::microseconds>(now - startTime).count();
             timeBasedFrameIndex = elapsedMicro / 20000;  // 50fps 기준
@@ -250,18 +250,20 @@ void EncodeWorker::handleCommand(const Command& cmd) {
         case Command::RESET_GAME:
             gameStarted = false;
             subtitle.reset(cmd.text_data);
+            spdlog::info("reset game");
             break;
 
         case Command::START_GAME:
             gameStarted = true;
             frameCounter = 0;
             startTime = std::chrono::steady_clock::now();
-            std::cout << "Game started" << std::endl;
+            subtitle.startGame();
+            spdlog::info("game started");
             break;
 
         case Command::STOP_GAME:
             gameStarted = false;
-            std::cout << "Game stopped" << std::endl;
+            spdlog::info("game stopped");
             break;
 
         case Command::START_RECORDING: {

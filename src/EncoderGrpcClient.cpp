@@ -62,7 +62,7 @@ void EncoderGrpcClient::AsyncCompleteRpc() {
         EncoderCommand command;
         // Read()는 블로킹 함수입니다. 서버에서 메시지가 올 때까지 대기합니다.
         while (running_ && stream_->Read(&command)) {
-            spdlog::info("[gRPC] Command Received: ");
+            spdlog::info("[gRPC] Command Received: " + command.command_type());
 
             // Proto 커맨드를 EncodeWorker 커맨드로 변환
             // [cite: 7, 8] Proto 정의에 따른 커맨드 매핑
@@ -140,7 +140,7 @@ void EncoderGrpcClient::AsyncCompleteRpc() {
 
         if (running_) {
             spdlog::info("[gRPC] Stream disconnected. Retrying in 3 seconds...");
-            std::this_thread::sleep_for(std::chrono::seconds(3));
+            std::this_thread::sleep_for(std::chrono::milliseconds(500));
             
             std::lock_guard<std::mutex> lock(stream_mutex_);
             stream_ = nullptr; // 스트림 초기화

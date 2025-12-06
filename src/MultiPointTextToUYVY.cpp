@@ -125,7 +125,12 @@ void MultiPointTextToUYVY::updateTextBitmap(TextInfo& textInfo) {
     outlinePaint.setStrokeWidth(_strokeWidth);
     
     // 텍스트 그리기 (외곽선 먼저, 그 다음 텍스트)
-    float drawY = -bounds.fTop;
+    float marginTop = 10.0f;
+    float drawY = -bounds.fTop + marginTop;
+
+    // 가로(X) 방향도 외곽선 때문에 왼쪽이 잘릴 수 있으므로 살짝 띄워주는 것이 좋습니다.
+    float marginLeft = 5.0f;
+
     canvas->drawString(textInfo.currentText.c_str(), 0, drawY, _font, outlinePaint);
     canvas->drawString(textInfo.currentText.c_str(), 0, drawY, _font, textPaint);
     
