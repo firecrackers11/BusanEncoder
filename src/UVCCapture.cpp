@@ -12,6 +12,7 @@
 #include <errno.h>
 #include <chrono> // 상단에 추가
 #include <iomanip> // 상단에 추가
+#include <sys/select.h> // select 함수를 위해 추가
 
 // ============================================================================
 // 생성자 및 소멸자
@@ -169,10 +170,36 @@ Frame* UVCCapture::captureFrame() {
     static double maxInterval = 0.0;
     static double sumInterval = 0.0;
 
-
-
     if (!framePool) {
         std::cerr << "[UVCCapture] Frame pool not initialized" << std::endl;
+        return nullptr;
+    }
+
+    // ============================================================================
+    // [핵심 수정] select를 사용하여 데이터가 올 때까지 대기 (CPU 절약)
+    // ============================================================================
+    fd_set fds;
+    FD_ZERO(&fds);
+    FD_SET(fd, &fds);
+
+    // 타임아웃 2초 (카메라 연결 끊김 감지용)
+    struct timeval tv;
+    tv.tv_sec = 2;
+    tv.tv_usec = 0;
+
+    // fd가 읽기 가능해질 때까지(데이터가 올 때까지) 여기서 스레드가 멈춤(Block)
+    // CPU를 전혀 사용하지 않음!
+    int r = select(fd + 1, &fds, NULL, NULL, &tv);
+
+    if (r == -1) {
+        // 에러 발생 (인터럽트 등)
+        if (errno == EINTR) return nullptr;
+        std::cerr << "[UVCCapture] select error " << errno << std::endl;
+        return nullptr;
+    }
+    if (r == 0) {
+        // 타임아웃 (2초 동안 데이터 안 옴)
+        std::cerr << "[UVCCapture] select timeout" << std::endl;
         return nullptr;
     }
 

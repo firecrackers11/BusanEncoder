@@ -108,11 +108,14 @@ void SubtitleRenderer::reset(const std::string& roundInfo) {
 
     // 1. Elapsed Time은 00:00.00 (렌더링 시 gameStarted 여부로 처리하거나 여기서 변수 초기화)
     // 2. Lap Info 숨김
-    showLapInfo = false;
+    //showLapInfo = false;
 
     // 3. Last 200m 숨김
     showLast200m = false;
-
+    showLapTime = false;
+    _processor->clearRaceLapTime();
+    _processor->clearElapsedTime();
+    _processor->clearLast200mTime();
     this->roundInfo = roundInfo;
 }
 

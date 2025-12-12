@@ -23,39 +23,35 @@ bool H264Encoder::initialize(int w, int h, double f, const std::string& outPath)
 
     std::ostringstream cmd;
     cmd << "ffmpeg -y"
-    // VAAPI 디바이스 초기화
+    // ffmpeg 전체 CPU 스레드 1개만 사용
+    << " -threads 1"
+    // 필터 체인도 1스레드
+    << " -filter_threads 1"
+    // (선택) 프레임단위로만 스레드 사용 – 일부 코덱에서 의미 있음
+    << " -thread_type frame"
+
     << " -vaapi_device /dev/dri/renderD128"
 
-    // 입력 설정 (기존 동일)
     << " -f rawvideo"
     << " -pix_fmt uyvy422"
     << " -s " << width << "x" << height
     << " -r " << fps
     << " -i pipe:0"
 
-    // 비디오 코덱 설정 (VAAPI)
     << " -c:v h264_vaapi"
-
-    // [요구사항 유지] GOP 1 설정
+    << " -rc_mode CBR"
+    << " -b:v 50M"
+    << " -maxrate 50M"
+    << " -bufsize 50M"
     << " -g 1"
-    << " -forced-idr 1"        // 매 프레임을 완벽한 독립 프레임(IDR)으로 만듦
-
-    // 필터 및 하드웨어 업로드
+    << " -keyint_min 1"
+    << " -bf 0"
     << " -vf 'format=nv12,hwupload'"
-
-    // [핵심 변경] 비트레이트(-b:v) 제거하고 화질 고정(CQP) 사용
-    << " -rc_mode 1"           // 1 = CQP 모드 (Constant Quantization Parameter)
-    << " -qp 18"               // 화질 값 (18~23 추천). 낮을수록 고화질/대용량.
-                               // GOP 1에서는 20 정도가 적당하며, 더 선명함을 원하면 18로 내리세요.
-
-    // 기타 설정
-    << " -compression_level 4" // 인코딩 속도/효율 균형
-    << " -profile:v high"
-
-    // 출력
+    << " -compression_level 1"
     << " -f mp4"
     << " " << outputPath
     << " 2>&1";
+
 
     ffmpegPipe = popen(cmd.str().c_str(), "w");
 

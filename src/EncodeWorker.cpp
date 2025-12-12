@@ -9,7 +9,7 @@
 EncodeWorker::EncodeWorker()
     : running(false), gameStarted(false), recording(false), frameCounter(0),
       framePool(nullptr),
-      captureBuffer(30, running), ndiBuffer(30, running), encodeBuffer(30, running) {
+      captureBuffer(30, running), ndiBuffer(30, running), encodeBuffer(120, running) {
 }
 
 EncodeWorker::~EncodeWorker() {
@@ -134,14 +134,17 @@ void EncodeWorker::captureLoop() {
     capture.start();
 
     while (running) {
+        // 내부에서 select로 대기하므로, 여기서 바로 리턴되지 않고
+        // 프레임이 올 때까지(약 16ms) 블로킹됩니다.
         Frame* frame = capture.captureFrame();
+
         if (frame) {
-            // Frame을 버퍼에 푸시
-            // 주의: captureBuffer는 Frame 포인터를 받으므로 소유권이 이동됨
             captureBuffer.push(frame);
+            std::this_thread::sleep_for(std::chrono::milliseconds(1));
         } else {
-            // 프레임이 없으면 짧게 대기
-            std::this_thread::sleep_for(std::chrono::microseconds(100));
+            // select 타임아웃이나 에러 등으로 nullptr가 온 경우
+            // 여기서만 살짝 쉬어줍니다. (정상 작동 시 여기로 안 옴)
+            std::this_thread::sleep_for(std::chrono::milliseconds(1));
         }
     }
 
@@ -151,14 +154,10 @@ void EncodeWorker::captureLoop() {
 void EncodeWorker::processLoop() {
     while (running) {
         Frame* frame = captureBuffer.pop();
-        if (!frame) break;
-
-        // ============================================================================
-        // 핵심 개선: Frame을 즉시 풀로 반환!
-        // ============================================================================
-        // 더 이상 delete하지 않고 풀로 반환
-        // 이렇게 하면 V4L2 캡처가 빠르게 다음 프레임을 받을 수 있습니다
-        capture.releaseFrame(frame);
+        if (!frame) {
+            std::this_thread::sleep_for(std::chrono::milliseconds(1));
+            break;
+        }
 
         // 타임 기반 프레임 인덱스 계산 (필요시)
         long timeBasedFrameIndex = 0;
@@ -171,13 +170,22 @@ void EncodeWorker::processLoop() {
         // 자막 렌더링 (필요시 주석 해제)
         subtitle.renderSubtitle(frame, timeBasedFrameIndex, frame->timestamp);
 
-        // NDI 전송 (데이터 복사)
-        ndiBuffer.push(frame->data, frame->dataSize, frame->width, frame->height);
-
         // 녹화 중이면 인코딩 버퍼에 추가
         if (recording) {
             encodeBuffer.push(frame->data, frame->dataSize);
         }
+
+        // [중요 변경] 2. NDI (2순위, 녹화 방해 금지)
+        // 기존: ndiBuffer.push(...) -> NDI 밀리면 여기서 멈춰서 녹화도 못함.
+        // 변경: tryPush(...) -> NDI 밀리면 그냥 건너뛰고 다음 프레임 처리하러 감.
+        if (!ndiBuffer.tryPush(frame->data, frame->dataSize, frame->width, frame->height)) {
+            // NDI 버퍼 꽉 참 (네트워크 지연 등)
+            // 녹화를 위해 NDI 프레임을 희생합니다.
+            // (필요하다면 로그 출력: "NDI Dropped to save Recording")
+        }
+
+        capture.releaseFrame(frame);
+        //std::this_thread::sleep_for(std::chrono::milliseconds(1));
     }
 
     std::cout << "Process loop ended" << std::endl;
@@ -189,6 +197,7 @@ void EncodeWorker::encodeLoop() {
         if (encodeBuffer.tryPop(frame)) {
             encoder.encodeFrame(frame.data, frame.size);
             delete[] frame.data;  // EncodingFrame의 데이터는 복사본이므로 삭제
+            std::this_thread::sleep_for(std::chrono::milliseconds(1));
         } else {
             std::this_thread::sleep_for(std::chrono::milliseconds(1));
         }
@@ -211,18 +220,21 @@ void EncodeWorker::ndiLoop() {
             std::cout << "[NDI] Buffer filled! Starting transmission." << std::endl;
             break;
         }
-        std::this_thread::sleep_for(std::chrono::milliseconds(5));
+        std::this_thread::sleep_for(std::chrono::milliseconds(1));
     }
 
     while (running) {
-        std::this_thread::sleep_for(std::chrono::milliseconds(1));
         NDIFrame* frame = ndiBuffer.pop();
-        if (!frame) break;
+        if (!frame) {
+            //std::this_thread::sleep_for(std::chrono::milliseconds(1));
+            break;
+        };
 
         ndiSender.sendFrame(frame->data, frame->size, 0);
 
         delete[] frame->data;  // NDIFrame의 데이터는 복사본이므로 삭제
         delete frame;
+        //std::this_thread::sleep_for(std::chrono::milliseconds(1));
     }
 
     std::cout << "NDI loop ended" << std::endl;
@@ -240,6 +252,7 @@ void EncodeWorker::commandLoop() {
         lock.unlock();
 
         handleCommand(cmd);
+        std::this_thread::sleep_for(std::chrono::milliseconds(1));
     }
 
     std::cout << "Command loop ended" << std::endl;
@@ -288,7 +301,7 @@ void EncodeWorker::handleCommand(const Command& cmd) {
                 logPathObj.replace_extension(".txt");
                 std::string logPath = logPathObj.string();
 
-                positionLogFile.open(logPath, std::ios::out | std::ios::app);
+                positionLogFile.open(logPath, std::ios::out | std::ios::trunc);
 
                 if (positionLogFile.is_open()) {
                     std::cout << "Position log file opened: " << logPath << std::endl;

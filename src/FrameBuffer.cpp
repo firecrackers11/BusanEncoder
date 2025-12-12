@@ -87,6 +87,27 @@ NDIFrameBuffer::~NDIFrameBuffer() {
     }
 }
 
+// [추가] NDI 전송이 밀리면 쿨하게 버리기 위한 tryPush
+bool NDIFrameBuffer::tryPush(const uint8_t* data, size_t size, int width, int height) {
+    // 1. 메모리 할당 (Lock 밖에서)
+    uint8_t* copiedData = new uint8_t[size];
+    std::memcpy(copiedData, data, size);
+
+    std::unique_lock<std::mutex> lock(mtx);
+
+    // 2. 버퍼 확인
+    if (buffer.size() >= maxSize || !running) {
+        // NDI 전송 스레드가 느려서 버퍼가 꽉 참 -> 이 프레임 버림
+        delete[] copiedData;
+        return false;
+    }
+
+    // 3. 여유 있으면 넣음
+    buffer.push({copiedData, size, width, height});
+    cv.notify_one();
+    return true;
+}
+
 void NDIFrameBuffer::push(const uint8_t* data, size_t size, int width, int height) {
     uint8_t* copiedData = new uint8_t[size];
     std::memcpy(copiedData, data, size);

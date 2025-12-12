@@ -49,7 +49,8 @@ class NDIFrameBuffer {
 public:
     NDIFrameBuffer(size_t max, std::atomic<bool>& run);
     ~NDIFrameBuffer();
-    
+
+    bool tryPush(const uint8_t* data, size_t size, int width, int height);
     void push(const uint8_t* data, size_t size, int width, int height);
     NDIFrame* pop();
     void wakeAll();

@@ -35,7 +35,7 @@ private:
     // 자막 상태 변수들
     std::string roundInfo;
     bool isRacing = false;
-    bool showLapInfo = false;
+    bool showLapInfo = true;
     bool showLapTime = false;
     bool showLast200m = false;
     std::chrono::steady_clock::time_point lastLapTimeStartTime;
