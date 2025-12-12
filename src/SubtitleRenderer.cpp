@@ -85,6 +85,7 @@ void SubtitleRenderer::drawText(Frame* frame, const std::string& text, int x, in
 void SubtitleRenderer::updateLapText(const std::string& lapInfo) {
     std::lock_guard<std::mutex> lock(dataMutex);
     currentLapText = lapInfo;
+    _processor->setRaceLapTime(currentLapText);
     // "1랩에 1번씩 총 5번" 업데이트 되는 정보
 }
 
@@ -92,6 +93,7 @@ void SubtitleRenderer::triggerLast200m(const std::string& recordTime) {
     std::lock_guard<std::mutex> lock(dataMutex);
     last200mText = recordTime;       // 결승선 통과 시간 텍스트
     showLast200m = true;             // 표시 플래그 ON
+    _processor->setLast200mTime(last200mText);
 }
 
 void SubtitleRenderer::triggerLapTime(const std::string &lapTime) {
