@@ -65,9 +65,23 @@ int main() {
     // 2. gRPC 클라이언트 설정
     std::string target_address = "192.168.0.121:50051"; // 실제 재생기 IP로 변경 필요
 
-    // GrpcClient에 '종료 콜백'을 전달하여, 원격 명령 수신 시 메인을 깨우도록 함
+    grpc::ChannelArguments args;
+
+    // 1. 10초마다 Ping을 보냄 (연결 확인)
+    args.SetInt(GRPC_ARG_KEEPALIVE_TIME_MS, 10000);
+
+    // 2. Ping을 보낸 후 5초 안에 응답이 없으면 연결 끊김으로 간주
+    args.SetInt(GRPC_ARG_KEEPALIVE_TIMEOUT_MS, 5000);
+
+    // 3. 데이터 전송이 없어도 Ping을 보낼 수 있도록 허용 (중요!)
+    // 1로 설정하면 "데이터가 오고 갈 때만" Ping을 보냄 -> 0으로 해야 유휴 상태에서도 감지 가능
+    args.SetInt(GRPC_ARG_HTTP2_MAX_PINGS_WITHOUT_DATA, 0);
+
+    // 4. 서버로부터 GOAWAY를 받아도 즉시 재시도하도록 설정 (선택 사항)
+    args.SetInt(GRPC_ARG_HTTP2_MIN_RECV_PING_INTERVAL_WITHOUT_DATA_MS, 5000);
+
     EncoderGrpcClient grpcClient(
-        grpc::CreateChannel(target_address, grpc::InsecureChannelCredentials()),
+        grpc::CreateCustomChannel(target_address, grpc::InsecureChannelCredentials(), args), // CreateChannel -> CreateCustomChannel로 변경
         worker,
         worker.getCameraName()
     );

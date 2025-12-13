@@ -195,8 +195,21 @@ void EncodeWorker::encodeLoop() {
     while (running) {
         EncodingFrame frame;
         if (encodeBuffer.tryPop(frame)) {
-            encoder.encodeFrame(frame.data, frame.size);
-            delete[] frame.data;  // EncodingFrame의 데이터는 복사본이므로 삭제
+            // 1. 인코딩 성공 여부 확인
+            bool success = encoder.encodeFrame(frame.data, frame.size);
+
+            // 2. 실패 시 조치 (예: 로그 출력 및 녹화 상태 강제 종료)
+            if (!success && recording) {
+                spdlog::error("[Critical] FFmpeg writing failed! Stopping recording state internally.");
+
+                // 방법 A: 단순히 녹화 플래그를 꺼서 더 이상 버퍼에 쌓지 않게 함
+                recording = false;
+
+                // 방법 B (권장): 메인 스레드나 gRPC에 알림을 보내 재시작 유도 (구조에 따라 복잡할 수 있음)
+                // 지금은 최소한 무의미한 작업을 멈추도록 recording = false 처리
+            }
+
+            delete[] frame.data;
             std::this_thread::sleep_for(std::chrono::milliseconds(1));
         } else {
             std::this_thread::sleep_for(std::chrono::milliseconds(1));
@@ -304,16 +317,16 @@ void EncodeWorker::handleCommand(const Command& cmd) {
                 positionLogFile.open(logPath, std::ios::out | std::ios::trunc);
 
                 if (positionLogFile.is_open()) {
-                    std::cout << "Position log file opened: " << logPath << std::endl;
+                    spdlog::info("Position log file opened: ");
                 } else {
-                    std::cerr << "Failed to open position log file!: " << logPath << std::endl;
+                    spdlog::error("Failed to open position log file!: ");
                 }
             }
             catch (std::exception& e) {
-                std::cerr << "Log file error: " << e.what() << std::endl;
+                spdlog::error("Log file error: {}", e.what());
             }
 
-            std::cout << "Recording started (Temp: " << tempFilePath << ")" << std::endl;
+            spdlog::error("Recording started (Temp: " + tempFilePath);
         }
             break;
 

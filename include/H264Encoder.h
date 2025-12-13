@@ -4,6 +4,7 @@
 #include <string>
 #include <cstdint>
 #include <cstddef>
+#include <mutex>
 
 class H264Encoder {
 public:
@@ -22,6 +23,7 @@ private:
     int height;
     double fps;
     std::string outputPath;
+    std::mutex encoderMutex;
 };
 
 #endif // H264_ENCODER_H

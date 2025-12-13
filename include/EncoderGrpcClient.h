@@ -17,27 +17,26 @@ using SpeedPlayer::Protos::EncoderEvent;
 
 class EncoderGrpcClient {
 public:
-    // 생성자: 접속할 서버 주소(재생기 IP:Port)와 워커 참조
     EncoderGrpcClient(std::shared_ptr<Channel> channel, EncodeWorker& worker, std::string name);
     ~EncoderGrpcClient();
 
-    // gRPC 통신 시작 (별도 스레드에서 실행됨)
     void Start();
-
-    // gRPC 통신 종료
     void Stop();
 
-    // 인코더 상태 전송 (EncodeWorker에서 호출)
     void SendEvent(EncoderEvent::EventType type, const std::string& msg = "");
 
-    // 종료 핸들러 설정 (bool 파라미터: true면 PC 전원 끄기)
     void SetShutdownHandler(std::function<void(bool)> handler) {
         shutdown_handler_ = handler;
     }
 
 private:
-    // 서버로부터 명령을 수신하는 루프
     void AsyncCompleteRpc();
+
+    // 🔹 연결 직후/필요시 서버에 현재 상태를 보고
+    void SendStatusReport();
+
+    // 🔹 로컬에서 녹화 상태를 기억해 두기
+    void UpdateLocalRecordingState(bool isRecording, const std::string& fileName = {});
 
     std::unique_ptr<EncoderService::Stub> stub_;
     EncodeWorker& worker_;
@@ -47,10 +46,15 @@ private:
 
     std::thread client_thread_;
     std::atomic<bool> running_;
-    std::mutex stream_mutex_; // Write 동시성 제어용
+    std::mutex stream_mutex_;
     std::string encoder_name;
 
     std::function<void(bool)> shutdown_handler_;
+
+    // 🔹 상태 보고용
+    std::atomic<bool> is_recording_{false};
+    std::mutex state_mutex_;
+    std::string current_recording_file_;
 };
 
 #endif // ENCODER_GRPC_CLIENT_H

@@ -66,6 +66,8 @@ bool H264Encoder::initialize(int w, int h, double f, const std::string& outPath)
 }
 
 bool H264Encoder::encodeFrame(const uint8_t* data, size_t size) {
+    std::lock_guard<std::mutex> lock(encoderMutex);
+
     if (!isRunning || !ffmpegPipe) {
         return false;
     }
@@ -81,6 +83,8 @@ bool H264Encoder::encodeFrame(const uint8_t* data, size_t size) {
 }
 
 void H264Encoder::close() {
+    std::lock_guard<std::mutex> lock(encoderMutex);
+
     if (!isRunning) return;
 
     if (ffmpegPipe) {

@@ -51,13 +51,17 @@ void EncoderGrpcClient::SendEvent(EncoderEvent::EventType type, const std::strin
 void EncoderGrpcClient::AsyncCompleteRpc() {
     while (running_) {
         spdlog::info("[gRPC] Connecting to Player...");
-        
+
         context_ = std::make_unique<ClientContext>();
-        // 양방향 스트림 연결 시도
-        stream_ = stub_->ConnectStream(context_.get());
-        
-        // 연결 성공 시 초기 이벤트 전송
+        {
+            std::lock_guard<std::mutex> lock(stream_mutex_);
+            stream_ = stub_->ConnectStream(context_.get());
+        }
+
         SendEvent(EncoderEvent::connected, "Encoder Connected");
+
+        // 🔹 이 시점에 “내 현재 상태”를 서버에 알림
+        SendStatusReport();
 
         EncoderCommand command;
         // Read()는 블로킹 함수입니다. 서버에서 메시지가 올 때까지 대기합니다.
@@ -69,16 +73,18 @@ void EncoderGrpcClient::AsyncCompleteRpc() {
             switch (command.command_type()) {
                 case EncoderCommand::START_RECORDING:
                     spdlog::info(" -> Action: Start Recording");
+                    UpdateLocalRecordingState(true, command.recording_file_name());
                     worker_.pushCommand(
                         {
                             .type = Command::START_RECORDING,
                             .recording_file_name = command.recording_file_name()
                         });
                     break;
-                    
+
                 case EncoderCommand::STOP_RECORDING:
                     spdlog::info(" -> Action: Stop Recording");
-                    worker_.pushCommand({Command::STOP_RECORDING});
+                    UpdateLocalRecordingState(false);
+                    worker_.pushCommand({ Command::STOP_RECORDING });
                     break;
 
                 case EncoderCommand::RESET_GAME:
@@ -138,6 +144,12 @@ void EncoderGrpcClient::AsyncCompleteRpc() {
             }
         }
 
+        // 재연결을 위한 정리
+        {
+            std::lock_guard<std::mutex> lock(stream_mutex_);
+            stream_.reset();
+        }
+
         if (running_) {
             spdlog::info("[gRPC] Stream disconnected. Retrying in 3 seconds...");
             std::this_thread::sleep_for(std::chrono::milliseconds(500));
@@ -146,4 +158,41 @@ void EncoderGrpcClient::AsyncCompleteRpc() {
             stream_ = nullptr; // 스트림 초기화
         }
     }
+}
+
+void EncoderGrpcClient::UpdateLocalRecordingState(bool isRecording, const std::string& fileName)
+{
+    is_recording_.store(isRecording, std::memory_order_relaxed);
+    std::lock_guard<std::mutex> lock(state_mutex_);
+    if (isRecording)
+        current_recording_file_ = fileName;
+    else
+        current_recording_file_.clear();
+}
+
+void EncoderGrpcClient::SendStatusReport()
+{
+    // std::lock_guard<std::mutex> lock(stream_mutex_);
+    // if (!stream_)
+    //     return;
+    //
+    // EncoderEvent ev;
+    // ev.set_type(EncoderEvent::STATUS_REPORT);          // proto에 추가한 enum
+    // ev.set_encoder_name(encoder_name);
+    //
+    // bool recording = is_recording_.load(std::memory_order_relaxed);
+    // ev.set_is_recording(recording);
+    //
+    // {
+    //     std::lock_guard<std::mutex> stateLock(state_mutex_);
+    //     if (recording && !current_recording_file_.empty())
+    //         ev.set_recording_file_name(current_recording_file_);
+    // }
+    //
+    // if (!stream_->Write(ev))
+    //     spdlog::error("[gRPC] Failed to write STATUS_REPORT");
+    // else
+    //     spdlog::info("[gRPC] STATUS_REPORT sent (recording={}, file={})",
+    //                  recording,
+    //                  recording ? current_recording_file_ : "");
 }
