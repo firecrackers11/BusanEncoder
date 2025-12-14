@@ -1,3 +1,4 @@
+// EncoderGrpcClient.h
 #ifndef ENCODER_GRPC_CLIENT_H
 #define ENCODER_GRPC_CLIENT_H
 
@@ -7,13 +8,14 @@
 #include <thread>
 #include <atomic>
 #include <mutex>
+#include <optional>
 
 using grpc::Channel;
 using grpc::ClientContext;
 using grpc::ClientReaderWriter;
 using SpeedPlayer::Protos::EncoderService;
-using SpeedPlayer::Protos::EncoderCommand;
-using SpeedPlayer::Protos::EncoderEvent;
+using SpeedPlayer::Protos::EncoderState;
+using SpeedPlayer::Protos::ServerState;
 
 class EncoderGrpcClient {
 public:
@@ -23,38 +25,51 @@ public:
     void Start();
     void Stop();
 
-    void SendEvent(EncoderEvent::EventType type, const std::string& msg = "");
+    // EncodeWorker가 실제 하드웨어 상태 변화를 알려줄 때 호출
+    void UpdateLocalRecordingState(bool isRecording, const std::string& fileName = "");
 
+    // (선택) 주기적으로 상태 보고하고 싶으면 호출
+    void ReportState(bool isError = false, const std::string& errorMsg = "");
     void SetShutdownHandler(std::function<void(bool)> handler) {
         shutdown_handler_ = handler;
     }
-
 private:
     void AsyncCompleteRpc();
+    void HandleServerState(const ServerState& remote);
 
-    // 🔹 연결 직후/필요시 서버에 현재 상태를 보고
-    void SendStatusReport();
-
-    // 🔹 로컬에서 녹화 상태를 기억해 두기
-    void UpdateLocalRecordingState(bool isRecording, const std::string& fileName = {});
-
+private:
+    std::function<void(bool)> shutdown_handler_;
     std::unique_ptr<EncoderService::Stub> stub_;
     EncodeWorker& worker_;
-
-    std::shared_ptr<ClientReaderWriter<EncoderEvent, EncoderCommand>> stream_;
-    std::unique_ptr<ClientContext> context_;
-
-    std::thread client_thread_;
-    std::atomic<bool> running_;
-    std::mutex stream_mutex_;
     std::string encoder_name;
 
-    std::function<void(bool)> shutdown_handler_;
+    std::shared_ptr<ClientReaderWriter<EncoderState, ServerState>> stream_;
+    std::unique_ptr<ClientContext> context_;
+    std::thread client_thread_;
+    std::atomic<bool> running_{false};
 
-    // 🔹 상태 보고용
+    // 송신/스트림 보호
+    std::mutex stream_mutex_;
+
+    // 로컬 실제 상태
     std::atomic<bool> is_recording_{false};
     std::mutex state_mutex_;
     std::string current_recording_file_;
+
+    // 서버 상태 캐시(엣지 판정용)
+    bool has_baseline_{false};
+    struct CachedServerState {
+        uint64_t state_version = 0;
+        bool should_record = false;
+        std::string recording_file_name;
+        uint64_t reset_trigger = 0;
+        uint64_t start_game_trigger = 0;
+        std::string round_info;
+        std::string lap_text;
+        std::string corner_text;
+        std::string last200m_text;
+        std::string update_corner = "";
+    } last_state_;
 };
 
-#endif // ENCODER_GRPC_CLIENT_H
+#endif

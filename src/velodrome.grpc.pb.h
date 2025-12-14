@@ -37,45 +37,45 @@ class EncoderService final {
    public:
     virtual ~StubInterface() {}
     // 양방향 스트리밍: 인코더가 접속하면 연결을 유지하며 서로 데이터를 주고받음
-    std::unique_ptr< ::grpc::ClientReaderWriterInterface< ::SpeedPlayer::Protos::EncoderEvent, ::SpeedPlayer::Protos::EncoderCommand>> ConnectStream(::grpc::ClientContext* context) {
-      return std::unique_ptr< ::grpc::ClientReaderWriterInterface< ::SpeedPlayer::Protos::EncoderEvent, ::SpeedPlayer::Protos::EncoderCommand>>(ConnectStreamRaw(context));
+    std::unique_ptr< ::grpc::ClientReaderWriterInterface< ::SpeedPlayer::Protos::EncoderState, ::SpeedPlayer::Protos::ServerState>> ConnectStream(::grpc::ClientContext* context) {
+      return std::unique_ptr< ::grpc::ClientReaderWriterInterface< ::SpeedPlayer::Protos::EncoderState, ::SpeedPlayer::Protos::ServerState>>(ConnectStreamRaw(context));
     }
-    std::unique_ptr< ::grpc::ClientAsyncReaderWriterInterface< ::SpeedPlayer::Protos::EncoderEvent, ::SpeedPlayer::Protos::EncoderCommand>> AsyncConnectStream(::grpc::ClientContext* context, ::grpc::CompletionQueue* cq, void* tag) {
-      return std::unique_ptr< ::grpc::ClientAsyncReaderWriterInterface< ::SpeedPlayer::Protos::EncoderEvent, ::SpeedPlayer::Protos::EncoderCommand>>(AsyncConnectStreamRaw(context, cq, tag));
+    std::unique_ptr< ::grpc::ClientAsyncReaderWriterInterface< ::SpeedPlayer::Protos::EncoderState, ::SpeedPlayer::Protos::ServerState>> AsyncConnectStream(::grpc::ClientContext* context, ::grpc::CompletionQueue* cq, void* tag) {
+      return std::unique_ptr< ::grpc::ClientAsyncReaderWriterInterface< ::SpeedPlayer::Protos::EncoderState, ::SpeedPlayer::Protos::ServerState>>(AsyncConnectStreamRaw(context, cq, tag));
     }
-    std::unique_ptr< ::grpc::ClientAsyncReaderWriterInterface< ::SpeedPlayer::Protos::EncoderEvent, ::SpeedPlayer::Protos::EncoderCommand>> PrepareAsyncConnectStream(::grpc::ClientContext* context, ::grpc::CompletionQueue* cq) {
-      return std::unique_ptr< ::grpc::ClientAsyncReaderWriterInterface< ::SpeedPlayer::Protos::EncoderEvent, ::SpeedPlayer::Protos::EncoderCommand>>(PrepareAsyncConnectStreamRaw(context, cq));
+    std::unique_ptr< ::grpc::ClientAsyncReaderWriterInterface< ::SpeedPlayer::Protos::EncoderState, ::SpeedPlayer::Protos::ServerState>> PrepareAsyncConnectStream(::grpc::ClientContext* context, ::grpc::CompletionQueue* cq) {
+      return std::unique_ptr< ::grpc::ClientAsyncReaderWriterInterface< ::SpeedPlayer::Protos::EncoderState, ::SpeedPlayer::Protos::ServerState>>(PrepareAsyncConnectStreamRaw(context, cq));
     }
     class async_interface {
      public:
       virtual ~async_interface() {}
       // 양방향 스트리밍: 인코더가 접속하면 연결을 유지하며 서로 데이터를 주고받음
-      virtual void ConnectStream(::grpc::ClientContext* context, ::grpc::ClientBidiReactor< ::SpeedPlayer::Protos::EncoderEvent,::SpeedPlayer::Protos::EncoderCommand>* reactor) = 0;
+      virtual void ConnectStream(::grpc::ClientContext* context, ::grpc::ClientBidiReactor< ::SpeedPlayer::Protos::EncoderState,::SpeedPlayer::Protos::ServerState>* reactor) = 0;
     };
     typedef class async_interface experimental_async_interface;
     virtual class async_interface* async() { return nullptr; }
     class async_interface* experimental_async() { return async(); }
    private:
-    virtual ::grpc::ClientReaderWriterInterface< ::SpeedPlayer::Protos::EncoderEvent, ::SpeedPlayer::Protos::EncoderCommand>* ConnectStreamRaw(::grpc::ClientContext* context) = 0;
-    virtual ::grpc::ClientAsyncReaderWriterInterface< ::SpeedPlayer::Protos::EncoderEvent, ::SpeedPlayer::Protos::EncoderCommand>* AsyncConnectStreamRaw(::grpc::ClientContext* context, ::grpc::CompletionQueue* cq, void* tag) = 0;
-    virtual ::grpc::ClientAsyncReaderWriterInterface< ::SpeedPlayer::Protos::EncoderEvent, ::SpeedPlayer::Protos::EncoderCommand>* PrepareAsyncConnectStreamRaw(::grpc::ClientContext* context, ::grpc::CompletionQueue* cq) = 0;
+    virtual ::grpc::ClientReaderWriterInterface< ::SpeedPlayer::Protos::EncoderState, ::SpeedPlayer::Protos::ServerState>* ConnectStreamRaw(::grpc::ClientContext* context) = 0;
+    virtual ::grpc::ClientAsyncReaderWriterInterface< ::SpeedPlayer::Protos::EncoderState, ::SpeedPlayer::Protos::ServerState>* AsyncConnectStreamRaw(::grpc::ClientContext* context, ::grpc::CompletionQueue* cq, void* tag) = 0;
+    virtual ::grpc::ClientAsyncReaderWriterInterface< ::SpeedPlayer::Protos::EncoderState, ::SpeedPlayer::Protos::ServerState>* PrepareAsyncConnectStreamRaw(::grpc::ClientContext* context, ::grpc::CompletionQueue* cq) = 0;
   };
   class Stub final : public StubInterface {
    public:
     Stub(const std::shared_ptr< ::grpc::ChannelInterface>& channel, const ::grpc::StubOptions& options = ::grpc::StubOptions());
-    std::unique_ptr< ::grpc::ClientReaderWriter< ::SpeedPlayer::Protos::EncoderEvent, ::SpeedPlayer::Protos::EncoderCommand>> ConnectStream(::grpc::ClientContext* context) {
-      return std::unique_ptr< ::grpc::ClientReaderWriter< ::SpeedPlayer::Protos::EncoderEvent, ::SpeedPlayer::Protos::EncoderCommand>>(ConnectStreamRaw(context));
+    std::unique_ptr< ::grpc::ClientReaderWriter< ::SpeedPlayer::Protos::EncoderState, ::SpeedPlayer::Protos::ServerState>> ConnectStream(::grpc::ClientContext* context) {
+      return std::unique_ptr< ::grpc::ClientReaderWriter< ::SpeedPlayer::Protos::EncoderState, ::SpeedPlayer::Protos::ServerState>>(ConnectStreamRaw(context));
     }
-    std::unique_ptr<  ::grpc::ClientAsyncReaderWriter< ::SpeedPlayer::Protos::EncoderEvent, ::SpeedPlayer::Protos::EncoderCommand>> AsyncConnectStream(::grpc::ClientContext* context, ::grpc::CompletionQueue* cq, void* tag) {
-      return std::unique_ptr< ::grpc::ClientAsyncReaderWriter< ::SpeedPlayer::Protos::EncoderEvent, ::SpeedPlayer::Protos::EncoderCommand>>(AsyncConnectStreamRaw(context, cq, tag));
+    std::unique_ptr<  ::grpc::ClientAsyncReaderWriter< ::SpeedPlayer::Protos::EncoderState, ::SpeedPlayer::Protos::ServerState>> AsyncConnectStream(::grpc::ClientContext* context, ::grpc::CompletionQueue* cq, void* tag) {
+      return std::unique_ptr< ::grpc::ClientAsyncReaderWriter< ::SpeedPlayer::Protos::EncoderState, ::SpeedPlayer::Protos::ServerState>>(AsyncConnectStreamRaw(context, cq, tag));
     }
-    std::unique_ptr<  ::grpc::ClientAsyncReaderWriter< ::SpeedPlayer::Protos::EncoderEvent, ::SpeedPlayer::Protos::EncoderCommand>> PrepareAsyncConnectStream(::grpc::ClientContext* context, ::grpc::CompletionQueue* cq) {
-      return std::unique_ptr< ::grpc::ClientAsyncReaderWriter< ::SpeedPlayer::Protos::EncoderEvent, ::SpeedPlayer::Protos::EncoderCommand>>(PrepareAsyncConnectStreamRaw(context, cq));
+    std::unique_ptr<  ::grpc::ClientAsyncReaderWriter< ::SpeedPlayer::Protos::EncoderState, ::SpeedPlayer::Protos::ServerState>> PrepareAsyncConnectStream(::grpc::ClientContext* context, ::grpc::CompletionQueue* cq) {
+      return std::unique_ptr< ::grpc::ClientAsyncReaderWriter< ::SpeedPlayer::Protos::EncoderState, ::SpeedPlayer::Protos::ServerState>>(PrepareAsyncConnectStreamRaw(context, cq));
     }
     class async final :
       public StubInterface::async_interface {
      public:
-      void ConnectStream(::grpc::ClientContext* context, ::grpc::ClientBidiReactor< ::SpeedPlayer::Protos::EncoderEvent,::SpeedPlayer::Protos::EncoderCommand>* reactor) override;
+      void ConnectStream(::grpc::ClientContext* context, ::grpc::ClientBidiReactor< ::SpeedPlayer::Protos::EncoderState,::SpeedPlayer::Protos::ServerState>* reactor) override;
      private:
       friend class Stub;
       explicit async(Stub* stub): stub_(stub) { }
@@ -87,9 +87,9 @@ class EncoderService final {
    private:
     std::shared_ptr< ::grpc::ChannelInterface> channel_;
     class async async_stub_{this};
-    ::grpc::ClientReaderWriter< ::SpeedPlayer::Protos::EncoderEvent, ::SpeedPlayer::Protos::EncoderCommand>* ConnectStreamRaw(::grpc::ClientContext* context) override;
-    ::grpc::ClientAsyncReaderWriter< ::SpeedPlayer::Protos::EncoderEvent, ::SpeedPlayer::Protos::EncoderCommand>* AsyncConnectStreamRaw(::grpc::ClientContext* context, ::grpc::CompletionQueue* cq, void* tag) override;
-    ::grpc::ClientAsyncReaderWriter< ::SpeedPlayer::Protos::EncoderEvent, ::SpeedPlayer::Protos::EncoderCommand>* PrepareAsyncConnectStreamRaw(::grpc::ClientContext* context, ::grpc::CompletionQueue* cq) override;
+    ::grpc::ClientReaderWriter< ::SpeedPlayer::Protos::EncoderState, ::SpeedPlayer::Protos::ServerState>* ConnectStreamRaw(::grpc::ClientContext* context) override;
+    ::grpc::ClientAsyncReaderWriter< ::SpeedPlayer::Protos::EncoderState, ::SpeedPlayer::Protos::ServerState>* AsyncConnectStreamRaw(::grpc::ClientContext* context, ::grpc::CompletionQueue* cq, void* tag) override;
+    ::grpc::ClientAsyncReaderWriter< ::SpeedPlayer::Protos::EncoderState, ::SpeedPlayer::Protos::ServerState>* PrepareAsyncConnectStreamRaw(::grpc::ClientContext* context, ::grpc::CompletionQueue* cq) override;
     const ::grpc::internal::RpcMethod rpcmethod_ConnectStream_;
   };
   static std::unique_ptr<Stub> NewStub(const std::shared_ptr< ::grpc::ChannelInterface>& channel, const ::grpc::StubOptions& options = ::grpc::StubOptions());
@@ -99,7 +99,7 @@ class EncoderService final {
     Service();
     virtual ~Service();
     // 양방향 스트리밍: 인코더가 접속하면 연결을 유지하며 서로 데이터를 주고받음
-    virtual ::grpc::Status ConnectStream(::grpc::ServerContext* context, ::grpc::ServerReaderWriter< ::SpeedPlayer::Protos::EncoderCommand, ::SpeedPlayer::Protos::EncoderEvent>* stream);
+    virtual ::grpc::Status ConnectStream(::grpc::ServerContext* context, ::grpc::ServerReaderWriter< ::SpeedPlayer::Protos::ServerState, ::SpeedPlayer::Protos::EncoderState>* stream);
   };
   template <class BaseClass>
   class WithAsyncMethod_ConnectStream : public BaseClass {
@@ -113,11 +113,11 @@ class EncoderService final {
       BaseClassMustBeDerivedFromService(this);
     }
     // disable synchronous version of this method
-    ::grpc::Status ConnectStream(::grpc::ServerContext* /*context*/, ::grpc::ServerReaderWriter< ::SpeedPlayer::Protos::EncoderCommand, ::SpeedPlayer::Protos::EncoderEvent>* /*stream*/)  override {
+    ::grpc::Status ConnectStream(::grpc::ServerContext* /*context*/, ::grpc::ServerReaderWriter< ::SpeedPlayer::Protos::ServerState, ::SpeedPlayer::Protos::EncoderState>* /*stream*/)  override {
       abort();
       return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
     }
-    void RequestConnectStream(::grpc::ServerContext* context, ::grpc::ServerAsyncReaderWriter< ::SpeedPlayer::Protos::EncoderCommand, ::SpeedPlayer::Protos::EncoderEvent>* stream, ::grpc::CompletionQueue* new_call_cq, ::grpc::ServerCompletionQueue* notification_cq, void *tag) {
+    void RequestConnectStream(::grpc::ServerContext* context, ::grpc::ServerAsyncReaderWriter< ::SpeedPlayer::Protos::ServerState, ::SpeedPlayer::Protos::EncoderState>* stream, ::grpc::CompletionQueue* new_call_cq, ::grpc::ServerCompletionQueue* notification_cq, void *tag) {
       ::grpc::Service::RequestAsyncBidiStreaming(0, context, stream, new_call_cq, notification_cq, tag);
     }
   };
@@ -129,7 +129,7 @@ class EncoderService final {
    public:
     WithCallbackMethod_ConnectStream() {
       ::grpc::Service::MarkMethodCallback(0,
-          new ::grpc::internal::CallbackBidiHandler< ::SpeedPlayer::Protos::EncoderEvent, ::SpeedPlayer::Protos::EncoderCommand>(
+          new ::grpc::internal::CallbackBidiHandler< ::SpeedPlayer::Protos::EncoderState, ::SpeedPlayer::Protos::ServerState>(
             [this](
                    ::grpc::CallbackServerContext* context) { return this->ConnectStream(context); }));
     }
@@ -137,11 +137,11 @@ class EncoderService final {
       BaseClassMustBeDerivedFromService(this);
     }
     // disable synchronous version of this method
-    ::grpc::Status ConnectStream(::grpc::ServerContext* /*context*/, ::grpc::ServerReaderWriter< ::SpeedPlayer::Protos::EncoderCommand, ::SpeedPlayer::Protos::EncoderEvent>* /*stream*/)  override {
+    ::grpc::Status ConnectStream(::grpc::ServerContext* /*context*/, ::grpc::ServerReaderWriter< ::SpeedPlayer::Protos::ServerState, ::SpeedPlayer::Protos::EncoderState>* /*stream*/)  override {
       abort();
       return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
     }
-    virtual ::grpc::ServerBidiReactor< ::SpeedPlayer::Protos::EncoderEvent, ::SpeedPlayer::Protos::EncoderCommand>* ConnectStream(
+    virtual ::grpc::ServerBidiReactor< ::SpeedPlayer::Protos::EncoderState, ::SpeedPlayer::Protos::ServerState>* ConnectStream(
       ::grpc::CallbackServerContext* /*context*/)
       { return nullptr; }
   };
@@ -159,7 +159,7 @@ class EncoderService final {
       BaseClassMustBeDerivedFromService(this);
     }
     // disable synchronous version of this method
-    ::grpc::Status ConnectStream(::grpc::ServerContext* /*context*/, ::grpc::ServerReaderWriter< ::SpeedPlayer::Protos::EncoderCommand, ::SpeedPlayer::Protos::EncoderEvent>* /*stream*/)  override {
+    ::grpc::Status ConnectStream(::grpc::ServerContext* /*context*/, ::grpc::ServerReaderWriter< ::SpeedPlayer::Protos::ServerState, ::SpeedPlayer::Protos::EncoderState>* /*stream*/)  override {
       abort();
       return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
     }
@@ -176,7 +176,7 @@ class EncoderService final {
       BaseClassMustBeDerivedFromService(this);
     }
     // disable synchronous version of this method
-    ::grpc::Status ConnectStream(::grpc::ServerContext* /*context*/, ::grpc::ServerReaderWriter< ::SpeedPlayer::Protos::EncoderCommand, ::SpeedPlayer::Protos::EncoderEvent>* /*stream*/)  override {
+    ::grpc::Status ConnectStream(::grpc::ServerContext* /*context*/, ::grpc::ServerReaderWriter< ::SpeedPlayer::Protos::ServerState, ::SpeedPlayer::Protos::EncoderState>* /*stream*/)  override {
       abort();
       return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
     }
@@ -199,7 +199,7 @@ class EncoderService final {
       BaseClassMustBeDerivedFromService(this);
     }
     // disable synchronous version of this method
-    ::grpc::Status ConnectStream(::grpc::ServerContext* /*context*/, ::grpc::ServerReaderWriter< ::SpeedPlayer::Protos::EncoderCommand, ::SpeedPlayer::Protos::EncoderEvent>* /*stream*/)  override {
+    ::grpc::Status ConnectStream(::grpc::ServerContext* /*context*/, ::grpc::ServerReaderWriter< ::SpeedPlayer::Protos::ServerState, ::SpeedPlayer::Protos::EncoderState>* /*stream*/)  override {
       abort();
       return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
     }

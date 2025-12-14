@@ -9,7 +9,7 @@
 EncodeWorker::EncodeWorker()
     : running(false), gameStarted(false), recording(false), frameCounter(0),
       framePool(nullptr),
-      captureBuffer(30, running), ndiBuffer(30, running), encodeBuffer(120, running) {
+      captureBuffer(30, running), ndiBuffer(3, running), encodeBuffer(120, running) {
 }
 
 EncodeWorker::~EncodeWorker() {
@@ -173,6 +173,7 @@ void EncodeWorker::processLoop() {
         // 녹화 중이면 인코딩 버퍼에 추가
         if (recording) {
             encodeBuffer.push(frame->data, frame->dataSize);
+            //subtitle.renderRecStatus(frame);
         }
 
         // [중요 변경] 2. NDI (2순위, 녹화 방해 금지)
@@ -243,6 +244,10 @@ void EncodeWorker::ndiLoop() {
             break;
         };
 
+        if (recording) {
+            subtitle.renderRecStatus(frame->data);
+        }
+
         ndiSender.sendFrame(frame->data, frame->size, 0);
 
         delete[] frame->data;  // NDIFrame의 데이터는 복사본이므로 삭제
@@ -276,7 +281,7 @@ void EncodeWorker::handleCommand(const Command& cmd) {
         case Command::RESET_GAME:
             gameStarted = false;
             subtitle.reset(cmd.text_data);
-            spdlog::info("reset game");
+            spdlog::info("reset game " + cmd.text_data);
             break;
 
         case Command::START_GAME:
@@ -321,6 +326,8 @@ void EncodeWorker::handleCommand(const Command& cmd) {
                 } else {
                     spdlog::error("Failed to open position log file!: ");
                 }
+
+                subtitle.setRecording(true);
             }
             catch (std::exception& e) {
                 spdlog::error("Log file error: {}", e.what());
@@ -333,7 +340,7 @@ void EncodeWorker::handleCommand(const Command& cmd) {
         case Command::STOP_RECORDING:
             recording = false;
             gameStarted = false;
-
+            subtitle.setRecording(false);
             encoder.close();
 
             if (!finalRecordingPath.empty()) {

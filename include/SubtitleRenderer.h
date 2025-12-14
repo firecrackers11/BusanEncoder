@@ -12,6 +12,7 @@ public:
     
     bool initialize(const AppSettings& settings);
     void renderSubtitle(Frame* frame, long frameNumber, int64_t timestamp);
+    void renderRecStatus(uint8_t* data);
 
     void updateLapText(const std::string& lapInfo);
     void triggerLast200m(const std::string& recordTime);
@@ -20,6 +21,7 @@ public:
     // [New] 초기화 (이전 답변 연장)
     void reset(const std::string& roundInfo);
     void startGame();
+    void setRecording(bool recording);
 private:
     std::string formatTime(long frameNumber, int fps);
     void drawText(Frame* frame, const std::string& text, int x, int y);

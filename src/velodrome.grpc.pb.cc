@@ -36,31 +36,31 @@ EncoderService::Stub::Stub(const std::shared_ptr< ::grpc::ChannelInterface>& cha
   : channel_(channel), rpcmethod_ConnectStream_(EncoderService_method_names[0], options.suffix_for_stats(),::grpc::internal::RpcMethod::BIDI_STREAMING, channel)
   {}
 
-::grpc::ClientReaderWriter< ::SpeedPlayer::Protos::EncoderEvent, ::SpeedPlayer::Protos::EncoderCommand>* EncoderService::Stub::ConnectStreamRaw(::grpc::ClientContext* context) {
-  return ::grpc::internal::ClientReaderWriterFactory< ::SpeedPlayer::Protos::EncoderEvent, ::SpeedPlayer::Protos::EncoderCommand>::Create(channel_.get(), rpcmethod_ConnectStream_, context);
+::grpc::ClientReaderWriter< ::SpeedPlayer::Protos::EncoderState, ::SpeedPlayer::Protos::ServerState>* EncoderService::Stub::ConnectStreamRaw(::grpc::ClientContext* context) {
+  return ::grpc::internal::ClientReaderWriterFactory< ::SpeedPlayer::Protos::EncoderState, ::SpeedPlayer::Protos::ServerState>::Create(channel_.get(), rpcmethod_ConnectStream_, context);
 }
 
-void EncoderService::Stub::async::ConnectStream(::grpc::ClientContext* context, ::grpc::ClientBidiReactor< ::SpeedPlayer::Protos::EncoderEvent,::SpeedPlayer::Protos::EncoderCommand>* reactor) {
-  ::grpc::internal::ClientCallbackReaderWriterFactory< ::SpeedPlayer::Protos::EncoderEvent,::SpeedPlayer::Protos::EncoderCommand>::Create(stub_->channel_.get(), stub_->rpcmethod_ConnectStream_, context, reactor);
+void EncoderService::Stub::async::ConnectStream(::grpc::ClientContext* context, ::grpc::ClientBidiReactor< ::SpeedPlayer::Protos::EncoderState,::SpeedPlayer::Protos::ServerState>* reactor) {
+  ::grpc::internal::ClientCallbackReaderWriterFactory< ::SpeedPlayer::Protos::EncoderState,::SpeedPlayer::Protos::ServerState>::Create(stub_->channel_.get(), stub_->rpcmethod_ConnectStream_, context, reactor);
 }
 
-::grpc::ClientAsyncReaderWriter< ::SpeedPlayer::Protos::EncoderEvent, ::SpeedPlayer::Protos::EncoderCommand>* EncoderService::Stub::AsyncConnectStreamRaw(::grpc::ClientContext* context, ::grpc::CompletionQueue* cq, void* tag) {
-  return ::grpc::internal::ClientAsyncReaderWriterFactory< ::SpeedPlayer::Protos::EncoderEvent, ::SpeedPlayer::Protos::EncoderCommand>::Create(channel_.get(), cq, rpcmethod_ConnectStream_, context, true, tag);
+::grpc::ClientAsyncReaderWriter< ::SpeedPlayer::Protos::EncoderState, ::SpeedPlayer::Protos::ServerState>* EncoderService::Stub::AsyncConnectStreamRaw(::grpc::ClientContext* context, ::grpc::CompletionQueue* cq, void* tag) {
+  return ::grpc::internal::ClientAsyncReaderWriterFactory< ::SpeedPlayer::Protos::EncoderState, ::SpeedPlayer::Protos::ServerState>::Create(channel_.get(), cq, rpcmethod_ConnectStream_, context, true, tag);
 }
 
-::grpc::ClientAsyncReaderWriter< ::SpeedPlayer::Protos::EncoderEvent, ::SpeedPlayer::Protos::EncoderCommand>* EncoderService::Stub::PrepareAsyncConnectStreamRaw(::grpc::ClientContext* context, ::grpc::CompletionQueue* cq) {
-  return ::grpc::internal::ClientAsyncReaderWriterFactory< ::SpeedPlayer::Protos::EncoderEvent, ::SpeedPlayer::Protos::EncoderCommand>::Create(channel_.get(), cq, rpcmethod_ConnectStream_, context, false, nullptr);
+::grpc::ClientAsyncReaderWriter< ::SpeedPlayer::Protos::EncoderState, ::SpeedPlayer::Protos::ServerState>* EncoderService::Stub::PrepareAsyncConnectStreamRaw(::grpc::ClientContext* context, ::grpc::CompletionQueue* cq) {
+  return ::grpc::internal::ClientAsyncReaderWriterFactory< ::SpeedPlayer::Protos::EncoderState, ::SpeedPlayer::Protos::ServerState>::Create(channel_.get(), cq, rpcmethod_ConnectStream_, context, false, nullptr);
 }
 
 EncoderService::Service::Service() {
   AddMethod(new ::grpc::internal::RpcServiceMethod(
       EncoderService_method_names[0],
       ::grpc::internal::RpcMethod::BIDI_STREAMING,
-      new ::grpc::internal::BidiStreamingHandler< EncoderService::Service, ::SpeedPlayer::Protos::EncoderEvent, ::SpeedPlayer::Protos::EncoderCommand>(
+      new ::grpc::internal::BidiStreamingHandler< EncoderService::Service, ::SpeedPlayer::Protos::EncoderState, ::SpeedPlayer::Protos::ServerState>(
           [](EncoderService::Service* service,
              ::grpc::ServerContext* ctx,
-             ::grpc::ServerReaderWriter<::SpeedPlayer::Protos::EncoderCommand,
-             ::SpeedPlayer::Protos::EncoderEvent>* stream) {
+             ::grpc::ServerReaderWriter<::SpeedPlayer::Protos::ServerState,
+             ::SpeedPlayer::Protos::EncoderState>* stream) {
                return service->ConnectStream(ctx, stream);
              }, this)));
 }
@@ -68,7 +68,7 @@ EncoderService::Service::Service() {
 EncoderService::Service::~Service() {
 }
 
-::grpc::Status EncoderService::Service::ConnectStream(::grpc::ServerContext* context, ::grpc::ServerReaderWriter< ::SpeedPlayer::Protos::EncoderCommand, ::SpeedPlayer::Protos::EncoderEvent>* stream) {
+::grpc::Status EncoderService::Service::ConnectStream(::grpc::ServerContext* context, ::grpc::ServerReaderWriter< ::SpeedPlayer::Protos::ServerState, ::SpeedPlayer::Protos::EncoderState>* stream) {
   (void) context;
   (void) stream;
   return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");

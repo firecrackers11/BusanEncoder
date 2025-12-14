@@ -21,13 +21,55 @@ namespace _pbi = ::PROTOBUF_NAMESPACE_ID::internal;
 namespace SpeedPlayer {
 namespace Protos {
 template <typename>
-PROTOBUF_CONSTEXPR EncoderCommand::EncoderCommand(
+PROTOBUF_CONSTEXPR ServerState::ServerState(
     ::_pbi::ConstantInitialized): _impl_{
-    /*decltype(_impl_.text_data_)*/ {
+    /*decltype(_impl_.recording_file_name_)*/ {
     &::_pbi::fixed_address_empty_string, ::_pbi::ConstantInitialized {}
   }
 
-  , /*decltype(_impl_.date_)*/ {
+  , /*decltype(_impl_.lap_text_)*/ {
+    &::_pbi::fixed_address_empty_string, ::_pbi::ConstantInitialized {}
+  }
+
+  , /*decltype(_impl_.last200m_text_)*/ {
+    &::_pbi::fixed_address_empty_string, ::_pbi::ConstantInitialized {}
+  }
+
+  , /*decltype(_impl_.update_corner_)*/ {
+    &::_pbi::fixed_address_empty_string, ::_pbi::ConstantInitialized {}
+  }
+
+  , /*decltype(_impl_.round_info_)*/ {
+    &::_pbi::fixed_address_empty_string, ::_pbi::ConstantInitialized {}
+  }
+
+  , /*decltype(_impl_.session_id_)*/ ::int64_t{0}
+
+  , /*decltype(_impl_.state_version_)*/ ::int64_t{0}
+
+  , /*decltype(_impl_.reset_trigger_)*/ ::int64_t{0}
+
+  , /*decltype(_impl_.start_game_)*/ ::int64_t{0}
+
+  , /*decltype(_impl_.should_record_)*/ false
+
+  , /*decltype(_impl_.power_off_)*/ false
+
+  , /*decltype(_impl_._cached_size_)*/{}} {}
+struct ServerStateDefaultTypeInternal {
+  PROTOBUF_CONSTEXPR ServerStateDefaultTypeInternal() : _instance(::_pbi::ConstantInitialized{}) {}
+  ~ServerStateDefaultTypeInternal() {}
+  union {
+    ServerState _instance;
+  };
+};
+
+PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT
+    PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 ServerStateDefaultTypeInternal _ServerState_default_instance_;
+template <typename>
+PROTOBUF_CONSTEXPR EncoderState::EncoderState(
+    ::_pbi::ConstantInitialized): _impl_{
+    /*decltype(_impl_.encoder_name_)*/ {
     &::_pbi::fixed_address_empty_string, ::_pbi::ConstantInitialized {}
   }
 
@@ -35,131 +77,110 @@ PROTOBUF_CONSTEXPR EncoderCommand::EncoderCommand(
     &::_pbi::fixed_address_empty_string, ::_pbi::ConstantInitialized {}
   }
 
-  , /*decltype(_impl_.command_type_)*/ 0
+  , /*decltype(_impl_.error_message_)*/ {
+    &::_pbi::fixed_address_empty_string, ::_pbi::ConstantInitialized {}
+  }
 
-  , /*decltype(_impl_.round_)*/ 0
+  , /*decltype(_impl_.session_id_)*/ ::int64_t{0}
 
-  , /*decltype(_impl_.retry_count_)*/ 0
+  , /*decltype(_impl_.state_version_)*/ ::int64_t{0}
 
-  , /*decltype(_impl_.lap_)*/ 0
+  , /*decltype(_impl_.error_)*/ ::uint64_t{0u}
 
-  , /*decltype(_impl_.corner_)*/ 0
+  , /*decltype(_impl_.is_recording_)*/ false
+
+  , /*decltype(_impl_.recording_fail_)*/ false
 
   , /*decltype(_impl_._cached_size_)*/{}} {}
-struct EncoderCommandDefaultTypeInternal {
-  PROTOBUF_CONSTEXPR EncoderCommandDefaultTypeInternal() : _instance(::_pbi::ConstantInitialized{}) {}
-  ~EncoderCommandDefaultTypeInternal() {}
+struct EncoderStateDefaultTypeInternal {
+  PROTOBUF_CONSTEXPR EncoderStateDefaultTypeInternal() : _instance(::_pbi::ConstantInitialized{}) {}
+  ~EncoderStateDefaultTypeInternal() {}
   union {
-    EncoderCommand _instance;
+    EncoderState _instance;
   };
 };
 
 PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT
-    PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 EncoderCommandDefaultTypeInternal _EncoderCommand_default_instance_;
-template <typename>
-PROTOBUF_CONSTEXPR EncoderEvent::EncoderEvent(
-    ::_pbi::ConstantInitialized): _impl_{
-    /*decltype(_impl_.encoder_name_)*/ {
-    &::_pbi::fixed_address_empty_string, ::_pbi::ConstantInitialized {}
-  }
-
-  , /*decltype(_impl_.message_)*/ {
-    &::_pbi::fixed_address_empty_string, ::_pbi::ConstantInitialized {}
-  }
-
-  , /*decltype(_impl_.file_path_)*/ {
-    &::_pbi::fixed_address_empty_string, ::_pbi::ConstantInitialized {}
-  }
-
-  , /*decltype(_impl_.type_)*/ 0
-
-  , /*decltype(_impl_._cached_size_)*/{}} {}
-struct EncoderEventDefaultTypeInternal {
-  PROTOBUF_CONSTEXPR EncoderEventDefaultTypeInternal() : _instance(::_pbi::ConstantInitialized{}) {}
-  ~EncoderEventDefaultTypeInternal() {}
-  union {
-    EncoderEvent _instance;
-  };
-};
-
-PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT
-    PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 EncoderEventDefaultTypeInternal _EncoderEvent_default_instance_;
+    PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 EncoderStateDefaultTypeInternal _EncoderState_default_instance_;
 }  // namespace Protos
 }  // namespace SpeedPlayer
 static ::_pb::Metadata file_level_metadata_velodrome_2eproto[2];
-static const ::_pb::EnumDescriptor* file_level_enum_descriptors_velodrome_2eproto[2];
+static constexpr const ::_pb::EnumDescriptor**
+    file_level_enum_descriptors_velodrome_2eproto = nullptr;
 static constexpr const ::_pb::ServiceDescriptor**
     file_level_service_descriptors_velodrome_2eproto = nullptr;
 const ::uint32_t TableStruct_velodrome_2eproto::offsets[] PROTOBUF_SECTION_VARIABLE(
     protodesc_cold) = {
     ~0u,  // no _has_bits_
-    PROTOBUF_FIELD_OFFSET(::SpeedPlayer::Protos::EncoderCommand, _internal_metadata_),
+    PROTOBUF_FIELD_OFFSET(::SpeedPlayer::Protos::ServerState, _internal_metadata_),
     ~0u,  // no _extensions_
     ~0u,  // no _oneof_case_
     ~0u,  // no _weak_field_map_
     ~0u,  // no _inlined_string_donated_
     ~0u,  // no _split_
     ~0u,  // no sizeof(Split)
-    PROTOBUF_FIELD_OFFSET(::SpeedPlayer::Protos::EncoderCommand, _impl_.command_type_),
-    PROTOBUF_FIELD_OFFSET(::SpeedPlayer::Protos::EncoderCommand, _impl_.round_),
-    PROTOBUF_FIELD_OFFSET(::SpeedPlayer::Protos::EncoderCommand, _impl_.retry_count_),
-    PROTOBUF_FIELD_OFFSET(::SpeedPlayer::Protos::EncoderCommand, _impl_.lap_),
-    PROTOBUF_FIELD_OFFSET(::SpeedPlayer::Protos::EncoderCommand, _impl_.corner_),
-    PROTOBUF_FIELD_OFFSET(::SpeedPlayer::Protos::EncoderCommand, _impl_.text_data_),
-    PROTOBUF_FIELD_OFFSET(::SpeedPlayer::Protos::EncoderCommand, _impl_.date_),
-    PROTOBUF_FIELD_OFFSET(::SpeedPlayer::Protos::EncoderCommand, _impl_.recording_file_name_),
+    PROTOBUF_FIELD_OFFSET(::SpeedPlayer::Protos::ServerState, _impl_.session_id_),
+    PROTOBUF_FIELD_OFFSET(::SpeedPlayer::Protos::ServerState, _impl_.state_version_),
+    PROTOBUF_FIELD_OFFSET(::SpeedPlayer::Protos::ServerState, _impl_.should_record_),
+    PROTOBUF_FIELD_OFFSET(::SpeedPlayer::Protos::ServerState, _impl_.recording_file_name_),
+    PROTOBUF_FIELD_OFFSET(::SpeedPlayer::Protos::ServerState, _impl_.reset_trigger_),
+    PROTOBUF_FIELD_OFFSET(::SpeedPlayer::Protos::ServerState, _impl_.start_game_),
+    PROTOBUF_FIELD_OFFSET(::SpeedPlayer::Protos::ServerState, _impl_.lap_text_),
+    PROTOBUF_FIELD_OFFSET(::SpeedPlayer::Protos::ServerState, _impl_.last200m_text_),
+    PROTOBUF_FIELD_OFFSET(::SpeedPlayer::Protos::ServerState, _impl_.update_corner_),
+    PROTOBUF_FIELD_OFFSET(::SpeedPlayer::Protos::ServerState, _impl_.power_off_),
+    PROTOBUF_FIELD_OFFSET(::SpeedPlayer::Protos::ServerState, _impl_.round_info_),
     ~0u,  // no _has_bits_
-    PROTOBUF_FIELD_OFFSET(::SpeedPlayer::Protos::EncoderEvent, _internal_metadata_),
+    PROTOBUF_FIELD_OFFSET(::SpeedPlayer::Protos::EncoderState, _internal_metadata_),
     ~0u,  // no _extensions_
     ~0u,  // no _oneof_case_
     ~0u,  // no _weak_field_map_
     ~0u,  // no _inlined_string_donated_
     ~0u,  // no _split_
     ~0u,  // no sizeof(Split)
-    PROTOBUF_FIELD_OFFSET(::SpeedPlayer::Protos::EncoderEvent, _impl_.type_),
-    PROTOBUF_FIELD_OFFSET(::SpeedPlayer::Protos::EncoderEvent, _impl_.encoder_name_),
-    PROTOBUF_FIELD_OFFSET(::SpeedPlayer::Protos::EncoderEvent, _impl_.message_),
-    PROTOBUF_FIELD_OFFSET(::SpeedPlayer::Protos::EncoderEvent, _impl_.file_path_),
+    PROTOBUF_FIELD_OFFSET(::SpeedPlayer::Protos::EncoderState, _impl_.session_id_),
+    PROTOBUF_FIELD_OFFSET(::SpeedPlayer::Protos::EncoderState, _impl_.state_version_),
+    PROTOBUF_FIELD_OFFSET(::SpeedPlayer::Protos::EncoderState, _impl_.encoder_name_),
+    PROTOBUF_FIELD_OFFSET(::SpeedPlayer::Protos::EncoderState, _impl_.is_recording_),
+    PROTOBUF_FIELD_OFFSET(::SpeedPlayer::Protos::EncoderState, _impl_.recording_file_name_),
+    PROTOBUF_FIELD_OFFSET(::SpeedPlayer::Protos::EncoderState, _impl_.recording_fail_),
+    PROTOBUF_FIELD_OFFSET(::SpeedPlayer::Protos::EncoderState, _impl_.error_),
+    PROTOBUF_FIELD_OFFSET(::SpeedPlayer::Protos::EncoderState, _impl_.error_message_),
 };
 
 static const ::_pbi::MigrationSchema
     schemas[] PROTOBUF_SECTION_VARIABLE(protodesc_cold) = {
-        { 0, -1, -1, sizeof(::SpeedPlayer::Protos::EncoderCommand)},
-        { 16, -1, -1, sizeof(::SpeedPlayer::Protos::EncoderEvent)},
+        { 0, -1, -1, sizeof(::SpeedPlayer::Protos::ServerState)},
+        { 19, -1, -1, sizeof(::SpeedPlayer::Protos::EncoderState)},
 };
 
 static const ::_pb::Message* const file_default_instances[] = {
-    &::SpeedPlayer::Protos::_EncoderCommand_default_instance_._instance,
-    &::SpeedPlayer::Protos::_EncoderEvent_default_instance_._instance,
+    &::SpeedPlayer::Protos::_ServerState_default_instance_._instance,
+    &::SpeedPlayer::Protos::_EncoderState_default_instance_._instance,
 };
 const char descriptor_table_protodef_velodrome_2eproto[] PROTOBUF_SECTION_VARIABLE(protodesc_cold) = {
-    "\n\017velodrome.proto\022\022SpeedPlayer.Protos\"\222\003"
-    "\n\016EncoderCommand\022D\n\014command_type\030\001 \001(\0162."
-    ".SpeedPlayer.Protos.EncoderCommand.Comma"
-    "ndType\022\r\n\005round\030\002 \001(\005\022\023\n\013retry_count\030\003 \001"
-    "(\005\022\013\n\003lap\030\004 \001(\005\022\016\n\006corner\030\005 \001(\005\022\021\n\ttext_"
-    "data\030\006 \001(\t\022\014\n\004date\030\007 \001(\t\022\033\n\023recording_fi"
-    "le_name\030\010 \001(\t\"\272\001\n\013CommandType\022\010\n\004NONE\020\000\022"
-    "\023\n\017START_RECORDING\020\001\022\022\n\016STOP_RECORDING\020\002"
-    "\022\021\n\rUPDATE_CORNER\020\003\022\023\n\017UPDATE_LAP_TEXT\020\004"
-    "\022\023\n\017UPDATE_LAST200M\020\005\022\016\n\nRESET_GAME\020\006\022\016\n"
-    "\nSTART_GAME\020\007\022\014\n\010END_GAME\020\010\022\r\n\tPOWER_OFF"
-    "\020c\"\205\002\n\014EncoderEvent\0228\n\004type\030\001 \001(\0162*.Spee"
-    "dPlayer.Protos.EncoderEvent.EventType\022\024\n"
-    "\014encoder_name\030\002 \001(\t\022\017\n\007message\030\003 \001(\t\022\021\n\t"
-    "file_path\030\004 \001(\t\"\200\001\n\tEventType\022\r\n\tconnect"
-    "ed\020\000\022\026\n\022encoding_completed\020\001\022\023\n\017encoding"
-    "_failed\020\002\022\033\n\027file_transfer_completed\020\003\022\017"
-    "\n\013isRecording\020\004\022\t\n\005error\020c2k\n\016EncoderSer"
-    "vice\022Y\n\rConnectStream\022 .SpeedPlayer.Prot"
-    "os.EncoderEvent\032\".SpeedPlayer.Protos.Enc"
-    "oderCommand(\0010\001b\006proto3"
+    "\n\017velodrome.proto\022\022SpeedPlayer.Protos\"\376\001"
+    "\n\013ServerState\022\022\n\nsession_id\030\001 \001(\003\022\025\n\rsta"
+    "te_version\030\002 \001(\003\022\025\n\rshould_record\030\003 \001(\010\022"
+    "\033\n\023recording_file_name\030\004 \001(\t\022\025\n\rreset_tr"
+    "igger\030\005 \001(\003\022\022\n\nstart_game\030\006 \001(\003\022\020\n\010lap_t"
+    "ext\030\007 \001(\t\022\025\n\rlast200m_text\030\010 \001(\t\022\025\n\rupda"
+    "te_corner\030\t \001(\t\022\021\n\tpower_off\030\n \001(\010\022\022\n\nro"
+    "und_info\030\013 \001(\t\"\300\001\n\014EncoderState\022\022\n\nsessi"
+    "on_id\030\001 \001(\003\022\025\n\rstate_version\030\002 \001(\003\022\024\n\014en"
+    "coder_name\030\003 \001(\t\022\024\n\014is_recording\030\004 \001(\010\022\033"
+    "\n\023recording_file_name\030\005 \001(\t\022\026\n\016recording"
+    "_fail\030\006 \001(\010\022\r\n\005error\030\007 \001(\004\022\025\n\rerror_mess"
+    "age\030\010 \001(\t2h\n\016EncoderService\022V\n\rConnectSt"
+    "ream\022 .SpeedPlayer.Protos.EncoderState\032\037"
+    ".SpeedPlayer.Protos.ServerState(\0010\001b\006pro"
+    "to3"
 };
 static ::absl::once_flag descriptor_table_velodrome_2eproto_once;
 const ::_pbi::DescriptorTable descriptor_table_velodrome_2eproto = {
     false,
     false,
-    823,
+    603,
     descriptor_table_protodef_velodrome_2eproto,
     "velodrome.proto",
     &descriptor_table_velodrome_2eproto_once,
@@ -193,126 +214,46 @@ PROTOBUF_ATTRIBUTE_INIT_PRIORITY2
 static ::_pbi::AddDescriptorsRunner dynamic_init_dummy_velodrome_2eproto(&descriptor_table_velodrome_2eproto);
 namespace SpeedPlayer {
 namespace Protos {
-const ::PROTOBUF_NAMESPACE_ID::EnumDescriptor* EncoderCommand_CommandType_descriptor() {
-  ::PROTOBUF_NAMESPACE_ID::internal::AssignDescriptors(&descriptor_table_velodrome_2eproto);
-  return file_level_enum_descriptors_velodrome_2eproto[0];
-}
-bool EncoderCommand_CommandType_IsValid(int value) {
-  switch (value) {
-    case 0:
-    case 1:
-    case 2:
-    case 3:
-    case 4:
-    case 5:
-    case 6:
-    case 7:
-    case 8:
-    case 99:
-      return true;
-    default:
-      return false;
-  }
-}
-#if (__cplusplus < 201703) && \
-  (!defined(_MSC_VER) || (_MSC_VER >= 1900 && _MSC_VER < 1912))
-
-constexpr EncoderCommand_CommandType EncoderCommand::NONE;
-constexpr EncoderCommand_CommandType EncoderCommand::START_RECORDING;
-constexpr EncoderCommand_CommandType EncoderCommand::STOP_RECORDING;
-constexpr EncoderCommand_CommandType EncoderCommand::UPDATE_CORNER;
-constexpr EncoderCommand_CommandType EncoderCommand::UPDATE_LAP_TEXT;
-constexpr EncoderCommand_CommandType EncoderCommand::UPDATE_LAST200M;
-constexpr EncoderCommand_CommandType EncoderCommand::RESET_GAME;
-constexpr EncoderCommand_CommandType EncoderCommand::START_GAME;
-constexpr EncoderCommand_CommandType EncoderCommand::END_GAME;
-constexpr EncoderCommand_CommandType EncoderCommand::POWER_OFF;
-constexpr EncoderCommand_CommandType EncoderCommand::CommandType_MIN;
-constexpr EncoderCommand_CommandType EncoderCommand::CommandType_MAX;
-constexpr int EncoderCommand::CommandType_ARRAYSIZE;
-
-#endif  // (__cplusplus < 201703) &&
-        // (!defined(_MSC_VER) || (_MSC_VER >= 1900 && _MSC_VER < 1912))
-const ::PROTOBUF_NAMESPACE_ID::EnumDescriptor* EncoderEvent_EventType_descriptor() {
-  ::PROTOBUF_NAMESPACE_ID::internal::AssignDescriptors(&descriptor_table_velodrome_2eproto);
-  return file_level_enum_descriptors_velodrome_2eproto[1];
-}
-bool EncoderEvent_EventType_IsValid(int value) {
-  switch (value) {
-    case 0:
-    case 1:
-    case 2:
-    case 3:
-    case 4:
-    case 99:
-      return true;
-    default:
-      return false;
-  }
-}
-#if (__cplusplus < 201703) && \
-  (!defined(_MSC_VER) || (_MSC_VER >= 1900 && _MSC_VER < 1912))
-
-constexpr EncoderEvent_EventType EncoderEvent::connected;
-constexpr EncoderEvent_EventType EncoderEvent::encoding_completed;
-constexpr EncoderEvent_EventType EncoderEvent::encoding_failed;
-constexpr EncoderEvent_EventType EncoderEvent::file_transfer_completed;
-constexpr EncoderEvent_EventType EncoderEvent::isRecording;
-constexpr EncoderEvent_EventType EncoderEvent::error;
-constexpr EncoderEvent_EventType EncoderEvent::EventType_MIN;
-constexpr EncoderEvent_EventType EncoderEvent::EventType_MAX;
-constexpr int EncoderEvent::EventType_ARRAYSIZE;
-
-#endif  // (__cplusplus < 201703) &&
-        // (!defined(_MSC_VER) || (_MSC_VER >= 1900 && _MSC_VER < 1912))
 // ===================================================================
 
-class EncoderCommand::_Internal {
+class ServerState::_Internal {
  public:
 };
 
-EncoderCommand::EncoderCommand(::PROTOBUF_NAMESPACE_ID::Arena* arena)
+ServerState::ServerState(::PROTOBUF_NAMESPACE_ID::Arena* arena)
   : ::PROTOBUF_NAMESPACE_ID::Message(arena) {
   SharedCtor(arena);
-  // @@protoc_insertion_point(arena_constructor:SpeedPlayer.Protos.EncoderCommand)
+  // @@protoc_insertion_point(arena_constructor:SpeedPlayer.Protos.ServerState)
 }
-EncoderCommand::EncoderCommand(const EncoderCommand& from)
+ServerState::ServerState(const ServerState& from)
   : ::PROTOBUF_NAMESPACE_ID::Message() {
-  EncoderCommand* const _this = this; (void)_this;
+  ServerState* const _this = this; (void)_this;
   new (&_impl_) Impl_{
-      decltype(_impl_.text_data_) {}
+      decltype(_impl_.recording_file_name_) {}
 
-    , decltype(_impl_.date_) {}
+    , decltype(_impl_.lap_text_) {}
 
-    , decltype(_impl_.recording_file_name_) {}
+    , decltype(_impl_.last200m_text_) {}
 
-    , decltype(_impl_.command_type_) {}
+    , decltype(_impl_.update_corner_) {}
 
-    , decltype(_impl_.round_) {}
+    , decltype(_impl_.round_info_) {}
 
-    , decltype(_impl_.retry_count_) {}
+    , decltype(_impl_.session_id_) {}
 
-    , decltype(_impl_.lap_) {}
+    , decltype(_impl_.state_version_) {}
 
-    , decltype(_impl_.corner_) {}
+    , decltype(_impl_.reset_trigger_) {}
+
+    , decltype(_impl_.start_game_) {}
+
+    , decltype(_impl_.should_record_) {}
+
+    , decltype(_impl_.power_off_) {}
 
     , /*decltype(_impl_._cached_size_)*/{}};
 
   _internal_metadata_.MergeFrom<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(from._internal_metadata_);
-  _impl_.text_data_.InitDefault();
-  #ifdef PROTOBUF_FORCE_COPY_DEFAULT_STRING
-        _impl_.text_data_.Set("", GetArenaForAllocation());
-  #endif  // PROTOBUF_FORCE_COPY_DEFAULT_STRING
-  if (!from._internal_text_data().empty()) {
-    _this->_impl_.text_data_.Set(from._internal_text_data(), _this->GetArenaForAllocation());
-  }
-  _impl_.date_.InitDefault();
-  #ifdef PROTOBUF_FORCE_COPY_DEFAULT_STRING
-        _impl_.date_.Set("", GetArenaForAllocation());
-  #endif  // PROTOBUF_FORCE_COPY_DEFAULT_STRING
-  if (!from._internal_date().empty()) {
-    _this->_impl_.date_.Set(from._internal_date(), _this->GetArenaForAllocation());
-  }
   _impl_.recording_file_name_.InitDefault();
   #ifdef PROTOBUF_FORCE_COPY_DEFAULT_STRING
         _impl_.recording_file_name_.Set("", GetArenaForAllocation());
@@ -320,49 +261,91 @@ EncoderCommand::EncoderCommand(const EncoderCommand& from)
   if (!from._internal_recording_file_name().empty()) {
     _this->_impl_.recording_file_name_.Set(from._internal_recording_file_name(), _this->GetArenaForAllocation());
   }
-  ::memcpy(&_impl_.command_type_, &from._impl_.command_type_,
-    static_cast<::size_t>(reinterpret_cast<char*>(&_impl_.corner_) -
-    reinterpret_cast<char*>(&_impl_.command_type_)) + sizeof(_impl_.corner_));
-  // @@protoc_insertion_point(copy_constructor:SpeedPlayer.Protos.EncoderCommand)
+  _impl_.lap_text_.InitDefault();
+  #ifdef PROTOBUF_FORCE_COPY_DEFAULT_STRING
+        _impl_.lap_text_.Set("", GetArenaForAllocation());
+  #endif  // PROTOBUF_FORCE_COPY_DEFAULT_STRING
+  if (!from._internal_lap_text().empty()) {
+    _this->_impl_.lap_text_.Set(from._internal_lap_text(), _this->GetArenaForAllocation());
+  }
+  _impl_.last200m_text_.InitDefault();
+  #ifdef PROTOBUF_FORCE_COPY_DEFAULT_STRING
+        _impl_.last200m_text_.Set("", GetArenaForAllocation());
+  #endif  // PROTOBUF_FORCE_COPY_DEFAULT_STRING
+  if (!from._internal_last200m_text().empty()) {
+    _this->_impl_.last200m_text_.Set(from._internal_last200m_text(), _this->GetArenaForAllocation());
+  }
+  _impl_.update_corner_.InitDefault();
+  #ifdef PROTOBUF_FORCE_COPY_DEFAULT_STRING
+        _impl_.update_corner_.Set("", GetArenaForAllocation());
+  #endif  // PROTOBUF_FORCE_COPY_DEFAULT_STRING
+  if (!from._internal_update_corner().empty()) {
+    _this->_impl_.update_corner_.Set(from._internal_update_corner(), _this->GetArenaForAllocation());
+  }
+  _impl_.round_info_.InitDefault();
+  #ifdef PROTOBUF_FORCE_COPY_DEFAULT_STRING
+        _impl_.round_info_.Set("", GetArenaForAllocation());
+  #endif  // PROTOBUF_FORCE_COPY_DEFAULT_STRING
+  if (!from._internal_round_info().empty()) {
+    _this->_impl_.round_info_.Set(from._internal_round_info(), _this->GetArenaForAllocation());
+  }
+  ::memcpy(&_impl_.session_id_, &from._impl_.session_id_,
+    static_cast<::size_t>(reinterpret_cast<char*>(&_impl_.power_off_) -
+    reinterpret_cast<char*>(&_impl_.session_id_)) + sizeof(_impl_.power_off_));
+  // @@protoc_insertion_point(copy_constructor:SpeedPlayer.Protos.ServerState)
 }
 
-inline void EncoderCommand::SharedCtor(::_pb::Arena* arena) {
+inline void ServerState::SharedCtor(::_pb::Arena* arena) {
   (void)arena;
   new (&_impl_) Impl_{
-      decltype(_impl_.text_data_) {}
+      decltype(_impl_.recording_file_name_) {}
 
-    , decltype(_impl_.date_) {}
+    , decltype(_impl_.lap_text_) {}
 
-    , decltype(_impl_.recording_file_name_) {}
+    , decltype(_impl_.last200m_text_) {}
 
-    , decltype(_impl_.command_type_) { 0 }
+    , decltype(_impl_.update_corner_) {}
 
-    , decltype(_impl_.round_) { 0 }
+    , decltype(_impl_.round_info_) {}
 
-    , decltype(_impl_.retry_count_) { 0 }
+    , decltype(_impl_.session_id_) { ::int64_t{0} }
 
-    , decltype(_impl_.lap_) { 0 }
+    , decltype(_impl_.state_version_) { ::int64_t{0} }
 
-    , decltype(_impl_.corner_) { 0 }
+    , decltype(_impl_.reset_trigger_) { ::int64_t{0} }
+
+    , decltype(_impl_.start_game_) { ::int64_t{0} }
+
+    , decltype(_impl_.should_record_) { false }
+
+    , decltype(_impl_.power_off_) { false }
 
     , /*decltype(_impl_._cached_size_)*/{}
   };
-  _impl_.text_data_.InitDefault();
-  #ifdef PROTOBUF_FORCE_COPY_DEFAULT_STRING
-        _impl_.text_data_.Set("", GetArenaForAllocation());
-  #endif  // PROTOBUF_FORCE_COPY_DEFAULT_STRING
-  _impl_.date_.InitDefault();
-  #ifdef PROTOBUF_FORCE_COPY_DEFAULT_STRING
-        _impl_.date_.Set("", GetArenaForAllocation());
-  #endif  // PROTOBUF_FORCE_COPY_DEFAULT_STRING
   _impl_.recording_file_name_.InitDefault();
   #ifdef PROTOBUF_FORCE_COPY_DEFAULT_STRING
         _impl_.recording_file_name_.Set("", GetArenaForAllocation());
   #endif  // PROTOBUF_FORCE_COPY_DEFAULT_STRING
+  _impl_.lap_text_.InitDefault();
+  #ifdef PROTOBUF_FORCE_COPY_DEFAULT_STRING
+        _impl_.lap_text_.Set("", GetArenaForAllocation());
+  #endif  // PROTOBUF_FORCE_COPY_DEFAULT_STRING
+  _impl_.last200m_text_.InitDefault();
+  #ifdef PROTOBUF_FORCE_COPY_DEFAULT_STRING
+        _impl_.last200m_text_.Set("", GetArenaForAllocation());
+  #endif  // PROTOBUF_FORCE_COPY_DEFAULT_STRING
+  _impl_.update_corner_.InitDefault();
+  #ifdef PROTOBUF_FORCE_COPY_DEFAULT_STRING
+        _impl_.update_corner_.Set("", GetArenaForAllocation());
+  #endif  // PROTOBUF_FORCE_COPY_DEFAULT_STRING
+  _impl_.round_info_.InitDefault();
+  #ifdef PROTOBUF_FORCE_COPY_DEFAULT_STRING
+        _impl_.round_info_.Set("", GetArenaForAllocation());
+  #endif  // PROTOBUF_FORCE_COPY_DEFAULT_STRING
 }
 
-EncoderCommand::~EncoderCommand() {
-  // @@protoc_insertion_point(destructor:SpeedPlayer.Protos.EncoderCommand)
+ServerState::~ServerState() {
+  // @@protoc_insertion_point(destructor:SpeedPlayer.Protos.ServerState)
   if (auto *arena = _internal_metadata_.DeleteReturnArena<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>()) {
   (void)arena;
     return;
@@ -370,113 +353,147 @@ EncoderCommand::~EncoderCommand() {
   SharedDtor();
 }
 
-inline void EncoderCommand::SharedDtor() {
+inline void ServerState::SharedDtor() {
   ABSL_DCHECK(GetArenaForAllocation() == nullptr);
-  _impl_.text_data_.Destroy();
-  _impl_.date_.Destroy();
   _impl_.recording_file_name_.Destroy();
+  _impl_.lap_text_.Destroy();
+  _impl_.last200m_text_.Destroy();
+  _impl_.update_corner_.Destroy();
+  _impl_.round_info_.Destroy();
 }
 
-void EncoderCommand::SetCachedSize(int size) const {
+void ServerState::SetCachedSize(int size) const {
   _impl_._cached_size_.Set(size);
 }
 
-void EncoderCommand::Clear() {
-// @@protoc_insertion_point(message_clear_start:SpeedPlayer.Protos.EncoderCommand)
+void ServerState::Clear() {
+// @@protoc_insertion_point(message_clear_start:SpeedPlayer.Protos.ServerState)
   ::uint32_t cached_has_bits = 0;
   // Prevent compiler warnings about cached_has_bits being unused
   (void) cached_has_bits;
 
-  _impl_.text_data_.ClearToEmpty();
-  _impl_.date_.ClearToEmpty();
   _impl_.recording_file_name_.ClearToEmpty();
-  ::memset(&_impl_.command_type_, 0, static_cast<::size_t>(
-      reinterpret_cast<char*>(&_impl_.corner_) -
-      reinterpret_cast<char*>(&_impl_.command_type_)) + sizeof(_impl_.corner_));
+  _impl_.lap_text_.ClearToEmpty();
+  _impl_.last200m_text_.ClearToEmpty();
+  _impl_.update_corner_.ClearToEmpty();
+  _impl_.round_info_.ClearToEmpty();
+  ::memset(&_impl_.session_id_, 0, static_cast<::size_t>(
+      reinterpret_cast<char*>(&_impl_.power_off_) -
+      reinterpret_cast<char*>(&_impl_.session_id_)) + sizeof(_impl_.power_off_));
   _internal_metadata_.Clear<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>();
 }
 
-const char* EncoderCommand::_InternalParse(const char* ptr, ::_pbi::ParseContext* ctx) {
+const char* ServerState::_InternalParse(const char* ptr, ::_pbi::ParseContext* ctx) {
 #define CHK_(x) if (PROTOBUF_PREDICT_FALSE(!(x))) goto failure
   while (!ctx->Done(&ptr)) {
     ::uint32_t tag;
     ptr = ::_pbi::ReadTag(ptr, &tag);
     switch (tag >> 3) {
-      // .SpeedPlayer.Protos.EncoderCommand.CommandType command_type = 1;
+      // int64 session_id = 1;
       case 1:
         if (PROTOBUF_PREDICT_TRUE(static_cast<::uint8_t>(tag) == 8)) {
-          ::int32_t val = ::PROTOBUF_NAMESPACE_ID::internal::ReadVarint32(&ptr);
+          _impl_.session_id_ = ::PROTOBUF_NAMESPACE_ID::internal::ReadVarint64(&ptr);
           CHK_(ptr);
-          _internal_set_command_type(static_cast<::SpeedPlayer::Protos::EncoderCommand_CommandType>(val));
         } else {
           goto handle_unusual;
         }
         continue;
-      // int32 round = 2;
+      // int64 state_version = 2;
       case 2:
         if (PROTOBUF_PREDICT_TRUE(static_cast<::uint8_t>(tag) == 16)) {
-          _impl_.round_ = ::PROTOBUF_NAMESPACE_ID::internal::ReadVarint32(&ptr);
+          _impl_.state_version_ = ::PROTOBUF_NAMESPACE_ID::internal::ReadVarint64(&ptr);
           CHK_(ptr);
         } else {
           goto handle_unusual;
         }
         continue;
-      // int32 retry_count = 3;
+      // bool should_record = 3;
       case 3:
         if (PROTOBUF_PREDICT_TRUE(static_cast<::uint8_t>(tag) == 24)) {
-          _impl_.retry_count_ = ::PROTOBUF_NAMESPACE_ID::internal::ReadVarint32(&ptr);
+          _impl_.should_record_ = ::PROTOBUF_NAMESPACE_ID::internal::ReadVarint64(&ptr);
           CHK_(ptr);
         } else {
           goto handle_unusual;
         }
         continue;
-      // int32 lap = 4;
+      // string recording_file_name = 4;
       case 4:
-        if (PROTOBUF_PREDICT_TRUE(static_cast<::uint8_t>(tag) == 32)) {
-          _impl_.lap_ = ::PROTOBUF_NAMESPACE_ID::internal::ReadVarint32(&ptr);
-          CHK_(ptr);
-        } else {
-          goto handle_unusual;
-        }
-        continue;
-      // int32 corner = 5;
-      case 5:
-        if (PROTOBUF_PREDICT_TRUE(static_cast<::uint8_t>(tag) == 40)) {
-          _impl_.corner_ = ::PROTOBUF_NAMESPACE_ID::internal::ReadVarint32(&ptr);
-          CHK_(ptr);
-        } else {
-          goto handle_unusual;
-        }
-        continue;
-      // string text_data = 6;
-      case 6:
-        if (PROTOBUF_PREDICT_TRUE(static_cast<::uint8_t>(tag) == 50)) {
-          auto str = _internal_mutable_text_data();
-          ptr = ::_pbi::InlineGreedyStringParser(str, ptr, ctx);
-          CHK_(ptr);
-          CHK_(::_pbi::VerifyUTF8(str, "SpeedPlayer.Protos.EncoderCommand.text_data"));
-        } else {
-          goto handle_unusual;
-        }
-        continue;
-      // string date = 7;
-      case 7:
-        if (PROTOBUF_PREDICT_TRUE(static_cast<::uint8_t>(tag) == 58)) {
-          auto str = _internal_mutable_date();
-          ptr = ::_pbi::InlineGreedyStringParser(str, ptr, ctx);
-          CHK_(ptr);
-          CHK_(::_pbi::VerifyUTF8(str, "SpeedPlayer.Protos.EncoderCommand.date"));
-        } else {
-          goto handle_unusual;
-        }
-        continue;
-      // string recording_file_name = 8;
-      case 8:
-        if (PROTOBUF_PREDICT_TRUE(static_cast<::uint8_t>(tag) == 66)) {
+        if (PROTOBUF_PREDICT_TRUE(static_cast<::uint8_t>(tag) == 34)) {
           auto str = _internal_mutable_recording_file_name();
           ptr = ::_pbi::InlineGreedyStringParser(str, ptr, ctx);
           CHK_(ptr);
-          CHK_(::_pbi::VerifyUTF8(str, "SpeedPlayer.Protos.EncoderCommand.recording_file_name"));
+          CHK_(::_pbi::VerifyUTF8(str, "SpeedPlayer.Protos.ServerState.recording_file_name"));
+        } else {
+          goto handle_unusual;
+        }
+        continue;
+      // int64 reset_trigger = 5;
+      case 5:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<::uint8_t>(tag) == 40)) {
+          _impl_.reset_trigger_ = ::PROTOBUF_NAMESPACE_ID::internal::ReadVarint64(&ptr);
+          CHK_(ptr);
+        } else {
+          goto handle_unusual;
+        }
+        continue;
+      // int64 start_game = 6;
+      case 6:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<::uint8_t>(tag) == 48)) {
+          _impl_.start_game_ = ::PROTOBUF_NAMESPACE_ID::internal::ReadVarint64(&ptr);
+          CHK_(ptr);
+        } else {
+          goto handle_unusual;
+        }
+        continue;
+      // string lap_text = 7;
+      case 7:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<::uint8_t>(tag) == 58)) {
+          auto str = _internal_mutable_lap_text();
+          ptr = ::_pbi::InlineGreedyStringParser(str, ptr, ctx);
+          CHK_(ptr);
+          CHK_(::_pbi::VerifyUTF8(str, "SpeedPlayer.Protos.ServerState.lap_text"));
+        } else {
+          goto handle_unusual;
+        }
+        continue;
+      // string last200m_text = 8;
+      case 8:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<::uint8_t>(tag) == 66)) {
+          auto str = _internal_mutable_last200m_text();
+          ptr = ::_pbi::InlineGreedyStringParser(str, ptr, ctx);
+          CHK_(ptr);
+          CHK_(::_pbi::VerifyUTF8(str, "SpeedPlayer.Protos.ServerState.last200m_text"));
+        } else {
+          goto handle_unusual;
+        }
+        continue;
+      // string update_corner = 9;
+      case 9:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<::uint8_t>(tag) == 74)) {
+          auto str = _internal_mutable_update_corner();
+          ptr = ::_pbi::InlineGreedyStringParser(str, ptr, ctx);
+          CHK_(ptr);
+          CHK_(::_pbi::VerifyUTF8(str, "SpeedPlayer.Protos.ServerState.update_corner"));
+        } else {
+          goto handle_unusual;
+        }
+        continue;
+      // bool power_off = 10;
+      case 10:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<::uint8_t>(tag) == 80)) {
+          _impl_.power_off_ = ::PROTOBUF_NAMESPACE_ID::internal::ReadVarint64(&ptr);
+          CHK_(ptr);
+        } else {
+          goto handle_unusual;
+        }
+        continue;
+      // string round_info = 11;
+      case 11:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<::uint8_t>(tag) == 90)) {
+          auto str = _internal_mutable_round_info();
+          ptr = ::_pbi::InlineGreedyStringParser(str, ptr, ctx);
+          CHK_(ptr);
+          CHK_(::_pbi::VerifyUTF8(str, "SpeedPlayer.Protos.ServerState.round_info"));
         } else {
           goto handle_unusual;
         }
@@ -504,237 +521,297 @@ failure:
 #undef CHK_
 }
 
-::uint8_t* EncoderCommand::_InternalSerialize(
+::uint8_t* ServerState::_InternalSerialize(
     ::uint8_t* target, ::PROTOBUF_NAMESPACE_ID::io::EpsCopyOutputStream* stream) const {
-  // @@protoc_insertion_point(serialize_to_array_start:SpeedPlayer.Protos.EncoderCommand)
+  // @@protoc_insertion_point(serialize_to_array_start:SpeedPlayer.Protos.ServerState)
   ::uint32_t cached_has_bits = 0;
   (void) cached_has_bits;
 
-  // .SpeedPlayer.Protos.EncoderCommand.CommandType command_type = 1;
-  if (this->_internal_command_type() != 0) {
+  // int64 session_id = 1;
+  if (this->_internal_session_id() != 0) {
     target = stream->EnsureSpace(target);
-    target = ::_pbi::WireFormatLite::WriteEnumToArray(
-        1, this->_internal_command_type(), target);
+    target = ::_pbi::WireFormatLite::WriteInt64ToArray(
+        1, this->_internal_session_id(), target);
   }
 
-  // int32 round = 2;
-  if (this->_internal_round() != 0) {
+  // int64 state_version = 2;
+  if (this->_internal_state_version() != 0) {
     target = stream->EnsureSpace(target);
-    target = ::_pbi::WireFormatLite::WriteInt32ToArray(
-        2, this->_internal_round(), target);
+    target = ::_pbi::WireFormatLite::WriteInt64ToArray(
+        2, this->_internal_state_version(), target);
   }
 
-  // int32 retry_count = 3;
-  if (this->_internal_retry_count() != 0) {
+  // bool should_record = 3;
+  if (this->_internal_should_record() != 0) {
     target = stream->EnsureSpace(target);
-    target = ::_pbi::WireFormatLite::WriteInt32ToArray(
-        3, this->_internal_retry_count(), target);
+    target = ::_pbi::WireFormatLite::WriteBoolToArray(
+        3, this->_internal_should_record(), target);
   }
 
-  // int32 lap = 4;
-  if (this->_internal_lap() != 0) {
-    target = stream->EnsureSpace(target);
-    target = ::_pbi::WireFormatLite::WriteInt32ToArray(
-        4, this->_internal_lap(), target);
-  }
-
-  // int32 corner = 5;
-  if (this->_internal_corner() != 0) {
-    target = stream->EnsureSpace(target);
-    target = ::_pbi::WireFormatLite::WriteInt32ToArray(
-        5, this->_internal_corner(), target);
-  }
-
-  // string text_data = 6;
-  if (!this->_internal_text_data().empty()) {
-    const std::string& _s = this->_internal_text_data();
-    ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::VerifyUtf8String(
-        _s.data(), static_cast<int>(_s.length()), ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::SERIALIZE, "SpeedPlayer.Protos.EncoderCommand.text_data");
-    target = stream->WriteStringMaybeAliased(6, _s, target);
-  }
-
-  // string date = 7;
-  if (!this->_internal_date().empty()) {
-    const std::string& _s = this->_internal_date();
-    ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::VerifyUtf8String(
-        _s.data(), static_cast<int>(_s.length()), ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::SERIALIZE, "SpeedPlayer.Protos.EncoderCommand.date");
-    target = stream->WriteStringMaybeAliased(7, _s, target);
-  }
-
-  // string recording_file_name = 8;
+  // string recording_file_name = 4;
   if (!this->_internal_recording_file_name().empty()) {
     const std::string& _s = this->_internal_recording_file_name();
     ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::VerifyUtf8String(
-        _s.data(), static_cast<int>(_s.length()), ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::SERIALIZE, "SpeedPlayer.Protos.EncoderCommand.recording_file_name");
+        _s.data(), static_cast<int>(_s.length()), ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::SERIALIZE, "SpeedPlayer.Protos.ServerState.recording_file_name");
+    target = stream->WriteStringMaybeAliased(4, _s, target);
+  }
+
+  // int64 reset_trigger = 5;
+  if (this->_internal_reset_trigger() != 0) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteInt64ToArray(
+        5, this->_internal_reset_trigger(), target);
+  }
+
+  // int64 start_game = 6;
+  if (this->_internal_start_game() != 0) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteInt64ToArray(
+        6, this->_internal_start_game(), target);
+  }
+
+  // string lap_text = 7;
+  if (!this->_internal_lap_text().empty()) {
+    const std::string& _s = this->_internal_lap_text();
+    ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::VerifyUtf8String(
+        _s.data(), static_cast<int>(_s.length()), ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::SERIALIZE, "SpeedPlayer.Protos.ServerState.lap_text");
+    target = stream->WriteStringMaybeAliased(7, _s, target);
+  }
+
+  // string last200m_text = 8;
+  if (!this->_internal_last200m_text().empty()) {
+    const std::string& _s = this->_internal_last200m_text();
+    ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::VerifyUtf8String(
+        _s.data(), static_cast<int>(_s.length()), ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::SERIALIZE, "SpeedPlayer.Protos.ServerState.last200m_text");
     target = stream->WriteStringMaybeAliased(8, _s, target);
+  }
+
+  // string update_corner = 9;
+  if (!this->_internal_update_corner().empty()) {
+    const std::string& _s = this->_internal_update_corner();
+    ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::VerifyUtf8String(
+        _s.data(), static_cast<int>(_s.length()), ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::SERIALIZE, "SpeedPlayer.Protos.ServerState.update_corner");
+    target = stream->WriteStringMaybeAliased(9, _s, target);
+  }
+
+  // bool power_off = 10;
+  if (this->_internal_power_off() != 0) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteBoolToArray(
+        10, this->_internal_power_off(), target);
+  }
+
+  // string round_info = 11;
+  if (!this->_internal_round_info().empty()) {
+    const std::string& _s = this->_internal_round_info();
+    ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::VerifyUtf8String(
+        _s.data(), static_cast<int>(_s.length()), ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::SERIALIZE, "SpeedPlayer.Protos.ServerState.round_info");
+    target = stream->WriteStringMaybeAliased(11, _s, target);
   }
 
   if (PROTOBUF_PREDICT_FALSE(_internal_metadata_.have_unknown_fields())) {
     target = ::_pbi::WireFormat::InternalSerializeUnknownFieldsToArray(
         _internal_metadata_.unknown_fields<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(::PROTOBUF_NAMESPACE_ID::UnknownFieldSet::default_instance), target, stream);
   }
-  // @@protoc_insertion_point(serialize_to_array_end:SpeedPlayer.Protos.EncoderCommand)
+  // @@protoc_insertion_point(serialize_to_array_end:SpeedPlayer.Protos.ServerState)
   return target;
 }
 
-::size_t EncoderCommand::ByteSizeLong() const {
-// @@protoc_insertion_point(message_byte_size_start:SpeedPlayer.Protos.EncoderCommand)
+::size_t ServerState::ByteSizeLong() const {
+// @@protoc_insertion_point(message_byte_size_start:SpeedPlayer.Protos.ServerState)
   ::size_t total_size = 0;
 
   ::uint32_t cached_has_bits = 0;
   // Prevent compiler warnings about cached_has_bits being unused
   (void) cached_has_bits;
 
-  // string text_data = 6;
-  if (!this->_internal_text_data().empty()) {
-    total_size += 1 + ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::StringSize(
-                                    this->_internal_text_data());
-  }
-
-  // string date = 7;
-  if (!this->_internal_date().empty()) {
-    total_size += 1 + ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::StringSize(
-                                    this->_internal_date());
-  }
-
-  // string recording_file_name = 8;
+  // string recording_file_name = 4;
   if (!this->_internal_recording_file_name().empty()) {
     total_size += 1 + ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::StringSize(
                                     this->_internal_recording_file_name());
   }
 
-  // .SpeedPlayer.Protos.EncoderCommand.CommandType command_type = 1;
-  if (this->_internal_command_type() != 0) {
-    total_size += 1 +
-                  ::_pbi::WireFormatLite::EnumSize(this->_internal_command_type());
+  // string lap_text = 7;
+  if (!this->_internal_lap_text().empty()) {
+    total_size += 1 + ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::StringSize(
+                                    this->_internal_lap_text());
   }
 
-  // int32 round = 2;
-  if (this->_internal_round() != 0) {
-    total_size += ::_pbi::WireFormatLite::Int32SizePlusOne(
-        this->_internal_round());
+  // string last200m_text = 8;
+  if (!this->_internal_last200m_text().empty()) {
+    total_size += 1 + ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::StringSize(
+                                    this->_internal_last200m_text());
   }
 
-  // int32 retry_count = 3;
-  if (this->_internal_retry_count() != 0) {
-    total_size += ::_pbi::WireFormatLite::Int32SizePlusOne(
-        this->_internal_retry_count());
+  // string update_corner = 9;
+  if (!this->_internal_update_corner().empty()) {
+    total_size += 1 + ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::StringSize(
+                                    this->_internal_update_corner());
   }
 
-  // int32 lap = 4;
-  if (this->_internal_lap() != 0) {
-    total_size += ::_pbi::WireFormatLite::Int32SizePlusOne(
-        this->_internal_lap());
+  // string round_info = 11;
+  if (!this->_internal_round_info().empty()) {
+    total_size += 1 + ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::StringSize(
+                                    this->_internal_round_info());
   }
 
-  // int32 corner = 5;
-  if (this->_internal_corner() != 0) {
-    total_size += ::_pbi::WireFormatLite::Int32SizePlusOne(
-        this->_internal_corner());
+  // int64 session_id = 1;
+  if (this->_internal_session_id() != 0) {
+    total_size += ::_pbi::WireFormatLite::Int64SizePlusOne(
+        this->_internal_session_id());
+  }
+
+  // int64 state_version = 2;
+  if (this->_internal_state_version() != 0) {
+    total_size += ::_pbi::WireFormatLite::Int64SizePlusOne(
+        this->_internal_state_version());
+  }
+
+  // int64 reset_trigger = 5;
+  if (this->_internal_reset_trigger() != 0) {
+    total_size += ::_pbi::WireFormatLite::Int64SizePlusOne(
+        this->_internal_reset_trigger());
+  }
+
+  // int64 start_game = 6;
+  if (this->_internal_start_game() != 0) {
+    total_size += ::_pbi::WireFormatLite::Int64SizePlusOne(
+        this->_internal_start_game());
+  }
+
+  // bool should_record = 3;
+  if (this->_internal_should_record() != 0) {
+    total_size += 2;
+  }
+
+  // bool power_off = 10;
+  if (this->_internal_power_off() != 0) {
+    total_size += 2;
   }
 
   return MaybeComputeUnknownFieldsSize(total_size, &_impl_._cached_size_);
 }
 
-const ::PROTOBUF_NAMESPACE_ID::Message::ClassData EncoderCommand::_class_data_ = {
+const ::PROTOBUF_NAMESPACE_ID::Message::ClassData ServerState::_class_data_ = {
     ::PROTOBUF_NAMESPACE_ID::Message::CopyWithSourceCheck,
-    EncoderCommand::MergeImpl
+    ServerState::MergeImpl
 };
-const ::PROTOBUF_NAMESPACE_ID::Message::ClassData*EncoderCommand::GetClassData() const { return &_class_data_; }
+const ::PROTOBUF_NAMESPACE_ID::Message::ClassData*ServerState::GetClassData() const { return &_class_data_; }
 
 
-void EncoderCommand::MergeImpl(::PROTOBUF_NAMESPACE_ID::Message& to_msg, const ::PROTOBUF_NAMESPACE_ID::Message& from_msg) {
-  auto* const _this = static_cast<EncoderCommand*>(&to_msg);
-  auto& from = static_cast<const EncoderCommand&>(from_msg);
-  // @@protoc_insertion_point(class_specific_merge_from_start:SpeedPlayer.Protos.EncoderCommand)
+void ServerState::MergeImpl(::PROTOBUF_NAMESPACE_ID::Message& to_msg, const ::PROTOBUF_NAMESPACE_ID::Message& from_msg) {
+  auto* const _this = static_cast<ServerState*>(&to_msg);
+  auto& from = static_cast<const ServerState&>(from_msg);
+  // @@protoc_insertion_point(class_specific_merge_from_start:SpeedPlayer.Protos.ServerState)
   ABSL_DCHECK_NE(&from, _this);
   ::uint32_t cached_has_bits = 0;
   (void) cached_has_bits;
 
-  if (!from._internal_text_data().empty()) {
-    _this->_internal_set_text_data(from._internal_text_data());
-  }
-  if (!from._internal_date().empty()) {
-    _this->_internal_set_date(from._internal_date());
-  }
   if (!from._internal_recording_file_name().empty()) {
     _this->_internal_set_recording_file_name(from._internal_recording_file_name());
   }
-  if (from._internal_command_type() != 0) {
-    _this->_internal_set_command_type(from._internal_command_type());
+  if (!from._internal_lap_text().empty()) {
+    _this->_internal_set_lap_text(from._internal_lap_text());
   }
-  if (from._internal_round() != 0) {
-    _this->_internal_set_round(from._internal_round());
+  if (!from._internal_last200m_text().empty()) {
+    _this->_internal_set_last200m_text(from._internal_last200m_text());
   }
-  if (from._internal_retry_count() != 0) {
-    _this->_internal_set_retry_count(from._internal_retry_count());
+  if (!from._internal_update_corner().empty()) {
+    _this->_internal_set_update_corner(from._internal_update_corner());
   }
-  if (from._internal_lap() != 0) {
-    _this->_internal_set_lap(from._internal_lap());
+  if (!from._internal_round_info().empty()) {
+    _this->_internal_set_round_info(from._internal_round_info());
   }
-  if (from._internal_corner() != 0) {
-    _this->_internal_set_corner(from._internal_corner());
+  if (from._internal_session_id() != 0) {
+    _this->_internal_set_session_id(from._internal_session_id());
+  }
+  if (from._internal_state_version() != 0) {
+    _this->_internal_set_state_version(from._internal_state_version());
+  }
+  if (from._internal_reset_trigger() != 0) {
+    _this->_internal_set_reset_trigger(from._internal_reset_trigger());
+  }
+  if (from._internal_start_game() != 0) {
+    _this->_internal_set_start_game(from._internal_start_game());
+  }
+  if (from._internal_should_record() != 0) {
+    _this->_internal_set_should_record(from._internal_should_record());
+  }
+  if (from._internal_power_off() != 0) {
+    _this->_internal_set_power_off(from._internal_power_off());
   }
   _this->_internal_metadata_.MergeFrom<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(from._internal_metadata_);
 }
 
-void EncoderCommand::CopyFrom(const EncoderCommand& from) {
-// @@protoc_insertion_point(class_specific_copy_from_start:SpeedPlayer.Protos.EncoderCommand)
+void ServerState::CopyFrom(const ServerState& from) {
+// @@protoc_insertion_point(class_specific_copy_from_start:SpeedPlayer.Protos.ServerState)
   if (&from == this) return;
   Clear();
   MergeFrom(from);
 }
 
-bool EncoderCommand::IsInitialized() const {
+bool ServerState::IsInitialized() const {
   return true;
 }
 
-void EncoderCommand::InternalSwap(EncoderCommand* other) {
+void ServerState::InternalSwap(ServerState* other) {
   using std::swap;
   auto* lhs_arena = GetArenaForAllocation();
   auto* rhs_arena = other->GetArenaForAllocation();
   _internal_metadata_.InternalSwap(&other->_internal_metadata_);
-  ::_pbi::ArenaStringPtr::InternalSwap(&_impl_.text_data_, lhs_arena,
-                                       &other->_impl_.text_data_, rhs_arena);
-  ::_pbi::ArenaStringPtr::InternalSwap(&_impl_.date_, lhs_arena,
-                                       &other->_impl_.date_, rhs_arena);
   ::_pbi::ArenaStringPtr::InternalSwap(&_impl_.recording_file_name_, lhs_arena,
                                        &other->_impl_.recording_file_name_, rhs_arena);
+  ::_pbi::ArenaStringPtr::InternalSwap(&_impl_.lap_text_, lhs_arena,
+                                       &other->_impl_.lap_text_, rhs_arena);
+  ::_pbi::ArenaStringPtr::InternalSwap(&_impl_.last200m_text_, lhs_arena,
+                                       &other->_impl_.last200m_text_, rhs_arena);
+  ::_pbi::ArenaStringPtr::InternalSwap(&_impl_.update_corner_, lhs_arena,
+                                       &other->_impl_.update_corner_, rhs_arena);
+  ::_pbi::ArenaStringPtr::InternalSwap(&_impl_.round_info_, lhs_arena,
+                                       &other->_impl_.round_info_, rhs_arena);
   ::PROTOBUF_NAMESPACE_ID::internal::memswap<
-      PROTOBUF_FIELD_OFFSET(EncoderCommand, _impl_.corner_)
-      + sizeof(EncoderCommand::_impl_.corner_)
-      - PROTOBUF_FIELD_OFFSET(EncoderCommand, _impl_.command_type_)>(
-          reinterpret_cast<char*>(&_impl_.command_type_),
-          reinterpret_cast<char*>(&other->_impl_.command_type_));
+      PROTOBUF_FIELD_OFFSET(ServerState, _impl_.power_off_)
+      + sizeof(ServerState::_impl_.power_off_)
+      - PROTOBUF_FIELD_OFFSET(ServerState, _impl_.session_id_)>(
+          reinterpret_cast<char*>(&_impl_.session_id_),
+          reinterpret_cast<char*>(&other->_impl_.session_id_));
 }
 
-::PROTOBUF_NAMESPACE_ID::Metadata EncoderCommand::GetMetadata() const {
+::PROTOBUF_NAMESPACE_ID::Metadata ServerState::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_velodrome_2eproto_getter, &descriptor_table_velodrome_2eproto_once,
       file_level_metadata_velodrome_2eproto[0]);
 }
 // ===================================================================
 
-class EncoderEvent::_Internal {
+class EncoderState::_Internal {
  public:
 };
 
-EncoderEvent::EncoderEvent(::PROTOBUF_NAMESPACE_ID::Arena* arena)
+EncoderState::EncoderState(::PROTOBUF_NAMESPACE_ID::Arena* arena)
   : ::PROTOBUF_NAMESPACE_ID::Message(arena) {
   SharedCtor(arena);
-  // @@protoc_insertion_point(arena_constructor:SpeedPlayer.Protos.EncoderEvent)
+  // @@protoc_insertion_point(arena_constructor:SpeedPlayer.Protos.EncoderState)
 }
-EncoderEvent::EncoderEvent(const EncoderEvent& from)
+EncoderState::EncoderState(const EncoderState& from)
   : ::PROTOBUF_NAMESPACE_ID::Message() {
-  EncoderEvent* const _this = this; (void)_this;
+  EncoderState* const _this = this; (void)_this;
   new (&_impl_) Impl_{
       decltype(_impl_.encoder_name_) {}
 
-    , decltype(_impl_.message_) {}
+    , decltype(_impl_.recording_file_name_) {}
 
-    , decltype(_impl_.file_path_) {}
+    , decltype(_impl_.error_message_) {}
 
-    , decltype(_impl_.type_) {}
+    , decltype(_impl_.session_id_) {}
+
+    , decltype(_impl_.state_version_) {}
+
+    , decltype(_impl_.error_) {}
+
+    , decltype(_impl_.is_recording_) {}
+
+    , decltype(_impl_.recording_fail_) {}
 
     , /*decltype(_impl_._cached_size_)*/{}};
 
@@ -746,34 +823,44 @@ EncoderEvent::EncoderEvent(const EncoderEvent& from)
   if (!from._internal_encoder_name().empty()) {
     _this->_impl_.encoder_name_.Set(from._internal_encoder_name(), _this->GetArenaForAllocation());
   }
-  _impl_.message_.InitDefault();
+  _impl_.recording_file_name_.InitDefault();
   #ifdef PROTOBUF_FORCE_COPY_DEFAULT_STRING
-        _impl_.message_.Set("", GetArenaForAllocation());
+        _impl_.recording_file_name_.Set("", GetArenaForAllocation());
   #endif  // PROTOBUF_FORCE_COPY_DEFAULT_STRING
-  if (!from._internal_message().empty()) {
-    _this->_impl_.message_.Set(from._internal_message(), _this->GetArenaForAllocation());
+  if (!from._internal_recording_file_name().empty()) {
+    _this->_impl_.recording_file_name_.Set(from._internal_recording_file_name(), _this->GetArenaForAllocation());
   }
-  _impl_.file_path_.InitDefault();
+  _impl_.error_message_.InitDefault();
   #ifdef PROTOBUF_FORCE_COPY_DEFAULT_STRING
-        _impl_.file_path_.Set("", GetArenaForAllocation());
+        _impl_.error_message_.Set("", GetArenaForAllocation());
   #endif  // PROTOBUF_FORCE_COPY_DEFAULT_STRING
-  if (!from._internal_file_path().empty()) {
-    _this->_impl_.file_path_.Set(from._internal_file_path(), _this->GetArenaForAllocation());
+  if (!from._internal_error_message().empty()) {
+    _this->_impl_.error_message_.Set(from._internal_error_message(), _this->GetArenaForAllocation());
   }
-  _this->_impl_.type_ = from._impl_.type_;
-  // @@protoc_insertion_point(copy_constructor:SpeedPlayer.Protos.EncoderEvent)
+  ::memcpy(&_impl_.session_id_, &from._impl_.session_id_,
+    static_cast<::size_t>(reinterpret_cast<char*>(&_impl_.recording_fail_) -
+    reinterpret_cast<char*>(&_impl_.session_id_)) + sizeof(_impl_.recording_fail_));
+  // @@protoc_insertion_point(copy_constructor:SpeedPlayer.Protos.EncoderState)
 }
 
-inline void EncoderEvent::SharedCtor(::_pb::Arena* arena) {
+inline void EncoderState::SharedCtor(::_pb::Arena* arena) {
   (void)arena;
   new (&_impl_) Impl_{
       decltype(_impl_.encoder_name_) {}
 
-    , decltype(_impl_.message_) {}
+    , decltype(_impl_.recording_file_name_) {}
 
-    , decltype(_impl_.file_path_) {}
+    , decltype(_impl_.error_message_) {}
 
-    , decltype(_impl_.type_) { 0 }
+    , decltype(_impl_.session_id_) { ::int64_t{0} }
+
+    , decltype(_impl_.state_version_) { ::int64_t{0} }
+
+    , decltype(_impl_.error_) { ::uint64_t{0u} }
+
+    , decltype(_impl_.is_recording_) { false }
+
+    , decltype(_impl_.recording_fail_) { false }
 
     , /*decltype(_impl_._cached_size_)*/{}
   };
@@ -781,18 +868,18 @@ inline void EncoderEvent::SharedCtor(::_pb::Arena* arena) {
   #ifdef PROTOBUF_FORCE_COPY_DEFAULT_STRING
         _impl_.encoder_name_.Set("", GetArenaForAllocation());
   #endif  // PROTOBUF_FORCE_COPY_DEFAULT_STRING
-  _impl_.message_.InitDefault();
+  _impl_.recording_file_name_.InitDefault();
   #ifdef PROTOBUF_FORCE_COPY_DEFAULT_STRING
-        _impl_.message_.Set("", GetArenaForAllocation());
+        _impl_.recording_file_name_.Set("", GetArenaForAllocation());
   #endif  // PROTOBUF_FORCE_COPY_DEFAULT_STRING
-  _impl_.file_path_.InitDefault();
+  _impl_.error_message_.InitDefault();
   #ifdef PROTOBUF_FORCE_COPY_DEFAULT_STRING
-        _impl_.file_path_.Set("", GetArenaForAllocation());
+        _impl_.error_message_.Set("", GetArenaForAllocation());
   #endif  // PROTOBUF_FORCE_COPY_DEFAULT_STRING
 }
 
-EncoderEvent::~EncoderEvent() {
-  // @@protoc_insertion_point(destructor:SpeedPlayer.Protos.EncoderEvent)
+EncoderState::~EncoderState() {
+  // @@protoc_insertion_point(destructor:SpeedPlayer.Protos.EncoderState)
   if (auto *arena = _internal_metadata_.DeleteReturnArena<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>()) {
   (void)arena;
     return;
@@ -800,75 +887,112 @@ EncoderEvent::~EncoderEvent() {
   SharedDtor();
 }
 
-inline void EncoderEvent::SharedDtor() {
+inline void EncoderState::SharedDtor() {
   ABSL_DCHECK(GetArenaForAllocation() == nullptr);
   _impl_.encoder_name_.Destroy();
-  _impl_.message_.Destroy();
-  _impl_.file_path_.Destroy();
+  _impl_.recording_file_name_.Destroy();
+  _impl_.error_message_.Destroy();
 }
 
-void EncoderEvent::SetCachedSize(int size) const {
+void EncoderState::SetCachedSize(int size) const {
   _impl_._cached_size_.Set(size);
 }
 
-void EncoderEvent::Clear() {
-// @@protoc_insertion_point(message_clear_start:SpeedPlayer.Protos.EncoderEvent)
+void EncoderState::Clear() {
+// @@protoc_insertion_point(message_clear_start:SpeedPlayer.Protos.EncoderState)
   ::uint32_t cached_has_bits = 0;
   // Prevent compiler warnings about cached_has_bits being unused
   (void) cached_has_bits;
 
   _impl_.encoder_name_.ClearToEmpty();
-  _impl_.message_.ClearToEmpty();
-  _impl_.file_path_.ClearToEmpty();
-  _impl_.type_ = 0;
+  _impl_.recording_file_name_.ClearToEmpty();
+  _impl_.error_message_.ClearToEmpty();
+  ::memset(&_impl_.session_id_, 0, static_cast<::size_t>(
+      reinterpret_cast<char*>(&_impl_.recording_fail_) -
+      reinterpret_cast<char*>(&_impl_.session_id_)) + sizeof(_impl_.recording_fail_));
   _internal_metadata_.Clear<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>();
 }
 
-const char* EncoderEvent::_InternalParse(const char* ptr, ::_pbi::ParseContext* ctx) {
+const char* EncoderState::_InternalParse(const char* ptr, ::_pbi::ParseContext* ctx) {
 #define CHK_(x) if (PROTOBUF_PREDICT_FALSE(!(x))) goto failure
   while (!ctx->Done(&ptr)) {
     ::uint32_t tag;
     ptr = ::_pbi::ReadTag(ptr, &tag);
     switch (tag >> 3) {
-      // .SpeedPlayer.Protos.EncoderEvent.EventType type = 1;
+      // int64 session_id = 1;
       case 1:
         if (PROTOBUF_PREDICT_TRUE(static_cast<::uint8_t>(tag) == 8)) {
-          ::int32_t val = ::PROTOBUF_NAMESPACE_ID::internal::ReadVarint32(&ptr);
+          _impl_.session_id_ = ::PROTOBUF_NAMESPACE_ID::internal::ReadVarint64(&ptr);
           CHK_(ptr);
-          _internal_set_type(static_cast<::SpeedPlayer::Protos::EncoderEvent_EventType>(val));
         } else {
           goto handle_unusual;
         }
         continue;
-      // string encoder_name = 2;
+      // int64 state_version = 2;
       case 2:
-        if (PROTOBUF_PREDICT_TRUE(static_cast<::uint8_t>(tag) == 18)) {
+        if (PROTOBUF_PREDICT_TRUE(static_cast<::uint8_t>(tag) == 16)) {
+          _impl_.state_version_ = ::PROTOBUF_NAMESPACE_ID::internal::ReadVarint64(&ptr);
+          CHK_(ptr);
+        } else {
+          goto handle_unusual;
+        }
+        continue;
+      // string encoder_name = 3;
+      case 3:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<::uint8_t>(tag) == 26)) {
           auto str = _internal_mutable_encoder_name();
           ptr = ::_pbi::InlineGreedyStringParser(str, ptr, ctx);
           CHK_(ptr);
-          CHK_(::_pbi::VerifyUTF8(str, "SpeedPlayer.Protos.EncoderEvent.encoder_name"));
+          CHK_(::_pbi::VerifyUTF8(str, "SpeedPlayer.Protos.EncoderState.encoder_name"));
         } else {
           goto handle_unusual;
         }
         continue;
-      // string message = 3;
-      case 3:
-        if (PROTOBUF_PREDICT_TRUE(static_cast<::uint8_t>(tag) == 26)) {
-          auto str = _internal_mutable_message();
-          ptr = ::_pbi::InlineGreedyStringParser(str, ptr, ctx);
-          CHK_(ptr);
-          CHK_(::_pbi::VerifyUTF8(str, "SpeedPlayer.Protos.EncoderEvent.message"));
-        } else {
-          goto handle_unusual;
-        }
-        continue;
-      // string file_path = 4;
+      // bool is_recording = 4;
       case 4:
-        if (PROTOBUF_PREDICT_TRUE(static_cast<::uint8_t>(tag) == 34)) {
-          auto str = _internal_mutable_file_path();
+        if (PROTOBUF_PREDICT_TRUE(static_cast<::uint8_t>(tag) == 32)) {
+          _impl_.is_recording_ = ::PROTOBUF_NAMESPACE_ID::internal::ReadVarint64(&ptr);
+          CHK_(ptr);
+        } else {
+          goto handle_unusual;
+        }
+        continue;
+      // string recording_file_name = 5;
+      case 5:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<::uint8_t>(tag) == 42)) {
+          auto str = _internal_mutable_recording_file_name();
           ptr = ::_pbi::InlineGreedyStringParser(str, ptr, ctx);
           CHK_(ptr);
-          CHK_(::_pbi::VerifyUTF8(str, "SpeedPlayer.Protos.EncoderEvent.file_path"));
+          CHK_(::_pbi::VerifyUTF8(str, "SpeedPlayer.Protos.EncoderState.recording_file_name"));
+        } else {
+          goto handle_unusual;
+        }
+        continue;
+      // bool recording_fail = 6;
+      case 6:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<::uint8_t>(tag) == 48)) {
+          _impl_.recording_fail_ = ::PROTOBUF_NAMESPACE_ID::internal::ReadVarint64(&ptr);
+          CHK_(ptr);
+        } else {
+          goto handle_unusual;
+        }
+        continue;
+      // uint64 error = 7;
+      case 7:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<::uint8_t>(tag) == 56)) {
+          _impl_.error_ = ::PROTOBUF_NAMESPACE_ID::internal::ReadVarint64(&ptr);
+          CHK_(ptr);
+        } else {
+          goto handle_unusual;
+        }
+        continue;
+      // string error_message = 8;
+      case 8:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<::uint8_t>(tag) == 66)) {
+          auto str = _internal_mutable_error_message();
+          ptr = ::_pbi::InlineGreedyStringParser(str, ptr, ctx);
+          CHK_(ptr);
+          CHK_(::_pbi::VerifyUTF8(str, "SpeedPlayer.Protos.EncoderState.error_message"));
         } else {
           goto handle_unusual;
         }
@@ -896,97 +1020,147 @@ failure:
 #undef CHK_
 }
 
-::uint8_t* EncoderEvent::_InternalSerialize(
+::uint8_t* EncoderState::_InternalSerialize(
     ::uint8_t* target, ::PROTOBUF_NAMESPACE_ID::io::EpsCopyOutputStream* stream) const {
-  // @@protoc_insertion_point(serialize_to_array_start:SpeedPlayer.Protos.EncoderEvent)
+  // @@protoc_insertion_point(serialize_to_array_start:SpeedPlayer.Protos.EncoderState)
   ::uint32_t cached_has_bits = 0;
   (void) cached_has_bits;
 
-  // .SpeedPlayer.Protos.EncoderEvent.EventType type = 1;
-  if (this->_internal_type() != 0) {
+  // int64 session_id = 1;
+  if (this->_internal_session_id() != 0) {
     target = stream->EnsureSpace(target);
-    target = ::_pbi::WireFormatLite::WriteEnumToArray(
-        1, this->_internal_type(), target);
+    target = ::_pbi::WireFormatLite::WriteInt64ToArray(
+        1, this->_internal_session_id(), target);
   }
 
-  // string encoder_name = 2;
+  // int64 state_version = 2;
+  if (this->_internal_state_version() != 0) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteInt64ToArray(
+        2, this->_internal_state_version(), target);
+  }
+
+  // string encoder_name = 3;
   if (!this->_internal_encoder_name().empty()) {
     const std::string& _s = this->_internal_encoder_name();
     ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::VerifyUtf8String(
-        _s.data(), static_cast<int>(_s.length()), ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::SERIALIZE, "SpeedPlayer.Protos.EncoderEvent.encoder_name");
-    target = stream->WriteStringMaybeAliased(2, _s, target);
-  }
-
-  // string message = 3;
-  if (!this->_internal_message().empty()) {
-    const std::string& _s = this->_internal_message();
-    ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::VerifyUtf8String(
-        _s.data(), static_cast<int>(_s.length()), ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::SERIALIZE, "SpeedPlayer.Protos.EncoderEvent.message");
+        _s.data(), static_cast<int>(_s.length()), ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::SERIALIZE, "SpeedPlayer.Protos.EncoderState.encoder_name");
     target = stream->WriteStringMaybeAliased(3, _s, target);
   }
 
-  // string file_path = 4;
-  if (!this->_internal_file_path().empty()) {
-    const std::string& _s = this->_internal_file_path();
+  // bool is_recording = 4;
+  if (this->_internal_is_recording() != 0) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteBoolToArray(
+        4, this->_internal_is_recording(), target);
+  }
+
+  // string recording_file_name = 5;
+  if (!this->_internal_recording_file_name().empty()) {
+    const std::string& _s = this->_internal_recording_file_name();
     ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::VerifyUtf8String(
-        _s.data(), static_cast<int>(_s.length()), ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::SERIALIZE, "SpeedPlayer.Protos.EncoderEvent.file_path");
-    target = stream->WriteStringMaybeAliased(4, _s, target);
+        _s.data(), static_cast<int>(_s.length()), ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::SERIALIZE, "SpeedPlayer.Protos.EncoderState.recording_file_name");
+    target = stream->WriteStringMaybeAliased(5, _s, target);
+  }
+
+  // bool recording_fail = 6;
+  if (this->_internal_recording_fail() != 0) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteBoolToArray(
+        6, this->_internal_recording_fail(), target);
+  }
+
+  // uint64 error = 7;
+  if (this->_internal_error() != 0) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteUInt64ToArray(
+        7, this->_internal_error(), target);
+  }
+
+  // string error_message = 8;
+  if (!this->_internal_error_message().empty()) {
+    const std::string& _s = this->_internal_error_message();
+    ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::VerifyUtf8String(
+        _s.data(), static_cast<int>(_s.length()), ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::SERIALIZE, "SpeedPlayer.Protos.EncoderState.error_message");
+    target = stream->WriteStringMaybeAliased(8, _s, target);
   }
 
   if (PROTOBUF_PREDICT_FALSE(_internal_metadata_.have_unknown_fields())) {
     target = ::_pbi::WireFormat::InternalSerializeUnknownFieldsToArray(
         _internal_metadata_.unknown_fields<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(::PROTOBUF_NAMESPACE_ID::UnknownFieldSet::default_instance), target, stream);
   }
-  // @@protoc_insertion_point(serialize_to_array_end:SpeedPlayer.Protos.EncoderEvent)
+  // @@protoc_insertion_point(serialize_to_array_end:SpeedPlayer.Protos.EncoderState)
   return target;
 }
 
-::size_t EncoderEvent::ByteSizeLong() const {
-// @@protoc_insertion_point(message_byte_size_start:SpeedPlayer.Protos.EncoderEvent)
+::size_t EncoderState::ByteSizeLong() const {
+// @@protoc_insertion_point(message_byte_size_start:SpeedPlayer.Protos.EncoderState)
   ::size_t total_size = 0;
 
   ::uint32_t cached_has_bits = 0;
   // Prevent compiler warnings about cached_has_bits being unused
   (void) cached_has_bits;
 
-  // string encoder_name = 2;
+  // string encoder_name = 3;
   if (!this->_internal_encoder_name().empty()) {
     total_size += 1 + ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::StringSize(
                                     this->_internal_encoder_name());
   }
 
-  // string message = 3;
-  if (!this->_internal_message().empty()) {
+  // string recording_file_name = 5;
+  if (!this->_internal_recording_file_name().empty()) {
     total_size += 1 + ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::StringSize(
-                                    this->_internal_message());
+                                    this->_internal_recording_file_name());
   }
 
-  // string file_path = 4;
-  if (!this->_internal_file_path().empty()) {
+  // string error_message = 8;
+  if (!this->_internal_error_message().empty()) {
     total_size += 1 + ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::StringSize(
-                                    this->_internal_file_path());
+                                    this->_internal_error_message());
   }
 
-  // .SpeedPlayer.Protos.EncoderEvent.EventType type = 1;
-  if (this->_internal_type() != 0) {
-    total_size += 1 +
-                  ::_pbi::WireFormatLite::EnumSize(this->_internal_type());
+  // int64 session_id = 1;
+  if (this->_internal_session_id() != 0) {
+    total_size += ::_pbi::WireFormatLite::Int64SizePlusOne(
+        this->_internal_session_id());
+  }
+
+  // int64 state_version = 2;
+  if (this->_internal_state_version() != 0) {
+    total_size += ::_pbi::WireFormatLite::Int64SizePlusOne(
+        this->_internal_state_version());
+  }
+
+  // uint64 error = 7;
+  if (this->_internal_error() != 0) {
+    total_size += ::_pbi::WireFormatLite::UInt64SizePlusOne(
+        this->_internal_error());
+  }
+
+  // bool is_recording = 4;
+  if (this->_internal_is_recording() != 0) {
+    total_size += 2;
+  }
+
+  // bool recording_fail = 6;
+  if (this->_internal_recording_fail() != 0) {
+    total_size += 2;
   }
 
   return MaybeComputeUnknownFieldsSize(total_size, &_impl_._cached_size_);
 }
 
-const ::PROTOBUF_NAMESPACE_ID::Message::ClassData EncoderEvent::_class_data_ = {
+const ::PROTOBUF_NAMESPACE_ID::Message::ClassData EncoderState::_class_data_ = {
     ::PROTOBUF_NAMESPACE_ID::Message::CopyWithSourceCheck,
-    EncoderEvent::MergeImpl
+    EncoderState::MergeImpl
 };
-const ::PROTOBUF_NAMESPACE_ID::Message::ClassData*EncoderEvent::GetClassData() const { return &_class_data_; }
+const ::PROTOBUF_NAMESPACE_ID::Message::ClassData*EncoderState::GetClassData() const { return &_class_data_; }
 
 
-void EncoderEvent::MergeImpl(::PROTOBUF_NAMESPACE_ID::Message& to_msg, const ::PROTOBUF_NAMESPACE_ID::Message& from_msg) {
-  auto* const _this = static_cast<EncoderEvent*>(&to_msg);
-  auto& from = static_cast<const EncoderEvent&>(from_msg);
-  // @@protoc_insertion_point(class_specific_merge_from_start:SpeedPlayer.Protos.EncoderEvent)
+void EncoderState::MergeImpl(::PROTOBUF_NAMESPACE_ID::Message& to_msg, const ::PROTOBUF_NAMESPACE_ID::Message& from_msg) {
+  auto* const _this = static_cast<EncoderState*>(&to_msg);
+  auto& from = static_cast<const EncoderState&>(from_msg);
+  // @@protoc_insertion_point(class_specific_merge_from_start:SpeedPlayer.Protos.EncoderState)
   ABSL_DCHECK_NE(&from, _this);
   ::uint32_t cached_has_bits = 0;
   (void) cached_has_bits;
@@ -994,44 +1168,61 @@ void EncoderEvent::MergeImpl(::PROTOBUF_NAMESPACE_ID::Message& to_msg, const ::P
   if (!from._internal_encoder_name().empty()) {
     _this->_internal_set_encoder_name(from._internal_encoder_name());
   }
-  if (!from._internal_message().empty()) {
-    _this->_internal_set_message(from._internal_message());
+  if (!from._internal_recording_file_name().empty()) {
+    _this->_internal_set_recording_file_name(from._internal_recording_file_name());
   }
-  if (!from._internal_file_path().empty()) {
-    _this->_internal_set_file_path(from._internal_file_path());
+  if (!from._internal_error_message().empty()) {
+    _this->_internal_set_error_message(from._internal_error_message());
   }
-  if (from._internal_type() != 0) {
-    _this->_internal_set_type(from._internal_type());
+  if (from._internal_session_id() != 0) {
+    _this->_internal_set_session_id(from._internal_session_id());
+  }
+  if (from._internal_state_version() != 0) {
+    _this->_internal_set_state_version(from._internal_state_version());
+  }
+  if (from._internal_error() != 0) {
+    _this->_internal_set_error(from._internal_error());
+  }
+  if (from._internal_is_recording() != 0) {
+    _this->_internal_set_is_recording(from._internal_is_recording());
+  }
+  if (from._internal_recording_fail() != 0) {
+    _this->_internal_set_recording_fail(from._internal_recording_fail());
   }
   _this->_internal_metadata_.MergeFrom<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(from._internal_metadata_);
 }
 
-void EncoderEvent::CopyFrom(const EncoderEvent& from) {
-// @@protoc_insertion_point(class_specific_copy_from_start:SpeedPlayer.Protos.EncoderEvent)
+void EncoderState::CopyFrom(const EncoderState& from) {
+// @@protoc_insertion_point(class_specific_copy_from_start:SpeedPlayer.Protos.EncoderState)
   if (&from == this) return;
   Clear();
   MergeFrom(from);
 }
 
-bool EncoderEvent::IsInitialized() const {
+bool EncoderState::IsInitialized() const {
   return true;
 }
 
-void EncoderEvent::InternalSwap(EncoderEvent* other) {
+void EncoderState::InternalSwap(EncoderState* other) {
   using std::swap;
   auto* lhs_arena = GetArenaForAllocation();
   auto* rhs_arena = other->GetArenaForAllocation();
   _internal_metadata_.InternalSwap(&other->_internal_metadata_);
   ::_pbi::ArenaStringPtr::InternalSwap(&_impl_.encoder_name_, lhs_arena,
                                        &other->_impl_.encoder_name_, rhs_arena);
-  ::_pbi::ArenaStringPtr::InternalSwap(&_impl_.message_, lhs_arena,
-                                       &other->_impl_.message_, rhs_arena);
-  ::_pbi::ArenaStringPtr::InternalSwap(&_impl_.file_path_, lhs_arena,
-                                       &other->_impl_.file_path_, rhs_arena);
-  swap(_impl_.type_, other->_impl_.type_);
+  ::_pbi::ArenaStringPtr::InternalSwap(&_impl_.recording_file_name_, lhs_arena,
+                                       &other->_impl_.recording_file_name_, rhs_arena);
+  ::_pbi::ArenaStringPtr::InternalSwap(&_impl_.error_message_, lhs_arena,
+                                       &other->_impl_.error_message_, rhs_arena);
+  ::PROTOBUF_NAMESPACE_ID::internal::memswap<
+      PROTOBUF_FIELD_OFFSET(EncoderState, _impl_.recording_fail_)
+      + sizeof(EncoderState::_impl_.recording_fail_)
+      - PROTOBUF_FIELD_OFFSET(EncoderState, _impl_.session_id_)>(
+          reinterpret_cast<char*>(&_impl_.session_id_),
+          reinterpret_cast<char*>(&other->_impl_.session_id_));
 }
 
-::PROTOBUF_NAMESPACE_ID::Metadata EncoderEvent::GetMetadata() const {
+::PROTOBUF_NAMESPACE_ID::Metadata EncoderState::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_velodrome_2eproto_getter, &descriptor_table_velodrome_2eproto_once,
       file_level_metadata_velodrome_2eproto[1]);
@@ -1040,13 +1231,13 @@ void EncoderEvent::InternalSwap(EncoderEvent* other) {
 }  // namespace Protos
 }  // namespace SpeedPlayer
 PROTOBUF_NAMESPACE_OPEN
-template<> PROTOBUF_NOINLINE ::SpeedPlayer::Protos::EncoderCommand*
-Arena::CreateMaybeMessage< ::SpeedPlayer::Protos::EncoderCommand >(Arena* arena) {
-  return Arena::CreateMessageInternal< ::SpeedPlayer::Protos::EncoderCommand >(arena);
+template<> PROTOBUF_NOINLINE ::SpeedPlayer::Protos::ServerState*
+Arena::CreateMaybeMessage< ::SpeedPlayer::Protos::ServerState >(Arena* arena) {
+  return Arena::CreateMessageInternal< ::SpeedPlayer::Protos::ServerState >(arena);
 }
-template<> PROTOBUF_NOINLINE ::SpeedPlayer::Protos::EncoderEvent*
-Arena::CreateMaybeMessage< ::SpeedPlayer::Protos::EncoderEvent >(Arena* arena) {
-  return Arena::CreateMessageInternal< ::SpeedPlayer::Protos::EncoderEvent >(arena);
+template<> PROTOBUF_NOINLINE ::SpeedPlayer::Protos::EncoderState*
+Arena::CreateMaybeMessage< ::SpeedPlayer::Protos::EncoderState >(Arena* arena) {
+  return Arena::CreateMessageInternal< ::SpeedPlayer::Protos::EncoderState >(arena);
 }
 PROTOBUF_NAMESPACE_CLOSE
 // @@protoc_insertion_point(global_scope)

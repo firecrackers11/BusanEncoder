@@ -21,10 +21,18 @@
 │   │   ├── CMakeConfigureLog.yaml
 │   │   ├── EncodeWorker.dir
 │   │   │   └── src
+│   │   │       ├── EncodeWorker.cpp.o
+│   │   │       ├── EncoderGrpcClient.cpp.o
 │   │   │       ├── FrameBuffer.cpp.o
 │   │   │       ├── H264Encoder.cpp.o
+│   │   │       ├── MultiPointTextToUYVY.cpp.o
 │   │   │       ├── NDISender.cpp.o
-│   │   │       └── UVCCapture.cpp.o
+│   │   │       ├── SubtitleRenderer.cpp.o
+│   │   │       ├── TextOverlayProcessor.cpp.o
+│   │   │       ├── UVCCapture.cpp.o
+│   │   │       ├── main.cpp.o
+│   │   │       ├── velodrome.grpc.pb.cc.o
+│   │   │       └── velodrome.pb.cc.o
 │   │   ├── InstallScripts.json
 │   │   ├── TargetDirectories.txt
 │   │   ├── clion-Debug-log.txt
@@ -38,12 +46,60 @@
 │   │       └── LastTest.log
 │   ├── build.ninja
 │   └── cmake_install.cmake
+├── cmake-build-release
+│   ├── CMakeCache.txt
+│   ├── CMakeFiles
+│   │   ├── 4.1.2
+│   │   │   ├── CMakeCCompiler.cmake
+│   │   │   ├── CMakeCXXCompiler.cmake
+│   │   │   ├── CMakeDetermineCompilerABI_C.bin
+│   │   │   ├── CMakeDetermineCompilerABI_CXX.bin
+│   │   │   ├── CMakeSystem.cmake
+│   │   │   ├── CompilerIdC
+│   │   │   │   ├── CMakeCCompilerId.c
+│   │   │   │   ├── a.out
+│   │   │   │   └── tmp
+│   │   │   └── CompilerIdCXX
+│   │   │       ├── CMakeCXXCompilerId.cpp
+│   │   │       ├── a.out
+│   │   │       └── tmp
+│   │   ├── CMakeConfigureLog.yaml
+│   │   ├── EncodeWorker.dir
+│   │   │   └── src
+│   │   │       ├── EncodeWorker.cpp.o
+│   │   │       ├── EncoderGrpcClient.cpp.o
+│   │   │       ├── FrameBuffer.cpp.o
+│   │   │       ├── FramePool.cpp.o
+│   │   │       ├── H264Encoder.cpp.o
+│   │   │       ├── MultiPointTextToUYVY.cpp.o
+│   │   │       ├── NDISender.cpp.o
+│   │   │       ├── SubtitleRenderer.cpp.o
+│   │   │       ├── TextOverlayProcessor.cpp.o
+│   │   │       ├── UVCCapture.cpp.o
+│   │   │       ├── main.cpp.o
+│   │   │       ├── velodrome.grpc.pb.cc.o
+│   │   │       └── velodrome.pb.cc.o
+│   │   ├── InstallScripts.json
+│   │   ├── TargetDirectories.txt
+│   │   ├── clion-Release-log.txt
+│   │   ├── clion-environment.txt
+│   │   ├── cmake.check_cache
+│   │   ├── pkgRedirects
+│   │   └── rules.ninja
+│   ├── EncodeWorker
+│   ├── Testing
+│   │   └── Temporary
+│   │       └── LastTest.log
+│   ├── build.ninja
+│   └── cmake_install.cmake
+├── deploy.sh
 ├── include
 │   ├── ConfigLoader.h
 │   ├── EncodeWorker.h
 │   ├── EncoderGrpcClient.h
 │   ├── Frame.h
 │   ├── FrameBuffer.h
+│   ├── FramePool.h
 │   ├── H264Encoder.h
 │   ├── MultiPointTextToUYVY.h
 │   ├── NDISender.h
@@ -57,6 +113,7 @@
 │   ├── EncodeWorker.cpp
 │   ├── EncoderGrpcClient.cpp
 │   ├── FrameBuffer.cpp
+│   ├── FramePool.cpp
 │   ├── H264Encoder.cpp
 │   ├── MultiPointTextToUYVY.cpp
 │   ├── NDISender.cpp
@@ -70,6 +127,7 @@
 │   ├── velodrome.pb.h
 │   └── velodrome.proto
 ├── tree.txt
+├── update_proto.sh
 └── vendor
     └── skia
         ├── include
@@ -546,4 +604,4 @@
         └── lib
             └── libskia.a
 
-64 directories, 483 files
+76 directories, 529 files

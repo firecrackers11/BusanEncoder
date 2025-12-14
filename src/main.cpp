@@ -67,11 +67,8 @@ int main() {
 
     grpc::ChannelArguments args;
 
-    // 1. 10초마다 Ping을 보냄 (연결 확인)
-    args.SetInt(GRPC_ARG_KEEPALIVE_TIME_MS, 10000);
-
-    // 2. Ping을 보낸 후 5초 안에 응답이 없으면 연결 끊김으로 간주
-    args.SetInt(GRPC_ARG_KEEPALIVE_TIMEOUT_MS, 5000);
+    args.SetInt(GRPC_ARG_KEEPALIVE_TIME_MS, 5000);
+    args.SetInt(GRPC_ARG_KEEPALIVE_TIMEOUT_MS, 2000);
 
     // 3. 데이터 전송이 없어도 Ping을 보낼 수 있도록 허용 (중요!)
     // 1로 설정하면 "데이터가 오고 갈 때만" Ping을 보냄 -> 0으로 해야 유휴 상태에서도 감지 가능

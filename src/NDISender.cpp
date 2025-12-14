@@ -72,11 +72,29 @@ bool NDISender::initialize(const std::string& sourceName,
         videoFrame.xres = width;
         videoFrame.yres = height;
         videoFrame.FourCC = NDIlib_FourCC_type_UYVY;  // UYVY 포맷
-        videoFrame.frame_rate_N = 60000;//framerate * 1000;   // 분자 (예: 50000)
-        videoFrame.frame_rate_D = 1001;               // 분모 (예: 1000)
+
+        if (std::abs(framerate - 59.94) < 0.01) {
+            videoFrame.frame_rate_N = 60000;
+            videoFrame.frame_rate_D = 1001;
+        }
+        else if (std::abs(framerate - 29.97) < 0.01) {
+            videoFrame.frame_rate_N = 30000;
+            videoFrame.frame_rate_D = 1001;
+        }
+        else if (std::abs(framerate - 23.976) < 0.01) {
+            videoFrame.frame_rate_N = 24000;
+            videoFrame.frame_rate_D = 1001;
+        }
+        else {
+            // 정수 프레임레이트 (30, 50, 60 등) 처리
+            // 예: 60.0 -> 60000 / 1000
+            videoFrame.frame_rate_N = (int)(framerate * 1000.0);
+            videoFrame.frame_rate_D = 1000;
+        }
+
         videoFrame.picture_aspect_ratio = 16.0f/9.0f;///(float)width / (float)height;
         videoFrame.frame_format_type = NDIlib_frame_format_type_progressive;
-        videoFrame.timecode = -1;//NDIlib_send_timecode_synthesize;  // 자동 타임코드
+        videoFrame.timecode = NDIlib_send_timecode_synthesize;  // 자동 타임코드
         videoFrame.line_stride_in_bytes = width * 2;  // UYVY는 픽셀당 2바이트
         videoFrame.p_data = nullptr;  // sendFrame()에서 설정
         videoFrame.p_metadata = nullptr;

@@ -12,6 +12,7 @@
 #include <errno.h>
 #include <chrono> // 상단에 추가
 #include <iomanip> // 상단에 추가
+#include <spdlog/spdlog.h>
 #include <sys/select.h> // select 함수를 위해 추가
 
 // ============================================================================
@@ -234,22 +235,36 @@ Frame* UVCCapture::captureFrame() {
             sumInterval += intervalMs;
             logCounter++;
 
-            // 1초(약 60프레임)마다 통계 출력
-            if (logCounter >= 60) {
+            // [수정] 하드코딩된 60 대신, 현재 설정된 framerate를 기준으로 로그 주기 결정
+            // 예: 50fps면 50프레임마다(1초), 59.94fps면 59프레임마다(약 1초) 출력
+            int logThreshold = (framerate > 0) ? (int)framerate : 60;
+
+            if (logCounter >= logThreshold) {
                 double avgInterval = sumInterval / logCounter;
+                double expectedInterval = (framerate > 0) ? (1000.0 / framerate) : 16.67;
+                // 허용 오차: 기대 간격의 +/- 20% 또는 고정값 3ms 등 (여기서는 3ms 적용)
+                // 50fps: 17ms ~ 23ms 허용
+                // 59.94fps: 13.6ms ~ 19.6ms 허용
+                double tolerance = 3.0; // 3ms 정도의 지터는 허용
 
-                std::cout << "[Hardware Check] Interval Avg: " << std::fixed << std::setprecision(2) << avgInterval << "ms"
-                          << " | Min: " << minInterval << "ms"
-                          << " | Max: " << maxInterval << "ms";
+                bool isUnstable = (maxInterval > (expectedInterval + tolerance)) ||
+                                  (minInterval < (expectedInterval - tolerance));
 
-                // 정상 범위 판별 (59.94fps = 16.68ms)
-                // 오차가 2ms 이상 나면 불안정한 것
-                if (maxInterval > 20.0 || minInterval < 13.0) {
-                    std::cout << " [UNSTABLE] -> Hardware Jitter detected!";
+                // [변경] spdlog 포맷팅 적용 ({:.2f} 등 사용)
+                if (isUnstable) {
+                    spdlog::warn("[Hardware Check] UNSTABLE -> Jitter detected! (Target: {:.2f}ms) | Avg: {:.2f}ms | Min: {:.2f}ms | Max: {:.2f}ms",
+                        expectedInterval, avgInterval, minInterval, maxInterval);
                 } else {
-                    std::cout << " [STABLE]";
+                    //spdlog::info("[Hardware Check] STABLE | Avg: {:.2f}ms | Min: {:.2f}ms | Max: {:.2f}ms",
+                    //    avgInterval, minInterval, maxInterval);
                 }
-                std::cout << std::endl;
+
+                if (maxInterval > (expectedInterval + tolerance) ||
+                    minInterval < (expectedInterval - tolerance)) {
+                    spdlog::warn(" [UNSTABLE] -> Jitter detected! (Target: {:.2f}ms)", expectedInterval);
+                    } else {
+                        //std::cout << " [STABLE]";
+                    }
 
                 // 초기화
                 minInterval = 1000.0;
@@ -258,8 +273,6 @@ Frame* UVCCapture::captureFrame() {
                 logCounter = 0;
             }
         }
-
-
 
         // 2. 풀에서 사용 가능한 Frame 획득 (타임아웃 없음)
         Frame* frame = framePool->acquire(0);
@@ -464,7 +477,7 @@ bool UVCCapture::allocateBuffers() {
     // 버퍼 요청
     v4l2_requestbuffers req;
     memset(&req, 0, sizeof(req));
-    req.count = 4;  // 4개 버퍼 요청
+    req.count = 20;  // 4개 버퍼 요청
     req.type = V4L2_BUF_TYPE_VIDEO_CAPTURE;
     req.memory = V4L2_MEMORY_MMAP;
 

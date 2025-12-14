@@ -30,7 +30,6 @@
 #include "google/protobuf/message.h"
 #include "google/protobuf/repeated_field.h"  // IWYU pragma: export
 #include "google/protobuf/extension_set.h"  // IWYU pragma: export
-#include "google/protobuf/generated_enum_reflection.h"
 #include "google/protobuf/unknown_field_set.h"
 // @@protoc_insertion_point(includes)
 
@@ -53,112 +52,48 @@ extern const ::PROTOBUF_NAMESPACE_ID::internal::DescriptorTable
     descriptor_table_velodrome_2eproto;
 namespace SpeedPlayer {
 namespace Protos {
-class EncoderCommand;
-struct EncoderCommandDefaultTypeInternal;
-extern EncoderCommandDefaultTypeInternal _EncoderCommand_default_instance_;
-class EncoderEvent;
-struct EncoderEventDefaultTypeInternal;
-extern EncoderEventDefaultTypeInternal _EncoderEvent_default_instance_;
+class EncoderState;
+struct EncoderStateDefaultTypeInternal;
+extern EncoderStateDefaultTypeInternal _EncoderState_default_instance_;
+class ServerState;
+struct ServerStateDefaultTypeInternal;
+extern ServerStateDefaultTypeInternal _ServerState_default_instance_;
 }  // namespace Protos
 }  // namespace SpeedPlayer
 PROTOBUF_NAMESPACE_OPEN
 template <>
-::SpeedPlayer::Protos::EncoderCommand* Arena::CreateMaybeMessage<::SpeedPlayer::Protos::EncoderCommand>(Arena*);
+::SpeedPlayer::Protos::EncoderState* Arena::CreateMaybeMessage<::SpeedPlayer::Protos::EncoderState>(Arena*);
 template <>
-::SpeedPlayer::Protos::EncoderEvent* Arena::CreateMaybeMessage<::SpeedPlayer::Protos::EncoderEvent>(Arena*);
+::SpeedPlayer::Protos::ServerState* Arena::CreateMaybeMessage<::SpeedPlayer::Protos::ServerState>(Arena*);
 PROTOBUF_NAMESPACE_CLOSE
 
 namespace SpeedPlayer {
 namespace Protos {
-enum EncoderCommand_CommandType : int {
-  EncoderCommand_CommandType_NONE = 0,
-  EncoderCommand_CommandType_START_RECORDING = 1,
-  EncoderCommand_CommandType_STOP_RECORDING = 2,
-  EncoderCommand_CommandType_UPDATE_CORNER = 3,
-  EncoderCommand_CommandType_UPDATE_LAP_TEXT = 4,
-  EncoderCommand_CommandType_UPDATE_LAST200M = 5,
-  EncoderCommand_CommandType_RESET_GAME = 6,
-  EncoderCommand_CommandType_START_GAME = 7,
-  EncoderCommand_CommandType_END_GAME = 8,
-  EncoderCommand_CommandType_POWER_OFF = 99,
-  EncoderCommand_CommandType_EncoderCommand_CommandType_INT_MIN_SENTINEL_DO_NOT_USE_ =
-      std::numeric_limits<::int32_t>::min(),
-  EncoderCommand_CommandType_EncoderCommand_CommandType_INT_MAX_SENTINEL_DO_NOT_USE_ =
-      std::numeric_limits<::int32_t>::max(),
-};
-
-bool EncoderCommand_CommandType_IsValid(int value);
-constexpr EncoderCommand_CommandType EncoderCommand_CommandType_CommandType_MIN = static_cast<EncoderCommand_CommandType>(0);
-constexpr EncoderCommand_CommandType EncoderCommand_CommandType_CommandType_MAX = static_cast<EncoderCommand_CommandType>(99);
-constexpr int EncoderCommand_CommandType_CommandType_ARRAYSIZE = 99 + 1;
-const ::PROTOBUF_NAMESPACE_ID::EnumDescriptor*
-EncoderCommand_CommandType_descriptor();
-template <typename T>
-const std::string& EncoderCommand_CommandType_Name(T value) {
-  static_assert(std::is_same<T, EncoderCommand_CommandType>::value ||
-                    std::is_integral<T>::value,
-                "Incorrect type passed to CommandType_Name().");
-  return ::PROTOBUF_NAMESPACE_ID::internal::NameOfEnum(EncoderCommand_CommandType_descriptor(), value);
-}
-inline bool EncoderCommand_CommandType_Parse(absl::string_view name, EncoderCommand_CommandType* value) {
-  return ::PROTOBUF_NAMESPACE_ID::internal::ParseNamedEnum<EncoderCommand_CommandType>(
-      EncoderCommand_CommandType_descriptor(), name, value);
-}
-enum EncoderEvent_EventType : int {
-  EncoderEvent_EventType_connected = 0,
-  EncoderEvent_EventType_encoding_completed = 1,
-  EncoderEvent_EventType_encoding_failed = 2,
-  EncoderEvent_EventType_file_transfer_completed = 3,
-  EncoderEvent_EventType_isRecording = 4,
-  EncoderEvent_EventType_error = 99,
-  EncoderEvent_EventType_EncoderEvent_EventType_INT_MIN_SENTINEL_DO_NOT_USE_ =
-      std::numeric_limits<::int32_t>::min(),
-  EncoderEvent_EventType_EncoderEvent_EventType_INT_MAX_SENTINEL_DO_NOT_USE_ =
-      std::numeric_limits<::int32_t>::max(),
-};
-
-bool EncoderEvent_EventType_IsValid(int value);
-constexpr EncoderEvent_EventType EncoderEvent_EventType_EventType_MIN = static_cast<EncoderEvent_EventType>(0);
-constexpr EncoderEvent_EventType EncoderEvent_EventType_EventType_MAX = static_cast<EncoderEvent_EventType>(99);
-constexpr int EncoderEvent_EventType_EventType_ARRAYSIZE = 99 + 1;
-const ::PROTOBUF_NAMESPACE_ID::EnumDescriptor*
-EncoderEvent_EventType_descriptor();
-template <typename T>
-const std::string& EncoderEvent_EventType_Name(T value) {
-  static_assert(std::is_same<T, EncoderEvent_EventType>::value ||
-                    std::is_integral<T>::value,
-                "Incorrect type passed to EventType_Name().");
-  return ::PROTOBUF_NAMESPACE_ID::internal::NameOfEnum(EncoderEvent_EventType_descriptor(), value);
-}
-inline bool EncoderEvent_EventType_Parse(absl::string_view name, EncoderEvent_EventType* value) {
-  return ::PROTOBUF_NAMESPACE_ID::internal::ParseNamedEnum<EncoderEvent_EventType>(
-      EncoderEvent_EventType_descriptor(), name, value);
-}
 
 // ===================================================================
 
 
 // -------------------------------------------------------------------
 
-class EncoderCommand final :
-    public ::PROTOBUF_NAMESPACE_ID::Message /* @@protoc_insertion_point(class_definition:SpeedPlayer.Protos.EncoderCommand) */ {
+class ServerState final :
+    public ::PROTOBUF_NAMESPACE_ID::Message /* @@protoc_insertion_point(class_definition:SpeedPlayer.Protos.ServerState) */ {
  public:
-  inline EncoderCommand() : EncoderCommand(nullptr) {}
-  ~EncoderCommand() override;
+  inline ServerState() : ServerState(nullptr) {}
+  ~ServerState() override;
   template<typename = void>
-  explicit PROTOBUF_CONSTEXPR EncoderCommand(::PROTOBUF_NAMESPACE_ID::internal::ConstantInitialized);
+  explicit PROTOBUF_CONSTEXPR ServerState(::PROTOBUF_NAMESPACE_ID::internal::ConstantInitialized);
 
-  EncoderCommand(const EncoderCommand& from);
-  EncoderCommand(EncoderCommand&& from) noexcept
-    : EncoderCommand() {
+  ServerState(const ServerState& from);
+  ServerState(ServerState&& from) noexcept
+    : ServerState() {
     *this = ::std::move(from);
   }
 
-  inline EncoderCommand& operator=(const EncoderCommand& from) {
+  inline ServerState& operator=(const ServerState& from) {
     CopyFrom(from);
     return *this;
   }
-  inline EncoderCommand& operator=(EncoderCommand&& from) noexcept {
+  inline ServerState& operator=(ServerState&& from) noexcept {
     if (this == &from) return *this;
     if (GetOwningArena() == from.GetOwningArena()
   #ifdef PROTOBUF_FORCE_COPY_IN_MOVE
@@ -188,20 +123,20 @@ class EncoderCommand final :
   static const ::PROTOBUF_NAMESPACE_ID::Reflection* GetReflection() {
     return default_instance().GetMetadata().reflection;
   }
-  static const EncoderCommand& default_instance() {
+  static const ServerState& default_instance() {
     return *internal_default_instance();
   }
-  static inline const EncoderCommand* internal_default_instance() {
-    return reinterpret_cast<const EncoderCommand*>(
-               &_EncoderCommand_default_instance_);
+  static inline const ServerState* internal_default_instance() {
+    return reinterpret_cast<const ServerState*>(
+               &_ServerState_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
     0;
 
-  friend void swap(EncoderCommand& a, EncoderCommand& b) {
+  friend void swap(ServerState& a, ServerState& b) {
     a.Swap(&b);
   }
-  inline void Swap(EncoderCommand* other) {
+  inline void Swap(ServerState* other) {
     if (other == this) return;
   #ifdef PROTOBUF_FORCE_COPY_IN_SWAP
     if (GetOwningArena() != nullptr &&
@@ -214,7 +149,7 @@ class EncoderCommand final :
       ::PROTOBUF_NAMESPACE_ID::internal::GenericSwap(this, other);
     }
   }
-  void UnsafeArenaSwap(EncoderCommand* other) {
+  void UnsafeArenaSwap(ServerState* other) {
     if (other == this) return;
     ABSL_DCHECK(GetOwningArena() == other->GetOwningArena());
     InternalSwap(other);
@@ -222,14 +157,14 @@ class EncoderCommand final :
 
   // implements Message ----------------------------------------------
 
-  EncoderCommand* New(::PROTOBUF_NAMESPACE_ID::Arena* arena = nullptr) const final {
-    return CreateMaybeMessage<EncoderCommand>(arena);
+  ServerState* New(::PROTOBUF_NAMESPACE_ID::Arena* arena = nullptr) const final {
+    return CreateMaybeMessage<ServerState>(arena);
   }
   using ::PROTOBUF_NAMESPACE_ID::Message::CopyFrom;
-  void CopyFrom(const EncoderCommand& from);
+  void CopyFrom(const ServerState& from);
   using ::PROTOBUF_NAMESPACE_ID::Message::MergeFrom;
-  void MergeFrom( const EncoderCommand& from) {
-    EncoderCommand::MergeImpl(*this, from);
+  void MergeFrom( const ServerState& from) {
+    ServerState::MergeImpl(*this, from);
   }
   private:
   static void MergeImpl(::PROTOBUF_NAMESPACE_ID::Message& to_msg, const ::PROTOBUF_NAMESPACE_ID::Message& from_msg);
@@ -247,15 +182,15 @@ class EncoderCommand final :
   void SharedCtor(::PROTOBUF_NAMESPACE_ID::Arena* arena);
   void SharedDtor();
   void SetCachedSize(int size) const final;
-  void InternalSwap(EncoderCommand* other);
+  void InternalSwap(ServerState* other);
 
   private:
   friend class ::PROTOBUF_NAMESPACE_ID::internal::AnyMetadata;
   static ::absl::string_view FullMessageName() {
-    return "SpeedPlayer.Protos.EncoderCommand";
+    return "SpeedPlayer.Protos.ServerState";
   }
   protected:
-  explicit EncoderCommand(::PROTOBUF_NAMESPACE_ID::Arena* arena);
+  explicit ServerState(::PROTOBUF_NAMESPACE_ID::Arena* arena);
   public:
 
   static const ClassData _class_data_;
@@ -265,87 +200,22 @@ class EncoderCommand final :
 
   // nested types ----------------------------------------------------
 
-  using CommandType = EncoderCommand_CommandType;
-  static constexpr CommandType NONE = EncoderCommand_CommandType_NONE;
-  static constexpr CommandType START_RECORDING = EncoderCommand_CommandType_START_RECORDING;
-  static constexpr CommandType STOP_RECORDING = EncoderCommand_CommandType_STOP_RECORDING;
-  static constexpr CommandType UPDATE_CORNER = EncoderCommand_CommandType_UPDATE_CORNER;
-  static constexpr CommandType UPDATE_LAP_TEXT = EncoderCommand_CommandType_UPDATE_LAP_TEXT;
-  static constexpr CommandType UPDATE_LAST200M = EncoderCommand_CommandType_UPDATE_LAST200M;
-  static constexpr CommandType RESET_GAME = EncoderCommand_CommandType_RESET_GAME;
-  static constexpr CommandType START_GAME = EncoderCommand_CommandType_START_GAME;
-  static constexpr CommandType END_GAME = EncoderCommand_CommandType_END_GAME;
-  static constexpr CommandType POWER_OFF = EncoderCommand_CommandType_POWER_OFF;
-  static inline bool CommandType_IsValid(int value) {
-    return EncoderCommand_CommandType_IsValid(value);
-  }
-  static constexpr CommandType CommandType_MIN = EncoderCommand_CommandType_CommandType_MIN;
-  static constexpr CommandType CommandType_MAX = EncoderCommand_CommandType_CommandType_MAX;
-  static constexpr int CommandType_ARRAYSIZE = EncoderCommand_CommandType_CommandType_ARRAYSIZE;
-  static inline const ::PROTOBUF_NAMESPACE_ID::EnumDescriptor* CommandType_descriptor() {
-    return EncoderCommand_CommandType_descriptor();
-  }
-  template <typename T>
-  static inline const std::string& CommandType_Name(T value) {
-    return EncoderCommand_CommandType_Name(value);
-  }
-  static inline bool CommandType_Parse(absl::string_view name, CommandType* value) {
-    return EncoderCommand_CommandType_Parse(name, value);
-  }
-
   // accessors -------------------------------------------------------
 
   enum : int {
-    kTextDataFieldNumber = 6,
-    kDateFieldNumber = 7,
-    kRecordingFileNameFieldNumber = 8,
-    kCommandTypeFieldNumber = 1,
-    kRoundFieldNumber = 2,
-    kRetryCountFieldNumber = 3,
-    kLapFieldNumber = 4,
-    kCornerFieldNumber = 5,
+    kRecordingFileNameFieldNumber = 4,
+    kLapTextFieldNumber = 7,
+    kLast200MTextFieldNumber = 8,
+    kUpdateCornerFieldNumber = 9,
+    kRoundInfoFieldNumber = 11,
+    kSessionIdFieldNumber = 1,
+    kStateVersionFieldNumber = 2,
+    kResetTriggerFieldNumber = 5,
+    kStartGameFieldNumber = 6,
+    kShouldRecordFieldNumber = 3,
+    kPowerOffFieldNumber = 10,
   };
-  // string text_data = 6;
-  void clear_text_data() ;
-  const std::string& text_data() const;
-
-
-
-
-  template <typename Arg_ = const std::string&, typename... Args_>
-  void set_text_data(Arg_&& arg, Args_... args);
-  std::string* mutable_text_data();
-  PROTOBUF_NODISCARD std::string* release_text_data();
-  void set_allocated_text_data(std::string* ptr);
-
-  private:
-  const std::string& _internal_text_data() const;
-  inline PROTOBUF_ALWAYS_INLINE void _internal_set_text_data(
-      const std::string& value);
-  std::string* _internal_mutable_text_data();
-
-  public:
-  // string date = 7;
-  void clear_date() ;
-  const std::string& date() const;
-
-
-
-
-  template <typename Arg_ = const std::string&, typename... Args_>
-  void set_date(Arg_&& arg, Args_... args);
-  std::string* mutable_date();
-  PROTOBUF_NODISCARD std::string* release_date();
-  void set_allocated_date(std::string* ptr);
-
-  private:
-  const std::string& _internal_date() const;
-  inline PROTOBUF_ALWAYS_INLINE void _internal_set_date(
-      const std::string& value);
-  std::string* _internal_mutable_date();
-
-  public:
-  // string recording_file_name = 8;
+  // string recording_file_name = 4;
   void clear_recording_file_name() ;
   const std::string& recording_file_name() const;
 
@@ -365,57 +235,147 @@ class EncoderCommand final :
   std::string* _internal_mutable_recording_file_name();
 
   public:
-  // .SpeedPlayer.Protos.EncoderCommand.CommandType command_type = 1;
-  void clear_command_type() ;
-  ::SpeedPlayer::Protos::EncoderCommand_CommandType command_type() const;
-  void set_command_type(::SpeedPlayer::Protos::EncoderCommand_CommandType value);
+  // string lap_text = 7;
+  void clear_lap_text() ;
+  const std::string& lap_text() const;
+
+
+
+
+  template <typename Arg_ = const std::string&, typename... Args_>
+  void set_lap_text(Arg_&& arg, Args_... args);
+  std::string* mutable_lap_text();
+  PROTOBUF_NODISCARD std::string* release_lap_text();
+  void set_allocated_lap_text(std::string* ptr);
 
   private:
-  ::SpeedPlayer::Protos::EncoderCommand_CommandType _internal_command_type() const;
-  void _internal_set_command_type(::SpeedPlayer::Protos::EncoderCommand_CommandType value);
+  const std::string& _internal_lap_text() const;
+  inline PROTOBUF_ALWAYS_INLINE void _internal_set_lap_text(
+      const std::string& value);
+  std::string* _internal_mutable_lap_text();
 
   public:
-  // int32 round = 2;
-  void clear_round() ;
-  ::int32_t round() const;
-  void set_round(::int32_t value);
+  // string last200m_text = 8;
+  void clear_last200m_text() ;
+  const std::string& last200m_text() const;
+
+
+
+
+  template <typename Arg_ = const std::string&, typename... Args_>
+  void set_last200m_text(Arg_&& arg, Args_... args);
+  std::string* mutable_last200m_text();
+  PROTOBUF_NODISCARD std::string* release_last200m_text();
+  void set_allocated_last200m_text(std::string* ptr);
 
   private:
-  ::int32_t _internal_round() const;
-  void _internal_set_round(::int32_t value);
+  const std::string& _internal_last200m_text() const;
+  inline PROTOBUF_ALWAYS_INLINE void _internal_set_last200m_text(
+      const std::string& value);
+  std::string* _internal_mutable_last200m_text();
 
   public:
-  // int32 retry_count = 3;
-  void clear_retry_count() ;
-  ::int32_t retry_count() const;
-  void set_retry_count(::int32_t value);
+  // string update_corner = 9;
+  void clear_update_corner() ;
+  const std::string& update_corner() const;
+
+
+
+
+  template <typename Arg_ = const std::string&, typename... Args_>
+  void set_update_corner(Arg_&& arg, Args_... args);
+  std::string* mutable_update_corner();
+  PROTOBUF_NODISCARD std::string* release_update_corner();
+  void set_allocated_update_corner(std::string* ptr);
 
   private:
-  ::int32_t _internal_retry_count() const;
-  void _internal_set_retry_count(::int32_t value);
+  const std::string& _internal_update_corner() const;
+  inline PROTOBUF_ALWAYS_INLINE void _internal_set_update_corner(
+      const std::string& value);
+  std::string* _internal_mutable_update_corner();
 
   public:
-  // int32 lap = 4;
-  void clear_lap() ;
-  ::int32_t lap() const;
-  void set_lap(::int32_t value);
+  // string round_info = 11;
+  void clear_round_info() ;
+  const std::string& round_info() const;
+
+
+
+
+  template <typename Arg_ = const std::string&, typename... Args_>
+  void set_round_info(Arg_&& arg, Args_... args);
+  std::string* mutable_round_info();
+  PROTOBUF_NODISCARD std::string* release_round_info();
+  void set_allocated_round_info(std::string* ptr);
 
   private:
-  ::int32_t _internal_lap() const;
-  void _internal_set_lap(::int32_t value);
+  const std::string& _internal_round_info() const;
+  inline PROTOBUF_ALWAYS_INLINE void _internal_set_round_info(
+      const std::string& value);
+  std::string* _internal_mutable_round_info();
 
   public:
-  // int32 corner = 5;
-  void clear_corner() ;
-  ::int32_t corner() const;
-  void set_corner(::int32_t value);
+  // int64 session_id = 1;
+  void clear_session_id() ;
+  ::int64_t session_id() const;
+  void set_session_id(::int64_t value);
 
   private:
-  ::int32_t _internal_corner() const;
-  void _internal_set_corner(::int32_t value);
+  ::int64_t _internal_session_id() const;
+  void _internal_set_session_id(::int64_t value);
 
   public:
-  // @@protoc_insertion_point(class_scope:SpeedPlayer.Protos.EncoderCommand)
+  // int64 state_version = 2;
+  void clear_state_version() ;
+  ::int64_t state_version() const;
+  void set_state_version(::int64_t value);
+
+  private:
+  ::int64_t _internal_state_version() const;
+  void _internal_set_state_version(::int64_t value);
+
+  public:
+  // int64 reset_trigger = 5;
+  void clear_reset_trigger() ;
+  ::int64_t reset_trigger() const;
+  void set_reset_trigger(::int64_t value);
+
+  private:
+  ::int64_t _internal_reset_trigger() const;
+  void _internal_set_reset_trigger(::int64_t value);
+
+  public:
+  // int64 start_game = 6;
+  void clear_start_game() ;
+  ::int64_t start_game() const;
+  void set_start_game(::int64_t value);
+
+  private:
+  ::int64_t _internal_start_game() const;
+  void _internal_set_start_game(::int64_t value);
+
+  public:
+  // bool should_record = 3;
+  void clear_should_record() ;
+  bool should_record() const;
+  void set_should_record(bool value);
+
+  private:
+  bool _internal_should_record() const;
+  void _internal_set_should_record(bool value);
+
+  public:
+  // bool power_off = 10;
+  void clear_power_off() ;
+  bool power_off() const;
+  void set_power_off(bool value);
+
+  private:
+  bool _internal_power_off() const;
+  void _internal_set_power_off(bool value);
+
+  public:
+  // @@protoc_insertion_point(class_scope:SpeedPlayer.Protos.ServerState)
  private:
   class _Internal;
 
@@ -423,39 +383,42 @@ class EncoderCommand final :
   typedef void InternalArenaConstructable_;
   typedef void DestructorSkippable_;
   struct Impl_ {
-    ::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr text_data_;
-    ::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr date_;
     ::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr recording_file_name_;
-    int command_type_;
-    ::int32_t round_;
-    ::int32_t retry_count_;
-    ::int32_t lap_;
-    ::int32_t corner_;
+    ::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr lap_text_;
+    ::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr last200m_text_;
+    ::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr update_corner_;
+    ::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr round_info_;
+    ::int64_t session_id_;
+    ::int64_t state_version_;
+    ::int64_t reset_trigger_;
+    ::int64_t start_game_;
+    bool should_record_;
+    bool power_off_;
     mutable ::PROTOBUF_NAMESPACE_ID::internal::CachedSize _cached_size_;
   };
   union { Impl_ _impl_; };
   friend struct ::TableStruct_velodrome_2eproto;
 };// -------------------------------------------------------------------
 
-class EncoderEvent final :
-    public ::PROTOBUF_NAMESPACE_ID::Message /* @@protoc_insertion_point(class_definition:SpeedPlayer.Protos.EncoderEvent) */ {
+class EncoderState final :
+    public ::PROTOBUF_NAMESPACE_ID::Message /* @@protoc_insertion_point(class_definition:SpeedPlayer.Protos.EncoderState) */ {
  public:
-  inline EncoderEvent() : EncoderEvent(nullptr) {}
-  ~EncoderEvent() override;
+  inline EncoderState() : EncoderState(nullptr) {}
+  ~EncoderState() override;
   template<typename = void>
-  explicit PROTOBUF_CONSTEXPR EncoderEvent(::PROTOBUF_NAMESPACE_ID::internal::ConstantInitialized);
+  explicit PROTOBUF_CONSTEXPR EncoderState(::PROTOBUF_NAMESPACE_ID::internal::ConstantInitialized);
 
-  EncoderEvent(const EncoderEvent& from);
-  EncoderEvent(EncoderEvent&& from) noexcept
-    : EncoderEvent() {
+  EncoderState(const EncoderState& from);
+  EncoderState(EncoderState&& from) noexcept
+    : EncoderState() {
     *this = ::std::move(from);
   }
 
-  inline EncoderEvent& operator=(const EncoderEvent& from) {
+  inline EncoderState& operator=(const EncoderState& from) {
     CopyFrom(from);
     return *this;
   }
-  inline EncoderEvent& operator=(EncoderEvent&& from) noexcept {
+  inline EncoderState& operator=(EncoderState&& from) noexcept {
     if (this == &from) return *this;
     if (GetOwningArena() == from.GetOwningArena()
   #ifdef PROTOBUF_FORCE_COPY_IN_MOVE
@@ -485,20 +448,20 @@ class EncoderEvent final :
   static const ::PROTOBUF_NAMESPACE_ID::Reflection* GetReflection() {
     return default_instance().GetMetadata().reflection;
   }
-  static const EncoderEvent& default_instance() {
+  static const EncoderState& default_instance() {
     return *internal_default_instance();
   }
-  static inline const EncoderEvent* internal_default_instance() {
-    return reinterpret_cast<const EncoderEvent*>(
-               &_EncoderEvent_default_instance_);
+  static inline const EncoderState* internal_default_instance() {
+    return reinterpret_cast<const EncoderState*>(
+               &_EncoderState_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
     1;
 
-  friend void swap(EncoderEvent& a, EncoderEvent& b) {
+  friend void swap(EncoderState& a, EncoderState& b) {
     a.Swap(&b);
   }
-  inline void Swap(EncoderEvent* other) {
+  inline void Swap(EncoderState* other) {
     if (other == this) return;
   #ifdef PROTOBUF_FORCE_COPY_IN_SWAP
     if (GetOwningArena() != nullptr &&
@@ -511,7 +474,7 @@ class EncoderEvent final :
       ::PROTOBUF_NAMESPACE_ID::internal::GenericSwap(this, other);
     }
   }
-  void UnsafeArenaSwap(EncoderEvent* other) {
+  void UnsafeArenaSwap(EncoderState* other) {
     if (other == this) return;
     ABSL_DCHECK(GetOwningArena() == other->GetOwningArena());
     InternalSwap(other);
@@ -519,14 +482,14 @@ class EncoderEvent final :
 
   // implements Message ----------------------------------------------
 
-  EncoderEvent* New(::PROTOBUF_NAMESPACE_ID::Arena* arena = nullptr) const final {
-    return CreateMaybeMessage<EncoderEvent>(arena);
+  EncoderState* New(::PROTOBUF_NAMESPACE_ID::Arena* arena = nullptr) const final {
+    return CreateMaybeMessage<EncoderState>(arena);
   }
   using ::PROTOBUF_NAMESPACE_ID::Message::CopyFrom;
-  void CopyFrom(const EncoderEvent& from);
+  void CopyFrom(const EncoderState& from);
   using ::PROTOBUF_NAMESPACE_ID::Message::MergeFrom;
-  void MergeFrom( const EncoderEvent& from) {
-    EncoderEvent::MergeImpl(*this, from);
+  void MergeFrom( const EncoderState& from) {
+    EncoderState::MergeImpl(*this, from);
   }
   private:
   static void MergeImpl(::PROTOBUF_NAMESPACE_ID::Message& to_msg, const ::PROTOBUF_NAMESPACE_ID::Message& from_msg);
@@ -544,15 +507,15 @@ class EncoderEvent final :
   void SharedCtor(::PROTOBUF_NAMESPACE_ID::Arena* arena);
   void SharedDtor();
   void SetCachedSize(int size) const final;
-  void InternalSwap(EncoderEvent* other);
+  void InternalSwap(EncoderState* other);
 
   private:
   friend class ::PROTOBUF_NAMESPACE_ID::internal::AnyMetadata;
   static ::absl::string_view FullMessageName() {
-    return "SpeedPlayer.Protos.EncoderEvent";
+    return "SpeedPlayer.Protos.EncoderState";
   }
   protected:
-  explicit EncoderEvent(::PROTOBUF_NAMESPACE_ID::Arena* arena);
+  explicit EncoderState(::PROTOBUF_NAMESPACE_ID::Arena* arena);
   public:
 
   static const ClassData _class_data_;
@@ -562,39 +525,19 @@ class EncoderEvent final :
 
   // nested types ----------------------------------------------------
 
-  using EventType = EncoderEvent_EventType;
-  static constexpr EventType connected = EncoderEvent_EventType_connected;
-  static constexpr EventType encoding_completed = EncoderEvent_EventType_encoding_completed;
-  static constexpr EventType encoding_failed = EncoderEvent_EventType_encoding_failed;
-  static constexpr EventType file_transfer_completed = EncoderEvent_EventType_file_transfer_completed;
-  static constexpr EventType isRecording = EncoderEvent_EventType_isRecording;
-  static constexpr EventType error = EncoderEvent_EventType_error;
-  static inline bool EventType_IsValid(int value) {
-    return EncoderEvent_EventType_IsValid(value);
-  }
-  static constexpr EventType EventType_MIN = EncoderEvent_EventType_EventType_MIN;
-  static constexpr EventType EventType_MAX = EncoderEvent_EventType_EventType_MAX;
-  static constexpr int EventType_ARRAYSIZE = EncoderEvent_EventType_EventType_ARRAYSIZE;
-  static inline const ::PROTOBUF_NAMESPACE_ID::EnumDescriptor* EventType_descriptor() {
-    return EncoderEvent_EventType_descriptor();
-  }
-  template <typename T>
-  static inline const std::string& EventType_Name(T value) {
-    return EncoderEvent_EventType_Name(value);
-  }
-  static inline bool EventType_Parse(absl::string_view name, EventType* value) {
-    return EncoderEvent_EventType_Parse(name, value);
-  }
-
   // accessors -------------------------------------------------------
 
   enum : int {
-    kEncoderNameFieldNumber = 2,
-    kMessageFieldNumber = 3,
-    kFilePathFieldNumber = 4,
-    kTypeFieldNumber = 1,
+    kEncoderNameFieldNumber = 3,
+    kRecordingFileNameFieldNumber = 5,
+    kErrorMessageFieldNumber = 8,
+    kSessionIdFieldNumber = 1,
+    kStateVersionFieldNumber = 2,
+    kErrorFieldNumber = 7,
+    kIsRecordingFieldNumber = 4,
+    kRecordingFailFieldNumber = 6,
   };
-  // string encoder_name = 2;
+  // string encoder_name = 3;
   void clear_encoder_name() ;
   const std::string& encoder_name() const;
 
@@ -614,57 +557,97 @@ class EncoderEvent final :
   std::string* _internal_mutable_encoder_name();
 
   public:
-  // string message = 3;
-  void clear_message() ;
-  const std::string& message() const;
+  // string recording_file_name = 5;
+  void clear_recording_file_name() ;
+  const std::string& recording_file_name() const;
 
 
 
 
   template <typename Arg_ = const std::string&, typename... Args_>
-  void set_message(Arg_&& arg, Args_... args);
-  std::string* mutable_message();
-  PROTOBUF_NODISCARD std::string* release_message();
-  void set_allocated_message(std::string* ptr);
+  void set_recording_file_name(Arg_&& arg, Args_... args);
+  std::string* mutable_recording_file_name();
+  PROTOBUF_NODISCARD std::string* release_recording_file_name();
+  void set_allocated_recording_file_name(std::string* ptr);
 
   private:
-  const std::string& _internal_message() const;
-  inline PROTOBUF_ALWAYS_INLINE void _internal_set_message(
+  const std::string& _internal_recording_file_name() const;
+  inline PROTOBUF_ALWAYS_INLINE void _internal_set_recording_file_name(
       const std::string& value);
-  std::string* _internal_mutable_message();
+  std::string* _internal_mutable_recording_file_name();
 
   public:
-  // string file_path = 4;
-  void clear_file_path() ;
-  const std::string& file_path() const;
+  // string error_message = 8;
+  void clear_error_message() ;
+  const std::string& error_message() const;
 
 
 
 
   template <typename Arg_ = const std::string&, typename... Args_>
-  void set_file_path(Arg_&& arg, Args_... args);
-  std::string* mutable_file_path();
-  PROTOBUF_NODISCARD std::string* release_file_path();
-  void set_allocated_file_path(std::string* ptr);
+  void set_error_message(Arg_&& arg, Args_... args);
+  std::string* mutable_error_message();
+  PROTOBUF_NODISCARD std::string* release_error_message();
+  void set_allocated_error_message(std::string* ptr);
 
   private:
-  const std::string& _internal_file_path() const;
-  inline PROTOBUF_ALWAYS_INLINE void _internal_set_file_path(
+  const std::string& _internal_error_message() const;
+  inline PROTOBUF_ALWAYS_INLINE void _internal_set_error_message(
       const std::string& value);
-  std::string* _internal_mutable_file_path();
+  std::string* _internal_mutable_error_message();
 
   public:
-  // .SpeedPlayer.Protos.EncoderEvent.EventType type = 1;
-  void clear_type() ;
-  ::SpeedPlayer::Protos::EncoderEvent_EventType type() const;
-  void set_type(::SpeedPlayer::Protos::EncoderEvent_EventType value);
+  // int64 session_id = 1;
+  void clear_session_id() ;
+  ::int64_t session_id() const;
+  void set_session_id(::int64_t value);
 
   private:
-  ::SpeedPlayer::Protos::EncoderEvent_EventType _internal_type() const;
-  void _internal_set_type(::SpeedPlayer::Protos::EncoderEvent_EventType value);
+  ::int64_t _internal_session_id() const;
+  void _internal_set_session_id(::int64_t value);
 
   public:
-  // @@protoc_insertion_point(class_scope:SpeedPlayer.Protos.EncoderEvent)
+  // int64 state_version = 2;
+  void clear_state_version() ;
+  ::int64_t state_version() const;
+  void set_state_version(::int64_t value);
+
+  private:
+  ::int64_t _internal_state_version() const;
+  void _internal_set_state_version(::int64_t value);
+
+  public:
+  // uint64 error = 7;
+  void clear_error() ;
+  ::uint64_t error() const;
+  void set_error(::uint64_t value);
+
+  private:
+  ::uint64_t _internal_error() const;
+  void _internal_set_error(::uint64_t value);
+
+  public:
+  // bool is_recording = 4;
+  void clear_is_recording() ;
+  bool is_recording() const;
+  void set_is_recording(bool value);
+
+  private:
+  bool _internal_is_recording() const;
+  void _internal_set_is_recording(bool value);
+
+  public:
+  // bool recording_fail = 6;
+  void clear_recording_fail() ;
+  bool recording_fail() const;
+  void set_recording_fail(bool value);
+
+  private:
+  bool _internal_recording_fail() const;
+  void _internal_set_recording_fail(bool value);
+
+  public:
+  // @@protoc_insertion_point(class_scope:SpeedPlayer.Protos.EncoderState)
  private:
   class _Internal;
 
@@ -673,9 +656,13 @@ class EncoderEvent final :
   typedef void DestructorSkippable_;
   struct Impl_ {
     ::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr encoder_name_;
-    ::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr message_;
-    ::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr file_path_;
-    int type_;
+    ::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr recording_file_name_;
+    ::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr error_message_;
+    ::int64_t session_id_;
+    ::int64_t state_version_;
+    ::uint64_t error_;
+    bool is_recording_;
+    bool recording_fail_;
     mutable ::PROTOBUF_NAMESPACE_ID::internal::CachedSize _cached_size_;
   };
   union { Impl_ _impl_; };
@@ -696,412 +683,606 @@ class EncoderEvent final :
 #endif  // __GNUC__
 // -------------------------------------------------------------------
 
-// EncoderCommand
+// ServerState
 
-// .SpeedPlayer.Protos.EncoderCommand.CommandType command_type = 1;
-inline void EncoderCommand::clear_command_type() {
-  _impl_.command_type_ = 0;
+// int64 session_id = 1;
+inline void ServerState::clear_session_id() {
+  _impl_.session_id_ = ::int64_t{0};
 }
-inline ::SpeedPlayer::Protos::EncoderCommand_CommandType EncoderCommand::command_type() const {
-  // @@protoc_insertion_point(field_get:SpeedPlayer.Protos.EncoderCommand.command_type)
-  return _internal_command_type();
+inline ::int64_t ServerState::session_id() const {
+  // @@protoc_insertion_point(field_get:SpeedPlayer.Protos.ServerState.session_id)
+  return _internal_session_id();
 }
-inline void EncoderCommand::set_command_type(::SpeedPlayer::Protos::EncoderCommand_CommandType value) {
-   _internal_set_command_type(value);
-  // @@protoc_insertion_point(field_set:SpeedPlayer.Protos.EncoderCommand.command_type)
+inline void ServerState::set_session_id(::int64_t value) {
+  _internal_set_session_id(value);
+  // @@protoc_insertion_point(field_set:SpeedPlayer.Protos.ServerState.session_id)
 }
-inline ::SpeedPlayer::Protos::EncoderCommand_CommandType EncoderCommand::_internal_command_type() const {
-  return static_cast<::SpeedPlayer::Protos::EncoderCommand_CommandType>(_impl_.command_type_);
+inline ::int64_t ServerState::_internal_session_id() const {
+  return _impl_.session_id_;
 }
-inline void EncoderCommand::_internal_set_command_type(::SpeedPlayer::Protos::EncoderCommand_CommandType value) {
+inline void ServerState::_internal_set_session_id(::int64_t value) {
   ;
-  _impl_.command_type_ = value;
+  _impl_.session_id_ = value;
 }
 
-// int32 round = 2;
-inline void EncoderCommand::clear_round() {
-  _impl_.round_ = 0;
+// int64 state_version = 2;
+inline void ServerState::clear_state_version() {
+  _impl_.state_version_ = ::int64_t{0};
 }
-inline ::int32_t EncoderCommand::round() const {
-  // @@protoc_insertion_point(field_get:SpeedPlayer.Protos.EncoderCommand.round)
-  return _internal_round();
+inline ::int64_t ServerState::state_version() const {
+  // @@protoc_insertion_point(field_get:SpeedPlayer.Protos.ServerState.state_version)
+  return _internal_state_version();
 }
-inline void EncoderCommand::set_round(::int32_t value) {
-  _internal_set_round(value);
-  // @@protoc_insertion_point(field_set:SpeedPlayer.Protos.EncoderCommand.round)
+inline void ServerState::set_state_version(::int64_t value) {
+  _internal_set_state_version(value);
+  // @@protoc_insertion_point(field_set:SpeedPlayer.Protos.ServerState.state_version)
 }
-inline ::int32_t EncoderCommand::_internal_round() const {
-  return _impl_.round_;
+inline ::int64_t ServerState::_internal_state_version() const {
+  return _impl_.state_version_;
 }
-inline void EncoderCommand::_internal_set_round(::int32_t value) {
+inline void ServerState::_internal_set_state_version(::int64_t value) {
   ;
-  _impl_.round_ = value;
+  _impl_.state_version_ = value;
 }
 
-// int32 retry_count = 3;
-inline void EncoderCommand::clear_retry_count() {
-  _impl_.retry_count_ = 0;
+// bool should_record = 3;
+inline void ServerState::clear_should_record() {
+  _impl_.should_record_ = false;
 }
-inline ::int32_t EncoderCommand::retry_count() const {
-  // @@protoc_insertion_point(field_get:SpeedPlayer.Protos.EncoderCommand.retry_count)
-  return _internal_retry_count();
+inline bool ServerState::should_record() const {
+  // @@protoc_insertion_point(field_get:SpeedPlayer.Protos.ServerState.should_record)
+  return _internal_should_record();
 }
-inline void EncoderCommand::set_retry_count(::int32_t value) {
-  _internal_set_retry_count(value);
-  // @@protoc_insertion_point(field_set:SpeedPlayer.Protos.EncoderCommand.retry_count)
+inline void ServerState::set_should_record(bool value) {
+  _internal_set_should_record(value);
+  // @@protoc_insertion_point(field_set:SpeedPlayer.Protos.ServerState.should_record)
 }
-inline ::int32_t EncoderCommand::_internal_retry_count() const {
-  return _impl_.retry_count_;
+inline bool ServerState::_internal_should_record() const {
+  return _impl_.should_record_;
 }
-inline void EncoderCommand::_internal_set_retry_count(::int32_t value) {
+inline void ServerState::_internal_set_should_record(bool value) {
   ;
-  _impl_.retry_count_ = value;
+  _impl_.should_record_ = value;
 }
 
-// int32 lap = 4;
-inline void EncoderCommand::clear_lap() {
-  _impl_.lap_ = 0;
-}
-inline ::int32_t EncoderCommand::lap() const {
-  // @@protoc_insertion_point(field_get:SpeedPlayer.Protos.EncoderCommand.lap)
-  return _internal_lap();
-}
-inline void EncoderCommand::set_lap(::int32_t value) {
-  _internal_set_lap(value);
-  // @@protoc_insertion_point(field_set:SpeedPlayer.Protos.EncoderCommand.lap)
-}
-inline ::int32_t EncoderCommand::_internal_lap() const {
-  return _impl_.lap_;
-}
-inline void EncoderCommand::_internal_set_lap(::int32_t value) {
-  ;
-  _impl_.lap_ = value;
-}
-
-// int32 corner = 5;
-inline void EncoderCommand::clear_corner() {
-  _impl_.corner_ = 0;
-}
-inline ::int32_t EncoderCommand::corner() const {
-  // @@protoc_insertion_point(field_get:SpeedPlayer.Protos.EncoderCommand.corner)
-  return _internal_corner();
-}
-inline void EncoderCommand::set_corner(::int32_t value) {
-  _internal_set_corner(value);
-  // @@protoc_insertion_point(field_set:SpeedPlayer.Protos.EncoderCommand.corner)
-}
-inline ::int32_t EncoderCommand::_internal_corner() const {
-  return _impl_.corner_;
-}
-inline void EncoderCommand::_internal_set_corner(::int32_t value) {
-  ;
-  _impl_.corner_ = value;
-}
-
-// string text_data = 6;
-inline void EncoderCommand::clear_text_data() {
-  _impl_.text_data_.ClearToEmpty();
-}
-inline const std::string& EncoderCommand::text_data() const {
-  // @@protoc_insertion_point(field_get:SpeedPlayer.Protos.EncoderCommand.text_data)
-  return _internal_text_data();
-}
-template <typename Arg_, typename... Args_>
-inline PROTOBUF_ALWAYS_INLINE void EncoderCommand::set_text_data(Arg_&& arg,
-                                                     Args_... args) {
-  ;
-  _impl_.text_data_.Set(static_cast<Arg_&&>(arg), args..., GetArenaForAllocation());
-  // @@protoc_insertion_point(field_set:SpeedPlayer.Protos.EncoderCommand.text_data)
-}
-inline std::string* EncoderCommand::mutable_text_data() {
-  std::string* _s = _internal_mutable_text_data();
-  // @@protoc_insertion_point(field_mutable:SpeedPlayer.Protos.EncoderCommand.text_data)
-  return _s;
-}
-inline const std::string& EncoderCommand::_internal_text_data() const {
-  return _impl_.text_data_.Get();
-}
-inline void EncoderCommand::_internal_set_text_data(const std::string& value) {
-  ;
-
-
-  _impl_.text_data_.Set(value, GetArenaForAllocation());
-}
-inline std::string* EncoderCommand::_internal_mutable_text_data() {
-  ;
-  return _impl_.text_data_.Mutable( GetArenaForAllocation());
-}
-inline std::string* EncoderCommand::release_text_data() {
-  // @@protoc_insertion_point(field_release:SpeedPlayer.Protos.EncoderCommand.text_data)
-  return _impl_.text_data_.Release();
-}
-inline void EncoderCommand::set_allocated_text_data(std::string* value) {
-  _impl_.text_data_.SetAllocated(value, GetArenaForAllocation());
-  #ifdef PROTOBUF_FORCE_COPY_DEFAULT_STRING
-        if (_impl_.text_data_.IsDefault()) {
-          _impl_.text_data_.Set("", GetArenaForAllocation());
-        }
-  #endif  // PROTOBUF_FORCE_COPY_DEFAULT_STRING
-  // @@protoc_insertion_point(field_set_allocated:SpeedPlayer.Protos.EncoderCommand.text_data)
-}
-
-// string date = 7;
-inline void EncoderCommand::clear_date() {
-  _impl_.date_.ClearToEmpty();
-}
-inline const std::string& EncoderCommand::date() const {
-  // @@protoc_insertion_point(field_get:SpeedPlayer.Protos.EncoderCommand.date)
-  return _internal_date();
-}
-template <typename Arg_, typename... Args_>
-inline PROTOBUF_ALWAYS_INLINE void EncoderCommand::set_date(Arg_&& arg,
-                                                     Args_... args) {
-  ;
-  _impl_.date_.Set(static_cast<Arg_&&>(arg), args..., GetArenaForAllocation());
-  // @@protoc_insertion_point(field_set:SpeedPlayer.Protos.EncoderCommand.date)
-}
-inline std::string* EncoderCommand::mutable_date() {
-  std::string* _s = _internal_mutable_date();
-  // @@protoc_insertion_point(field_mutable:SpeedPlayer.Protos.EncoderCommand.date)
-  return _s;
-}
-inline const std::string& EncoderCommand::_internal_date() const {
-  return _impl_.date_.Get();
-}
-inline void EncoderCommand::_internal_set_date(const std::string& value) {
-  ;
-
-
-  _impl_.date_.Set(value, GetArenaForAllocation());
-}
-inline std::string* EncoderCommand::_internal_mutable_date() {
-  ;
-  return _impl_.date_.Mutable( GetArenaForAllocation());
-}
-inline std::string* EncoderCommand::release_date() {
-  // @@protoc_insertion_point(field_release:SpeedPlayer.Protos.EncoderCommand.date)
-  return _impl_.date_.Release();
-}
-inline void EncoderCommand::set_allocated_date(std::string* value) {
-  _impl_.date_.SetAllocated(value, GetArenaForAllocation());
-  #ifdef PROTOBUF_FORCE_COPY_DEFAULT_STRING
-        if (_impl_.date_.IsDefault()) {
-          _impl_.date_.Set("", GetArenaForAllocation());
-        }
-  #endif  // PROTOBUF_FORCE_COPY_DEFAULT_STRING
-  // @@protoc_insertion_point(field_set_allocated:SpeedPlayer.Protos.EncoderCommand.date)
-}
-
-// string recording_file_name = 8;
-inline void EncoderCommand::clear_recording_file_name() {
+// string recording_file_name = 4;
+inline void ServerState::clear_recording_file_name() {
   _impl_.recording_file_name_.ClearToEmpty();
 }
-inline const std::string& EncoderCommand::recording_file_name() const {
-  // @@protoc_insertion_point(field_get:SpeedPlayer.Protos.EncoderCommand.recording_file_name)
+inline const std::string& ServerState::recording_file_name() const {
+  // @@protoc_insertion_point(field_get:SpeedPlayer.Protos.ServerState.recording_file_name)
   return _internal_recording_file_name();
 }
 template <typename Arg_, typename... Args_>
-inline PROTOBUF_ALWAYS_INLINE void EncoderCommand::set_recording_file_name(Arg_&& arg,
+inline PROTOBUF_ALWAYS_INLINE void ServerState::set_recording_file_name(Arg_&& arg,
                                                      Args_... args) {
   ;
   _impl_.recording_file_name_.Set(static_cast<Arg_&&>(arg), args..., GetArenaForAllocation());
-  // @@protoc_insertion_point(field_set:SpeedPlayer.Protos.EncoderCommand.recording_file_name)
+  // @@protoc_insertion_point(field_set:SpeedPlayer.Protos.ServerState.recording_file_name)
 }
-inline std::string* EncoderCommand::mutable_recording_file_name() {
+inline std::string* ServerState::mutable_recording_file_name() {
   std::string* _s = _internal_mutable_recording_file_name();
-  // @@protoc_insertion_point(field_mutable:SpeedPlayer.Protos.EncoderCommand.recording_file_name)
+  // @@protoc_insertion_point(field_mutable:SpeedPlayer.Protos.ServerState.recording_file_name)
   return _s;
 }
-inline const std::string& EncoderCommand::_internal_recording_file_name() const {
+inline const std::string& ServerState::_internal_recording_file_name() const {
   return _impl_.recording_file_name_.Get();
 }
-inline void EncoderCommand::_internal_set_recording_file_name(const std::string& value) {
+inline void ServerState::_internal_set_recording_file_name(const std::string& value) {
   ;
 
 
   _impl_.recording_file_name_.Set(value, GetArenaForAllocation());
 }
-inline std::string* EncoderCommand::_internal_mutable_recording_file_name() {
+inline std::string* ServerState::_internal_mutable_recording_file_name() {
   ;
   return _impl_.recording_file_name_.Mutable( GetArenaForAllocation());
 }
-inline std::string* EncoderCommand::release_recording_file_name() {
-  // @@protoc_insertion_point(field_release:SpeedPlayer.Protos.EncoderCommand.recording_file_name)
+inline std::string* ServerState::release_recording_file_name() {
+  // @@protoc_insertion_point(field_release:SpeedPlayer.Protos.ServerState.recording_file_name)
   return _impl_.recording_file_name_.Release();
 }
-inline void EncoderCommand::set_allocated_recording_file_name(std::string* value) {
+inline void ServerState::set_allocated_recording_file_name(std::string* value) {
   _impl_.recording_file_name_.SetAllocated(value, GetArenaForAllocation());
   #ifdef PROTOBUF_FORCE_COPY_DEFAULT_STRING
         if (_impl_.recording_file_name_.IsDefault()) {
           _impl_.recording_file_name_.Set("", GetArenaForAllocation());
         }
   #endif  // PROTOBUF_FORCE_COPY_DEFAULT_STRING
-  // @@protoc_insertion_point(field_set_allocated:SpeedPlayer.Protos.EncoderCommand.recording_file_name)
+  // @@protoc_insertion_point(field_set_allocated:SpeedPlayer.Protos.ServerState.recording_file_name)
+}
+
+// int64 reset_trigger = 5;
+inline void ServerState::clear_reset_trigger() {
+  _impl_.reset_trigger_ = ::int64_t{0};
+}
+inline ::int64_t ServerState::reset_trigger() const {
+  // @@protoc_insertion_point(field_get:SpeedPlayer.Protos.ServerState.reset_trigger)
+  return _internal_reset_trigger();
+}
+inline void ServerState::set_reset_trigger(::int64_t value) {
+  _internal_set_reset_trigger(value);
+  // @@protoc_insertion_point(field_set:SpeedPlayer.Protos.ServerState.reset_trigger)
+}
+inline ::int64_t ServerState::_internal_reset_trigger() const {
+  return _impl_.reset_trigger_;
+}
+inline void ServerState::_internal_set_reset_trigger(::int64_t value) {
+  ;
+  _impl_.reset_trigger_ = value;
+}
+
+// int64 start_game = 6;
+inline void ServerState::clear_start_game() {
+  _impl_.start_game_ = ::int64_t{0};
+}
+inline ::int64_t ServerState::start_game() const {
+  // @@protoc_insertion_point(field_get:SpeedPlayer.Protos.ServerState.start_game)
+  return _internal_start_game();
+}
+inline void ServerState::set_start_game(::int64_t value) {
+  _internal_set_start_game(value);
+  // @@protoc_insertion_point(field_set:SpeedPlayer.Protos.ServerState.start_game)
+}
+inline ::int64_t ServerState::_internal_start_game() const {
+  return _impl_.start_game_;
+}
+inline void ServerState::_internal_set_start_game(::int64_t value) {
+  ;
+  _impl_.start_game_ = value;
+}
+
+// string lap_text = 7;
+inline void ServerState::clear_lap_text() {
+  _impl_.lap_text_.ClearToEmpty();
+}
+inline const std::string& ServerState::lap_text() const {
+  // @@protoc_insertion_point(field_get:SpeedPlayer.Protos.ServerState.lap_text)
+  return _internal_lap_text();
+}
+template <typename Arg_, typename... Args_>
+inline PROTOBUF_ALWAYS_INLINE void ServerState::set_lap_text(Arg_&& arg,
+                                                     Args_... args) {
+  ;
+  _impl_.lap_text_.Set(static_cast<Arg_&&>(arg), args..., GetArenaForAllocation());
+  // @@protoc_insertion_point(field_set:SpeedPlayer.Protos.ServerState.lap_text)
+}
+inline std::string* ServerState::mutable_lap_text() {
+  std::string* _s = _internal_mutable_lap_text();
+  // @@protoc_insertion_point(field_mutable:SpeedPlayer.Protos.ServerState.lap_text)
+  return _s;
+}
+inline const std::string& ServerState::_internal_lap_text() const {
+  return _impl_.lap_text_.Get();
+}
+inline void ServerState::_internal_set_lap_text(const std::string& value) {
+  ;
+
+
+  _impl_.lap_text_.Set(value, GetArenaForAllocation());
+}
+inline std::string* ServerState::_internal_mutable_lap_text() {
+  ;
+  return _impl_.lap_text_.Mutable( GetArenaForAllocation());
+}
+inline std::string* ServerState::release_lap_text() {
+  // @@protoc_insertion_point(field_release:SpeedPlayer.Protos.ServerState.lap_text)
+  return _impl_.lap_text_.Release();
+}
+inline void ServerState::set_allocated_lap_text(std::string* value) {
+  _impl_.lap_text_.SetAllocated(value, GetArenaForAllocation());
+  #ifdef PROTOBUF_FORCE_COPY_DEFAULT_STRING
+        if (_impl_.lap_text_.IsDefault()) {
+          _impl_.lap_text_.Set("", GetArenaForAllocation());
+        }
+  #endif  // PROTOBUF_FORCE_COPY_DEFAULT_STRING
+  // @@protoc_insertion_point(field_set_allocated:SpeedPlayer.Protos.ServerState.lap_text)
+}
+
+// string last200m_text = 8;
+inline void ServerState::clear_last200m_text() {
+  _impl_.last200m_text_.ClearToEmpty();
+}
+inline const std::string& ServerState::last200m_text() const {
+  // @@protoc_insertion_point(field_get:SpeedPlayer.Protos.ServerState.last200m_text)
+  return _internal_last200m_text();
+}
+template <typename Arg_, typename... Args_>
+inline PROTOBUF_ALWAYS_INLINE void ServerState::set_last200m_text(Arg_&& arg,
+                                                     Args_... args) {
+  ;
+  _impl_.last200m_text_.Set(static_cast<Arg_&&>(arg), args..., GetArenaForAllocation());
+  // @@protoc_insertion_point(field_set:SpeedPlayer.Protos.ServerState.last200m_text)
+}
+inline std::string* ServerState::mutable_last200m_text() {
+  std::string* _s = _internal_mutable_last200m_text();
+  // @@protoc_insertion_point(field_mutable:SpeedPlayer.Protos.ServerState.last200m_text)
+  return _s;
+}
+inline const std::string& ServerState::_internal_last200m_text() const {
+  return _impl_.last200m_text_.Get();
+}
+inline void ServerState::_internal_set_last200m_text(const std::string& value) {
+  ;
+
+
+  _impl_.last200m_text_.Set(value, GetArenaForAllocation());
+}
+inline std::string* ServerState::_internal_mutable_last200m_text() {
+  ;
+  return _impl_.last200m_text_.Mutable( GetArenaForAllocation());
+}
+inline std::string* ServerState::release_last200m_text() {
+  // @@protoc_insertion_point(field_release:SpeedPlayer.Protos.ServerState.last200m_text)
+  return _impl_.last200m_text_.Release();
+}
+inline void ServerState::set_allocated_last200m_text(std::string* value) {
+  _impl_.last200m_text_.SetAllocated(value, GetArenaForAllocation());
+  #ifdef PROTOBUF_FORCE_COPY_DEFAULT_STRING
+        if (_impl_.last200m_text_.IsDefault()) {
+          _impl_.last200m_text_.Set("", GetArenaForAllocation());
+        }
+  #endif  // PROTOBUF_FORCE_COPY_DEFAULT_STRING
+  // @@protoc_insertion_point(field_set_allocated:SpeedPlayer.Protos.ServerState.last200m_text)
+}
+
+// string update_corner = 9;
+inline void ServerState::clear_update_corner() {
+  _impl_.update_corner_.ClearToEmpty();
+}
+inline const std::string& ServerState::update_corner() const {
+  // @@protoc_insertion_point(field_get:SpeedPlayer.Protos.ServerState.update_corner)
+  return _internal_update_corner();
+}
+template <typename Arg_, typename... Args_>
+inline PROTOBUF_ALWAYS_INLINE void ServerState::set_update_corner(Arg_&& arg,
+                                                     Args_... args) {
+  ;
+  _impl_.update_corner_.Set(static_cast<Arg_&&>(arg), args..., GetArenaForAllocation());
+  // @@protoc_insertion_point(field_set:SpeedPlayer.Protos.ServerState.update_corner)
+}
+inline std::string* ServerState::mutable_update_corner() {
+  std::string* _s = _internal_mutable_update_corner();
+  // @@protoc_insertion_point(field_mutable:SpeedPlayer.Protos.ServerState.update_corner)
+  return _s;
+}
+inline const std::string& ServerState::_internal_update_corner() const {
+  return _impl_.update_corner_.Get();
+}
+inline void ServerState::_internal_set_update_corner(const std::string& value) {
+  ;
+
+
+  _impl_.update_corner_.Set(value, GetArenaForAllocation());
+}
+inline std::string* ServerState::_internal_mutable_update_corner() {
+  ;
+  return _impl_.update_corner_.Mutable( GetArenaForAllocation());
+}
+inline std::string* ServerState::release_update_corner() {
+  // @@protoc_insertion_point(field_release:SpeedPlayer.Protos.ServerState.update_corner)
+  return _impl_.update_corner_.Release();
+}
+inline void ServerState::set_allocated_update_corner(std::string* value) {
+  _impl_.update_corner_.SetAllocated(value, GetArenaForAllocation());
+  #ifdef PROTOBUF_FORCE_COPY_DEFAULT_STRING
+        if (_impl_.update_corner_.IsDefault()) {
+          _impl_.update_corner_.Set("", GetArenaForAllocation());
+        }
+  #endif  // PROTOBUF_FORCE_COPY_DEFAULT_STRING
+  // @@protoc_insertion_point(field_set_allocated:SpeedPlayer.Protos.ServerState.update_corner)
+}
+
+// bool power_off = 10;
+inline void ServerState::clear_power_off() {
+  _impl_.power_off_ = false;
+}
+inline bool ServerState::power_off() const {
+  // @@protoc_insertion_point(field_get:SpeedPlayer.Protos.ServerState.power_off)
+  return _internal_power_off();
+}
+inline void ServerState::set_power_off(bool value) {
+  _internal_set_power_off(value);
+  // @@protoc_insertion_point(field_set:SpeedPlayer.Protos.ServerState.power_off)
+}
+inline bool ServerState::_internal_power_off() const {
+  return _impl_.power_off_;
+}
+inline void ServerState::_internal_set_power_off(bool value) {
+  ;
+  _impl_.power_off_ = value;
+}
+
+// string round_info = 11;
+inline void ServerState::clear_round_info() {
+  _impl_.round_info_.ClearToEmpty();
+}
+inline const std::string& ServerState::round_info() const {
+  // @@protoc_insertion_point(field_get:SpeedPlayer.Protos.ServerState.round_info)
+  return _internal_round_info();
+}
+template <typename Arg_, typename... Args_>
+inline PROTOBUF_ALWAYS_INLINE void ServerState::set_round_info(Arg_&& arg,
+                                                     Args_... args) {
+  ;
+  _impl_.round_info_.Set(static_cast<Arg_&&>(arg), args..., GetArenaForAllocation());
+  // @@protoc_insertion_point(field_set:SpeedPlayer.Protos.ServerState.round_info)
+}
+inline std::string* ServerState::mutable_round_info() {
+  std::string* _s = _internal_mutable_round_info();
+  // @@protoc_insertion_point(field_mutable:SpeedPlayer.Protos.ServerState.round_info)
+  return _s;
+}
+inline const std::string& ServerState::_internal_round_info() const {
+  return _impl_.round_info_.Get();
+}
+inline void ServerState::_internal_set_round_info(const std::string& value) {
+  ;
+
+
+  _impl_.round_info_.Set(value, GetArenaForAllocation());
+}
+inline std::string* ServerState::_internal_mutable_round_info() {
+  ;
+  return _impl_.round_info_.Mutable( GetArenaForAllocation());
+}
+inline std::string* ServerState::release_round_info() {
+  // @@protoc_insertion_point(field_release:SpeedPlayer.Protos.ServerState.round_info)
+  return _impl_.round_info_.Release();
+}
+inline void ServerState::set_allocated_round_info(std::string* value) {
+  _impl_.round_info_.SetAllocated(value, GetArenaForAllocation());
+  #ifdef PROTOBUF_FORCE_COPY_DEFAULT_STRING
+        if (_impl_.round_info_.IsDefault()) {
+          _impl_.round_info_.Set("", GetArenaForAllocation());
+        }
+  #endif  // PROTOBUF_FORCE_COPY_DEFAULT_STRING
+  // @@protoc_insertion_point(field_set_allocated:SpeedPlayer.Protos.ServerState.round_info)
 }
 
 // -------------------------------------------------------------------
 
-// EncoderEvent
+// EncoderState
 
-// .SpeedPlayer.Protos.EncoderEvent.EventType type = 1;
-inline void EncoderEvent::clear_type() {
-  _impl_.type_ = 0;
+// int64 session_id = 1;
+inline void EncoderState::clear_session_id() {
+  _impl_.session_id_ = ::int64_t{0};
 }
-inline ::SpeedPlayer::Protos::EncoderEvent_EventType EncoderEvent::type() const {
-  // @@protoc_insertion_point(field_get:SpeedPlayer.Protos.EncoderEvent.type)
-  return _internal_type();
+inline ::int64_t EncoderState::session_id() const {
+  // @@protoc_insertion_point(field_get:SpeedPlayer.Protos.EncoderState.session_id)
+  return _internal_session_id();
 }
-inline void EncoderEvent::set_type(::SpeedPlayer::Protos::EncoderEvent_EventType value) {
-   _internal_set_type(value);
-  // @@protoc_insertion_point(field_set:SpeedPlayer.Protos.EncoderEvent.type)
+inline void EncoderState::set_session_id(::int64_t value) {
+  _internal_set_session_id(value);
+  // @@protoc_insertion_point(field_set:SpeedPlayer.Protos.EncoderState.session_id)
 }
-inline ::SpeedPlayer::Protos::EncoderEvent_EventType EncoderEvent::_internal_type() const {
-  return static_cast<::SpeedPlayer::Protos::EncoderEvent_EventType>(_impl_.type_);
+inline ::int64_t EncoderState::_internal_session_id() const {
+  return _impl_.session_id_;
 }
-inline void EncoderEvent::_internal_set_type(::SpeedPlayer::Protos::EncoderEvent_EventType value) {
+inline void EncoderState::_internal_set_session_id(::int64_t value) {
   ;
-  _impl_.type_ = value;
+  _impl_.session_id_ = value;
 }
 
-// string encoder_name = 2;
-inline void EncoderEvent::clear_encoder_name() {
+// int64 state_version = 2;
+inline void EncoderState::clear_state_version() {
+  _impl_.state_version_ = ::int64_t{0};
+}
+inline ::int64_t EncoderState::state_version() const {
+  // @@protoc_insertion_point(field_get:SpeedPlayer.Protos.EncoderState.state_version)
+  return _internal_state_version();
+}
+inline void EncoderState::set_state_version(::int64_t value) {
+  _internal_set_state_version(value);
+  // @@protoc_insertion_point(field_set:SpeedPlayer.Protos.EncoderState.state_version)
+}
+inline ::int64_t EncoderState::_internal_state_version() const {
+  return _impl_.state_version_;
+}
+inline void EncoderState::_internal_set_state_version(::int64_t value) {
+  ;
+  _impl_.state_version_ = value;
+}
+
+// string encoder_name = 3;
+inline void EncoderState::clear_encoder_name() {
   _impl_.encoder_name_.ClearToEmpty();
 }
-inline const std::string& EncoderEvent::encoder_name() const {
-  // @@protoc_insertion_point(field_get:SpeedPlayer.Protos.EncoderEvent.encoder_name)
+inline const std::string& EncoderState::encoder_name() const {
+  // @@protoc_insertion_point(field_get:SpeedPlayer.Protos.EncoderState.encoder_name)
   return _internal_encoder_name();
 }
 template <typename Arg_, typename... Args_>
-inline PROTOBUF_ALWAYS_INLINE void EncoderEvent::set_encoder_name(Arg_&& arg,
+inline PROTOBUF_ALWAYS_INLINE void EncoderState::set_encoder_name(Arg_&& arg,
                                                      Args_... args) {
   ;
   _impl_.encoder_name_.Set(static_cast<Arg_&&>(arg), args..., GetArenaForAllocation());
-  // @@protoc_insertion_point(field_set:SpeedPlayer.Protos.EncoderEvent.encoder_name)
+  // @@protoc_insertion_point(field_set:SpeedPlayer.Protos.EncoderState.encoder_name)
 }
-inline std::string* EncoderEvent::mutable_encoder_name() {
+inline std::string* EncoderState::mutable_encoder_name() {
   std::string* _s = _internal_mutable_encoder_name();
-  // @@protoc_insertion_point(field_mutable:SpeedPlayer.Protos.EncoderEvent.encoder_name)
+  // @@protoc_insertion_point(field_mutable:SpeedPlayer.Protos.EncoderState.encoder_name)
   return _s;
 }
-inline const std::string& EncoderEvent::_internal_encoder_name() const {
+inline const std::string& EncoderState::_internal_encoder_name() const {
   return _impl_.encoder_name_.Get();
 }
-inline void EncoderEvent::_internal_set_encoder_name(const std::string& value) {
+inline void EncoderState::_internal_set_encoder_name(const std::string& value) {
   ;
 
 
   _impl_.encoder_name_.Set(value, GetArenaForAllocation());
 }
-inline std::string* EncoderEvent::_internal_mutable_encoder_name() {
+inline std::string* EncoderState::_internal_mutable_encoder_name() {
   ;
   return _impl_.encoder_name_.Mutable( GetArenaForAllocation());
 }
-inline std::string* EncoderEvent::release_encoder_name() {
-  // @@protoc_insertion_point(field_release:SpeedPlayer.Protos.EncoderEvent.encoder_name)
+inline std::string* EncoderState::release_encoder_name() {
+  // @@protoc_insertion_point(field_release:SpeedPlayer.Protos.EncoderState.encoder_name)
   return _impl_.encoder_name_.Release();
 }
-inline void EncoderEvent::set_allocated_encoder_name(std::string* value) {
+inline void EncoderState::set_allocated_encoder_name(std::string* value) {
   _impl_.encoder_name_.SetAllocated(value, GetArenaForAllocation());
   #ifdef PROTOBUF_FORCE_COPY_DEFAULT_STRING
         if (_impl_.encoder_name_.IsDefault()) {
           _impl_.encoder_name_.Set("", GetArenaForAllocation());
         }
   #endif  // PROTOBUF_FORCE_COPY_DEFAULT_STRING
-  // @@protoc_insertion_point(field_set_allocated:SpeedPlayer.Protos.EncoderEvent.encoder_name)
+  // @@protoc_insertion_point(field_set_allocated:SpeedPlayer.Protos.EncoderState.encoder_name)
 }
 
-// string message = 3;
-inline void EncoderEvent::clear_message() {
-  _impl_.message_.ClearToEmpty();
+// bool is_recording = 4;
+inline void EncoderState::clear_is_recording() {
+  _impl_.is_recording_ = false;
 }
-inline const std::string& EncoderEvent::message() const {
-  // @@protoc_insertion_point(field_get:SpeedPlayer.Protos.EncoderEvent.message)
-  return _internal_message();
+inline bool EncoderState::is_recording() const {
+  // @@protoc_insertion_point(field_get:SpeedPlayer.Protos.EncoderState.is_recording)
+  return _internal_is_recording();
+}
+inline void EncoderState::set_is_recording(bool value) {
+  _internal_set_is_recording(value);
+  // @@protoc_insertion_point(field_set:SpeedPlayer.Protos.EncoderState.is_recording)
+}
+inline bool EncoderState::_internal_is_recording() const {
+  return _impl_.is_recording_;
+}
+inline void EncoderState::_internal_set_is_recording(bool value) {
+  ;
+  _impl_.is_recording_ = value;
+}
+
+// string recording_file_name = 5;
+inline void EncoderState::clear_recording_file_name() {
+  _impl_.recording_file_name_.ClearToEmpty();
+}
+inline const std::string& EncoderState::recording_file_name() const {
+  // @@protoc_insertion_point(field_get:SpeedPlayer.Protos.EncoderState.recording_file_name)
+  return _internal_recording_file_name();
 }
 template <typename Arg_, typename... Args_>
-inline PROTOBUF_ALWAYS_INLINE void EncoderEvent::set_message(Arg_&& arg,
+inline PROTOBUF_ALWAYS_INLINE void EncoderState::set_recording_file_name(Arg_&& arg,
                                                      Args_... args) {
   ;
-  _impl_.message_.Set(static_cast<Arg_&&>(arg), args..., GetArenaForAllocation());
-  // @@protoc_insertion_point(field_set:SpeedPlayer.Protos.EncoderEvent.message)
+  _impl_.recording_file_name_.Set(static_cast<Arg_&&>(arg), args..., GetArenaForAllocation());
+  // @@protoc_insertion_point(field_set:SpeedPlayer.Protos.EncoderState.recording_file_name)
 }
-inline std::string* EncoderEvent::mutable_message() {
-  std::string* _s = _internal_mutable_message();
-  // @@protoc_insertion_point(field_mutable:SpeedPlayer.Protos.EncoderEvent.message)
+inline std::string* EncoderState::mutable_recording_file_name() {
+  std::string* _s = _internal_mutable_recording_file_name();
+  // @@protoc_insertion_point(field_mutable:SpeedPlayer.Protos.EncoderState.recording_file_name)
   return _s;
 }
-inline const std::string& EncoderEvent::_internal_message() const {
-  return _impl_.message_.Get();
+inline const std::string& EncoderState::_internal_recording_file_name() const {
+  return _impl_.recording_file_name_.Get();
 }
-inline void EncoderEvent::_internal_set_message(const std::string& value) {
+inline void EncoderState::_internal_set_recording_file_name(const std::string& value) {
   ;
 
 
-  _impl_.message_.Set(value, GetArenaForAllocation());
+  _impl_.recording_file_name_.Set(value, GetArenaForAllocation());
 }
-inline std::string* EncoderEvent::_internal_mutable_message() {
+inline std::string* EncoderState::_internal_mutable_recording_file_name() {
   ;
-  return _impl_.message_.Mutable( GetArenaForAllocation());
+  return _impl_.recording_file_name_.Mutable( GetArenaForAllocation());
 }
-inline std::string* EncoderEvent::release_message() {
-  // @@protoc_insertion_point(field_release:SpeedPlayer.Protos.EncoderEvent.message)
-  return _impl_.message_.Release();
+inline std::string* EncoderState::release_recording_file_name() {
+  // @@protoc_insertion_point(field_release:SpeedPlayer.Protos.EncoderState.recording_file_name)
+  return _impl_.recording_file_name_.Release();
 }
-inline void EncoderEvent::set_allocated_message(std::string* value) {
-  _impl_.message_.SetAllocated(value, GetArenaForAllocation());
+inline void EncoderState::set_allocated_recording_file_name(std::string* value) {
+  _impl_.recording_file_name_.SetAllocated(value, GetArenaForAllocation());
   #ifdef PROTOBUF_FORCE_COPY_DEFAULT_STRING
-        if (_impl_.message_.IsDefault()) {
-          _impl_.message_.Set("", GetArenaForAllocation());
+        if (_impl_.recording_file_name_.IsDefault()) {
+          _impl_.recording_file_name_.Set("", GetArenaForAllocation());
         }
   #endif  // PROTOBUF_FORCE_COPY_DEFAULT_STRING
-  // @@protoc_insertion_point(field_set_allocated:SpeedPlayer.Protos.EncoderEvent.message)
+  // @@protoc_insertion_point(field_set_allocated:SpeedPlayer.Protos.EncoderState.recording_file_name)
 }
 
-// string file_path = 4;
-inline void EncoderEvent::clear_file_path() {
-  _impl_.file_path_.ClearToEmpty();
+// bool recording_fail = 6;
+inline void EncoderState::clear_recording_fail() {
+  _impl_.recording_fail_ = false;
 }
-inline const std::string& EncoderEvent::file_path() const {
-  // @@protoc_insertion_point(field_get:SpeedPlayer.Protos.EncoderEvent.file_path)
-  return _internal_file_path();
+inline bool EncoderState::recording_fail() const {
+  // @@protoc_insertion_point(field_get:SpeedPlayer.Protos.EncoderState.recording_fail)
+  return _internal_recording_fail();
+}
+inline void EncoderState::set_recording_fail(bool value) {
+  _internal_set_recording_fail(value);
+  // @@protoc_insertion_point(field_set:SpeedPlayer.Protos.EncoderState.recording_fail)
+}
+inline bool EncoderState::_internal_recording_fail() const {
+  return _impl_.recording_fail_;
+}
+inline void EncoderState::_internal_set_recording_fail(bool value) {
+  ;
+  _impl_.recording_fail_ = value;
+}
+
+// uint64 error = 7;
+inline void EncoderState::clear_error() {
+  _impl_.error_ = ::uint64_t{0u};
+}
+inline ::uint64_t EncoderState::error() const {
+  // @@protoc_insertion_point(field_get:SpeedPlayer.Protos.EncoderState.error)
+  return _internal_error();
+}
+inline void EncoderState::set_error(::uint64_t value) {
+  _internal_set_error(value);
+  // @@protoc_insertion_point(field_set:SpeedPlayer.Protos.EncoderState.error)
+}
+inline ::uint64_t EncoderState::_internal_error() const {
+  return _impl_.error_;
+}
+inline void EncoderState::_internal_set_error(::uint64_t value) {
+  ;
+  _impl_.error_ = value;
+}
+
+// string error_message = 8;
+inline void EncoderState::clear_error_message() {
+  _impl_.error_message_.ClearToEmpty();
+}
+inline const std::string& EncoderState::error_message() const {
+  // @@protoc_insertion_point(field_get:SpeedPlayer.Protos.EncoderState.error_message)
+  return _internal_error_message();
 }
 template <typename Arg_, typename... Args_>
-inline PROTOBUF_ALWAYS_INLINE void EncoderEvent::set_file_path(Arg_&& arg,
+inline PROTOBUF_ALWAYS_INLINE void EncoderState::set_error_message(Arg_&& arg,
                                                      Args_... args) {
   ;
-  _impl_.file_path_.Set(static_cast<Arg_&&>(arg), args..., GetArenaForAllocation());
-  // @@protoc_insertion_point(field_set:SpeedPlayer.Protos.EncoderEvent.file_path)
+  _impl_.error_message_.Set(static_cast<Arg_&&>(arg), args..., GetArenaForAllocation());
+  // @@protoc_insertion_point(field_set:SpeedPlayer.Protos.EncoderState.error_message)
 }
-inline std::string* EncoderEvent::mutable_file_path() {
-  std::string* _s = _internal_mutable_file_path();
-  // @@protoc_insertion_point(field_mutable:SpeedPlayer.Protos.EncoderEvent.file_path)
+inline std::string* EncoderState::mutable_error_message() {
+  std::string* _s = _internal_mutable_error_message();
+  // @@protoc_insertion_point(field_mutable:SpeedPlayer.Protos.EncoderState.error_message)
   return _s;
 }
-inline const std::string& EncoderEvent::_internal_file_path() const {
-  return _impl_.file_path_.Get();
+inline const std::string& EncoderState::_internal_error_message() const {
+  return _impl_.error_message_.Get();
 }
-inline void EncoderEvent::_internal_set_file_path(const std::string& value) {
+inline void EncoderState::_internal_set_error_message(const std::string& value) {
   ;
 
 
-  _impl_.file_path_.Set(value, GetArenaForAllocation());
+  _impl_.error_message_.Set(value, GetArenaForAllocation());
 }
-inline std::string* EncoderEvent::_internal_mutable_file_path() {
+inline std::string* EncoderState::_internal_mutable_error_message() {
   ;
-  return _impl_.file_path_.Mutable( GetArenaForAllocation());
+  return _impl_.error_message_.Mutable( GetArenaForAllocation());
 }
-inline std::string* EncoderEvent::release_file_path() {
-  // @@protoc_insertion_point(field_release:SpeedPlayer.Protos.EncoderEvent.file_path)
-  return _impl_.file_path_.Release();
+inline std::string* EncoderState::release_error_message() {
+  // @@protoc_insertion_point(field_release:SpeedPlayer.Protos.EncoderState.error_message)
+  return _impl_.error_message_.Release();
 }
-inline void EncoderEvent::set_allocated_file_path(std::string* value) {
-  _impl_.file_path_.SetAllocated(value, GetArenaForAllocation());
+inline void EncoderState::set_allocated_error_message(std::string* value) {
+  _impl_.error_message_.SetAllocated(value, GetArenaForAllocation());
   #ifdef PROTOBUF_FORCE_COPY_DEFAULT_STRING
-        if (_impl_.file_path_.IsDefault()) {
-          _impl_.file_path_.Set("", GetArenaForAllocation());
+        if (_impl_.error_message_.IsDefault()) {
+          _impl_.error_message_.Set("", GetArenaForAllocation());
         }
   #endif  // PROTOBUF_FORCE_COPY_DEFAULT_STRING
-  // @@protoc_insertion_point(field_set_allocated:SpeedPlayer.Protos.EncoderEvent.file_path)
+  // @@protoc_insertion_point(field_set_allocated:SpeedPlayer.Protos.EncoderState.error_message)
 }
 
 #ifdef __GNUC__
@@ -1112,23 +1293,6 @@ inline void EncoderEvent::set_allocated_file_path(std::string* value) {
 }  // namespace Protos
 }  // namespace SpeedPlayer
 
-
-PROTOBUF_NAMESPACE_OPEN
-
-template <>
-struct is_proto_enum<::SpeedPlayer::Protos::EncoderCommand_CommandType> : std::true_type {};
-template <>
-inline const EnumDescriptor* GetEnumDescriptor<::SpeedPlayer::Protos::EncoderCommand_CommandType>() {
-  return ::SpeedPlayer::Protos::EncoderCommand_CommandType_descriptor();
-}
-template <>
-struct is_proto_enum<::SpeedPlayer::Protos::EncoderEvent_EventType> : std::true_type {};
-template <>
-inline const EnumDescriptor* GetEnumDescriptor<::SpeedPlayer::Protos::EncoderEvent_EventType>() {
-  return ::SpeedPlayer::Protos::EncoderEvent_EventType_descriptor();
-}
-
-PROTOBUF_NAMESPACE_CLOSE
 
 // @@protoc_insertion_point(global_scope)
 
