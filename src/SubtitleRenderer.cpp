@@ -31,13 +31,6 @@ bool SubtitleRenderer::initialize(const AppSettings& settings) {
 
 void SubtitleRenderer::renderSubtitle(Frame* frame, long frameNumber, int64_t timestamp) {
     std::lock_guard<std::mutex> lock(dataMutex);
-
-    // TODO: 실제 자막 렌더링 구현
-    // - 타임코드 생성
-    // - 프레임에 텍스트 오버레이
-    // - OpenCV 또는 FreeType 사용
-
-    // 게임 중이면 전달받은 frameNumber 사용, 아니면 무조건 0
     long effectiveTimeIndex = isRacing ? frameNumber : 0;
 
     // 텍스트 프로세서에 시간 전달
@@ -55,9 +48,16 @@ void SubtitleRenderer::renderSubtitle(Frame* frame, long frameNumber, int64_t ti
 
     _processor->setRaceLapInfo(this->roundInfo);
 
-    uint8_t* output = _processor->processFrame(frame->data, _bufferSize);
+    uint8_t* output = _processor->processGameOverlay(frame->data, _bufferSize);
     //std::string timeStr = formatTime(frameNumber, 30);
     //drawText(frame, timeStr, 50, 50);
+}
+
+// [추가] REC 상태만 그리는 함수
+void SubtitleRenderer::renderRecStatus(uint8_t* data) {
+    std::lock_guard<std::mutex> lock(dataMutex);
+    // REC 텍스트만 덧그리기
+    _processor->processRecStatus(data, _bufferSize);
 }
 
 std::string SubtitleRenderer::formatTime(long frameNumber, int fps) {
@@ -85,6 +85,7 @@ void SubtitleRenderer::drawText(Frame* frame, const std::string& text, int x, in
 void SubtitleRenderer::updateLapText(const std::string& lapInfo) {
     std::lock_guard<std::mutex> lock(dataMutex);
     currentLapText = lapInfo;
+    triggerLapTime(lapInfo);
     _processor->setRaceLapTime(currentLapText);
     // "1랩에 1번씩 총 5번" 업데이트 되는 정보
 }
@@ -118,6 +119,7 @@ void SubtitleRenderer::reset(const std::string& roundInfo) {
     _processor->clearRaceLapTime();
     _processor->clearElapsedTime();
     _processor->clearLast200mTime();
+    _processor->setRaceLapInfo(roundInfo);
     this->roundInfo = roundInfo;
 }
 
@@ -125,4 +127,8 @@ void SubtitleRenderer::startGame() {
     std::lock_guard<std::mutex> lock(dataMutex);
     isRacing = true;
     showLapInfo = true; // 경기 시작 시 정보 표시
+}
+
+void SubtitleRenderer::setRecording(bool recording) {
+    _processor->setRecording(recording);
 }
