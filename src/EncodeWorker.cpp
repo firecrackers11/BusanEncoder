@@ -9,7 +9,7 @@
 EncodeWorker::EncodeWorker()
     : running(false), gameStarted(false), recording(false), frameCounter(0),
       framePool(nullptr),
-      captureBuffer(30, running), ndiBuffer(3, running), encodeBuffer(120, running) {
+      captureBuffer(30, running), ndiBuffer(30, running), encodeBuffer(120, running) {
 }
 
 EncodeWorker::~EncodeWorker() {
@@ -240,7 +240,7 @@ void EncodeWorker::ndiLoop() {
     while (running) {
         NDIFrame* frame = ndiBuffer.pop();
         if (!frame) {
-            //std::this_thread::sleep_for(std::chrono::milliseconds(1));
+            std::this_thread::sleep_for(std::chrono::milliseconds(1));
             break;
         };
 
@@ -326,8 +326,6 @@ void EncodeWorker::handleCommand(const Command& cmd) {
                 } else {
                     spdlog::error("Failed to open position log file!: ");
                 }
-
-                subtitle.setRecording(true);
             }
             catch (std::exception& e) {
                 spdlog::error("Log file error: {}", e.what());
@@ -340,7 +338,6 @@ void EncodeWorker::handleCommand(const Command& cmd) {
         case Command::STOP_RECORDING:
             recording = false;
             gameStarted = false;
-            subtitle.setRecording(false);
             encoder.close();
 
             if (!finalRecordingPath.empty()) {
@@ -376,6 +373,10 @@ void EncodeWorker::handleCommand(const Command& cmd) {
 
         case Command::UPDATE_LAST200M:
             subtitle.triggerLast200m(cmd.text_data);
+            break;
+
+        case Command::UPDATE_ROUND_INFO:
+            subtitle.updateRoundInfo(cmd.text_data);
             break;
 
         case Command::SHUTDOWN:

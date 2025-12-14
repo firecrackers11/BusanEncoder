@@ -70,6 +70,13 @@ private:
         std::string last200m_text;
         std::string update_corner = "";
     } last_state_;
+
+    std::queue<EncoderState> state_queue_;
+    std::mutex queue_mutex_;
+    std::condition_variable queue_cv_;
+    std::thread sender_thread_; // 송신 전용 스레드
+
+    void AsyncSenderLoop(); // 송신 루프 함수
 };
 
 #endif

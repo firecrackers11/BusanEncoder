@@ -41,12 +41,6 @@ TextOverlayProcessor::TextOverlayProcessor(const AppSettings& settings)
         SkColorSetRGB(255, 255, 255),
         SkColorSetRGB(0, 0, 0)
     );
-
-    _recordingTextId = _textRenderer.addText(
-        "REC", 1800, 20,
-        SkColorSetRGB(255, 0, 0),
-        SkColorSetRGB(0, 0, 0)
-    );
 }
 
 TextOverlayProcessor::~TextOverlayProcessor() {
@@ -103,40 +97,12 @@ uint8_t* TextOverlayProcessor::processGameOverlay(uint8_t* buffer, size_t size) 
         _textRenderer.setTextVisibility(_lapTimeTextId, !_lapTimeInfo.text.empty());
         _textRenderer.setTextVisibility(_last200mTextId, !_finishTimeInfo.text.empty());
 
-        // [중요] REC 텍스트는 끄기 (녹화본에 안 남기기 위해)
-        _textRenderer.setTextVisibility(_recordingTextId, false);
-
         // 버퍼에 그리기
         _textRenderer.applyTextToUYVY(buffer, size);
 
         return buffer;
     } catch (const std::exception& e) {
         std::cerr << "Error processing game overlay: " << e.what() << std::endl;
-        return buffer;
-    }
-}
-
-// 2. REC 표시만 덧그리기
-uint8_t* TextOverlayProcessor::processRecStatus(uint8_t* buffer, size_t size) {
-    if (!_isRecording) return buffer; // 녹화 중 아니면 아무것도 안함
-
-    try {
-        // [중요] 게임 정보 텍스트 ID들을 모두 끔 (이미 그려져 있으므로 중복 렌더링 방지)
-        //_textRenderer.setTextVisibility(_elapsedTimeTextId, false);
-        //_textRenderer.setTextVisibility(_lapTimeTextId, false);
-        //_textRenderer.setTextVisibility(_last200mTextId, false);
-
-        // [중요] REC 텍스트만 켜기
-        _textRenderer.setTextVisibility(_recordingTextId, true);
-
-        // 기존 버퍼 위에 덧그리기
-        _textRenderer.applyTextToUYVY(buffer, size);
-
-        // (선택사항) 다음 프레임을 위해 가시성 상태 복구 로직이 필요할 수 있으나,
-        // 어차피 processGameOverlay가 호출될 때 다시 설정하므로 생략 가능합니다.
-
-        return buffer;
-    } catch (const std::exception& e) {
         return buffer;
     }
 }

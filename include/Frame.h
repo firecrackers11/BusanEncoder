@@ -28,6 +28,7 @@ struct Command {
         UPDATE_CORNER,
         UPDATE_LAP_TEXT,
         UPDATE_LAST200M,
+        UPDATE_ROUND_INFO,
         SHUTDOWN 
     };
     Type type;

@@ -23,7 +23,6 @@ public:
     // 프레임 처리
     // 기존 processFrame 대신 아래 두 개로 분리하여 사용하는 것을 권장합니다.
     uint8_t* processGameOverlay(uint8_t* buffer, size_t size); // 시간, 랩 정보만
-    uint8_t* processRecStatus(uint8_t* buffer, size_t size);   // REC 텍스트만
     
     // 타이머 관련
     void setRaceElapsedtime(long time);
@@ -42,9 +41,6 @@ public:
     // 200m 타임 설정
     void setLast200mTime(const std::string& last200mTime);
     void clearLast200mTime();
-    void setRecording(bool recording) {
-        _isRecording = recording;
-    }
 private:
     void setRaceLapInfoInternal();
     std::string formatTime(long time);
@@ -65,8 +61,6 @@ private:
     int _elapsedTimeTextId = 0;
     int _lapTimeTextId = 0;
     int _last200mTextId = 0;
-    int _recordingTextId = 0;
-    bool _isRecording = false;
 };
 
 #endif // TEXT_OVERLAY_PROCESSOR_H

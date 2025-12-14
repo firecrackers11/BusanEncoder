@@ -4,6 +4,7 @@
 #include "Frame.h"
 #include "TextOverlayProcessor.h"
 #include <string>
+#include "MultiPointTextToUYVY.h"
 
 class SubtitleRenderer {
 public:
@@ -14,6 +15,7 @@ public:
     void renderSubtitle(Frame* frame, long frameNumber, int64_t timestamp);
     void renderRecStatus(uint8_t* data);
 
+    void updateRoundInfo(const std::string& roundInfo);
     void updateLapText(const std::string& lapInfo);
     void triggerLast200m(const std::string& recordTime);
     void triggerLapTime(const std::string& lapTime);
@@ -21,7 +23,7 @@ public:
     // [New] 초기화 (이전 답변 연장)
     void reset(const std::string& roundInfo);
     void startGame();
-    void setRecording(bool recording);
+
 private:
     std::string formatTime(long frameNumber, int fps);
     void drawText(Frame* frame, const std::string& text, int x, int y);
@@ -43,6 +45,8 @@ private:
     std::chrono::steady_clock::time_point lastLapTimeStartTime;
     std::string last200mText = "";
     std::string lapTime = "";
+
+    std::unique_ptr<MultiPointTextToUYVY> _textRenderer;
 };
 
 #endif // SUBTITLE_RENDERER_H

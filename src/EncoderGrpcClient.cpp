@@ -13,60 +13,90 @@ EncoderGrpcClient::~EncoderGrpcClient() {
 void EncoderGrpcClient::Start() {
     if (running_) return;
     running_ = true;
-    
+
     // 명령 수신을 위한 백그라운드 스레드 시작
     client_thread_ = std::thread(&EncoderGrpcClient::AsyncCompleteRpc, this);
+    sender_thread_ = std::thread(&EncoderGrpcClient::AsyncSenderLoop, this);
 }
 
 void EncoderGrpcClient::Stop() {
     if (!running_) return;
     running_ = false;
 
+    queue_cv_.notify_all();
+
     // 컨텍스트 취소로 블로킹 해제
     if (context_) {
         context_->TryCancel();
     }
-    
-    if (client_thread_.joinable()) {
-        client_thread_.join();
-    }
+
+    if (client_thread_.joinable()) client_thread_.join();
+    if (sender_thread_.joinable()) sender_thread_.join();
 }
 
 void EncoderGrpcClient::ReportState(bool isError, const std::string& errorMsg) {
-    std::lock_guard<std::mutex> lock(stream_mutex_);
-    if (!stream_) return;
+    // [임시 디버깅용] 서버 전송 차단
+    // 여기서 바로 리턴하여 gRPC Write로 인한 락/블로킹 가능성을 원천 봉쇄합니다.
+    return;
+    // 뮤텍스 제거: stream_mutex_는 여기서 필요 없음
 
     EncoderState state;
+    state.set_encoder_name(encoder_name); //
+    state.set_is_recording(is_recording_.load(std::memory_order_relaxed));
 
-    // 1. 기본 정보 설정
-    state.set_encoder_name(encoder_name); // [cite: 6]
-
-    // 2. 현재 녹화 상태 반영 (하드웨어의 실제 상태)
-    bool recording = is_recording_.load(std::memory_order_relaxed);
-    state.set_is_recording(recording);
-
-    // 녹화 중이라면 파일명도 포함
     {
         std::lock_guard<std::mutex> stateLock(state_mutex_);
-        if (recording && !current_recording_file_.empty()) {
+        if (!current_recording_file_.empty()) {
             state.set_recording_file_name(current_recording_file_);
         }
     }
 
-    // 3. 에러 상황 보고 (필요 시)
     if (isError) {
-        state.set_recording_fail(true);      // [cite: 7]
-        state.set_error_message(errorMsg);   // [cite: 7]
-    } else {
-        state.set_recording_fail(false);
-        state.set_error_message("");
+        state.set_recording_fail(true);
+        state.set_error_message(errorMsg);
     }
 
-    // 4. 전송
-    if (!stream_->Write(state)) {
-        spdlog::error("[gRPC] Failed to report state.");
-    } else {
-        spdlog::debug("[gRPC] State reported: Rec={}", recording);
+    // [수정] 큐에 넣고 끝냄 (매우 빠름)
+    {
+        std::lock_guard<std::mutex> lock(queue_mutex_);
+        // 큐가 너무 커지면(서버가 죽었을 때) 오래된 데이터 버리기 (옵션)
+        if (state_queue_.size() > 10) {
+            state_queue_.pop();
+        }
+        state_queue_.push(state);
+    }
+    queue_cv_.notify_one();
+}
+
+void EncoderGrpcClient::AsyncSenderLoop() {
+    while (running_) {
+        EncoderState state;
+
+        // 1. 큐에서 데이터 꺼내기 (데이터 없으면 대기)
+        {
+            std::unique_lock<std::mutex> lock(queue_mutex_);
+            queue_cv_.wait(lock, [this]{ return !state_queue_.empty() || !running_; });
+
+            if (!running_) break;
+
+            state = state_queue_.front();
+            state_queue_.pop();
+        }
+
+        // 2. gRPC 전송 (여기서 블로킹되어도 인코더/NDI는 안전함)
+        std::shared_ptr<ClientReaderWriter<EncoderState, ServerState>> current_stream;
+        {
+            std::lock_guard<std::mutex> lock(stream_mutex_);
+            current_stream = stream_;
+        }
+
+        if (current_stream) {
+            // WriteOptions를 사용하여 버퍼링 힌트를 줄 수도 있음
+            if (!current_stream->Write(state)) {
+                spdlog::error("[gRPC] Failed to send state (Write returned false)");
+                // 연결이 끊긴 것으로 간주, 필요시 stream_ 초기화 로직 등
+            }
+        }
     }
 }
 
@@ -94,6 +124,8 @@ void EncoderGrpcClient::AsyncCompleteRpc() {
         }
 
         // 2. 연결 성공: 내 정보(EncoderState) 최초 전송
+        // TODO. 2025.12.14
+        // 인코더가 죽는 문제가 있어서 임시로 주석처리한다.
         EncoderState myState;
         myState.set_encoder_name(encoder_name);
         myState.set_is_recording(is_recording_.load()); // 현재 실제 하드웨어 상태
@@ -185,6 +217,10 @@ void EncoderGrpcClient::HandleServerState(const ServerState& remote) {
 
     if (remote.lap_text() != last_state_.lap_text) {
         worker_.pushCommand({ .type = Command::UPDATE_LAP_TEXT, .text_data = remote.lap_text() });
+    }
+
+    if (remote.round_info() != last_state_.round_info) {
+        worker_.pushCommand({ .type = Command::UPDATE_ROUND_INFO, .text_data = remote.round_info() });
     }
 
     if (remote.last200m_text() != last_state_.last200m_text) {
