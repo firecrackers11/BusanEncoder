@@ -119,7 +119,7 @@ void EncoderGrpcClient::AsyncCompleteRpc() {
 
         if (!stream) {
             spdlog::error("[gRPC] Failed to connect. Retrying...");
-            std::this_thread::sleep_for(std::chrono::seconds(2));
+            std::this_thread::sleep_for(std::chrono::milliseconds(500));
             continue;
         }
 
@@ -164,7 +164,8 @@ void EncoderGrpcClient::AsyncCompleteRpc() {
             std::lock_guard<std::mutex> lock(stream_mutex_);
             stream_ = nullptr;
         }
-        std::this_thread::sleep_for(std::chrono::seconds(1));
+
+        std::this_thread::sleep_for(std::chrono::milliseconds(200));
     }
 }
 
