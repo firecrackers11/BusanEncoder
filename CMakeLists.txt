@@ -58,8 +58,8 @@ set(SOURCES
         src/EncodeWorker.cpp
         src/MultiPointTextToUYVY.cpp
         src/TextOverlayProcessor.cpp
-        include/EncoderGrpcClient.h
-        src/EncoderGrpcClient.cpp
+        include/EncoderUdpClient.h
+        src/EncoderUdpClient.cpp
         include/FramePool.h
         src/FramePool.cpp
 )
